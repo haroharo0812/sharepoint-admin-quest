@@ -1,0 +1,1997 @@
+{
+ "facts": [
+  {
+   "area": "SAM ライセンスと前提",
+   "topic": "SAM の基本ライセンス",
+   "value": "SAM には Office 365 E3/E5/A5、Microsoft 365 E1/E3/E5/A5、GCC/GCC-High/DoD のいずれかの基本ライセンスが必要。",
+   "detail": "加えて Copilot ライセンスまたは SAM Plan 1 アドオンが条件。",
+   "tokens": [
+    "A5",
+    "GCC-High"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites",
+   "evidence": "Office 365 E3, E5, or A5",
+   "id": "SEC-001",
+   "msDate": "2026-06-30"
+  },
+  {
+   "area": "SAM ライセンスと前提",
+   "topic": "Copilot ライセンスで SAM",
+   "value": "組織内の 1 ユーザー以上に Microsoft Copilot ライセンスが割り当てられていれば、SharePoint 管理者は SAM 機能を自動的に使える。",
+   "detail": "そのユーザーは SharePoint 管理者でなくてよい。",
+   "tokens": [
+    "Copilot"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites",
+   "evidence": "doesn't need to be a SharePoint administrator",
+   "id": "SEC-002",
+   "msDate": "2026-06-30"
+  },
+  {
+   "area": "SAM ライセンスと前提",
+   "topic": "SAM Plan 1 アドオン",
+   "value": "SharePoint K/P1/P2 を含むサブスクリプションで SAM Plan 1 アドオンを購入しても SAM を使える (SAM standalone とも呼ぶ)。",
+   "detail": "購入経路は Microsoft 365 管理センター、CSP、ボリュームライセンス。外部ユーザーにライセンスは不要。",
+   "tokens": [
+    "Plan 1",
+    "standalone"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites",
+   "evidence": "sometimes referred to as SharePoint Advanced Management standalone",
+   "id": "SEC-003",
+   "msDate": "2026-06-30"
+  },
+  {
+   "area": "SAM ライセンスと前提",
+   "topic": "Microsoft 365 E7 と SAM",
+   "value": "Microsoft 365 E7 (The Frontier Suite) を持つ組織も SAM 機能を使える。",
+   "detail": "E7 は Microsoft 365 E5、Copilot、Entra Suite、Agent 365 を含む。",
+   "tokens": [
+    "E7",
+    "Frontier Suite"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites",
+   "evidence": "Microsoft 365 E7 , also known as The Frontier Suite",
+   "id": "SEC-004",
+   "msDate": "2026-06-30"
+  },
+  {
+   "area": "SAM ライセンスと前提",
+   "topic": "Plan 1 が必須の機能",
+   "value": "アプリによるサイト作成制限 (Restricted site creation by apps) は Copilot ライセンスに含まれず、SAM Plan 1 アドオンが必要。",
+   "detail": "",
+   "tokens": [
+    "Restricted site creation by apps"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-features-copilot-license",
+   "evidence": "isn't included with your Microsoft Copilot license",
+   "id": "SEC-005",
+   "msDate": "2026-06-30"
+  },
+  {
+   "area": "SAM ライセンスと前提",
+   "topic": "Copilot で使える SAM 機能",
+   "value": "Copilot ライセンスでは所有権・非アクティブ・証明ポリシー、RAC、RCD、ダウンロード禁止、DAG、変更履歴等が WW/GCC/GCC-H/DoD で使える。",
+   "detail": "DAG の秘密度ラベルレポートは E5 または G5 が必要と表記。",
+   "tokens": [
+    "GCC-H",
+    "DoD"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-features-copilot-license",
+   "evidence": "Sensitivity labels (Requires E5 or G5)",
+   "id": "SEC-006",
+   "msDate": "2026-06-30"
+  },
+  {
+   "area": "SAM ライセンスと前提",
+   "topic": "SAM の管理ロール",
+   "value": "SAM には SharePoint Administrator か SharePoint Advanced Management Administrator ロールが必要。後者は全 SharePoint 管理権限に高度なガバナンス権限を加えたもの。",
+   "detail": "後者はコンテンツ全体のメタデータ閲覧、権限の一括削除、SAM 機能の管理ができる。",
+   "tokens": [
+    "SharePoint Advanced Management Administrator"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites",
+   "evidence": "Removing permissions from content at scale",
+   "id": "SEC-007",
+   "msDate": "2026-06-30"
+  },
+  {
+   "area": "SAM ライセンスと前提",
+   "topic": "テナント名変更と SAM",
+   "value": "高度なテナント名変更は 10,000 サイトを超える環境では SAM が必要。GCC/GCC-High/DoD では使えない。",
+   "detail": "",
+   "tokens": [
+    "10,000",
+    "tenant renaming"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-features-copilot-license",
+   "evidence": "If there are more than 10,000 sites",
+   "id": "SEC-008",
+   "msDate": "2026-06-30"
+  },
+  {
+   "area": "SAM ライセンスと前提",
+   "topic": "E5 のみでの DAG",
+   "value": "Microsoft 365 E5 の管理者は DAG レポートを使えるが、他の SAM 機能は使えず、スナップショットと是正操作もない。",
+   "detail": "アクティビティレポートは最大 10,000 サイトまで返す。",
+   "tokens": [
+    "E5",
+    "10,000"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports",
+   "evidence": "Activity reports are available but can return only up to 10,000 sites",
+   "id": "SEC-009",
+   "msDate": "2026-07-09"
+  },
+  {
+   "area": "SAM ライセンスと前提",
+   "topic": "SharePoint Admin Agent",
+   "value": "SharePoint Admin Agent は SAM が必要で、SharePoint Advanced Management Administrator ロールの割り当てが必要。",
+   "detail": "Copilot アプリ、SharePoint 管理センターの Copilot、Teams から開ける。",
+   "tokens": [
+    "SharePoint Admin Agent"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/content-governance-agent",
+   "evidence": "must have the SharePoint Advanced Management Administrator role",
+   "id": "SEC-010",
+   "msDate": "2026-10-09"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "アンマネージドデバイス",
+   "value": "アンマネージドデバイス (ハイブリッド AD 参加でも Intune 準拠でもない) からのアクセスをブロックまたは制限できる。",
+   "detail": "全ユーザー/一部ユーザー・全サイト/一部サイトを対象にできる。Entra 条件付きアクセスに依存。",
+   "tokens": [
+    "unmanaged devices",
+    "Intune"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices",
+   "evidence": "those not hybrid AD joined or compliant in Intune",
+   "id": "SEC-011",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "ConditionalAccessPolicy 値",
+   "value": "Set-SPOSite -ConditionalAccessPolicy の値は AllowFullAccess・AllowLimitedAccess・BlockAccess・AuthenticationContext の 4 つ。",
+   "detail": "AuthenticationContext は AuthenticationContextName の指定が必要。Set-SPOTenant は前 3 つ。",
+   "tokens": [
+    "AllowFullAccess",
+    "AllowLimitedAccess",
+    "BlockAccess"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+   "evidence": "AllowLimitedAccess: Allows limited, web-only access.",
+   "id": "SEC-012",
+   "msDate": "2026-10-06"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "制限付き Web アクセス",
+   "value": "Allow limited, web-only access では、アンマネージドデバイスはブラウザーのみで、ダウンロード・印刷・同期やデスクトップアプリ利用ができない。",
+   "detail": "ブラウザーでの編集を許可するかは選べる。プレビューは可能だが Viva Engage ではプレビュー不可。",
+   "tokens": [
+    "web-only",
+    "browser-only"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices",
+   "evidence": "Users on unmanaged devices have browser-only access",
+   "id": "SEC-013",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "アクセスブロックの反映",
+   "value": "アンマネージドデバイスのブロックは反映まで最大 24 時間かかり、既にサインイン済みのユーザーには効かない。",
+   "detail": "管理センターから設定すると以前このページで作った条件付きアクセスポリシーは無効化され新規作成される。",
+   "tokens": [
+    "24 hours"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices",
+   "evidence": "take up to 24 hours for the policy to take effect",
+   "id": "SEC-014",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "LimitedAccessFileType",
+   "value": "制限アクセス時のファイル種別は OfficeOnlineFilesOnly・WebPreviewableFiles (既定)・OtherFiles から選ぶ。",
+   "detail": "WebPreviewableFiles は PDF や画像で問題が起きることがある。旧 AllowDownlownloadingNonWebViewableFiles は非サポート。",
+   "tokens": [
+    "OfficeOnlineFilesOnly",
+    "WebPreviewableFiles",
+    "OtherFiles"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices",
+   "evidence": "WebPreviewableFiles (default) Allows users to preview Office files",
+   "id": "SEC-015",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "制限アクセスの追加設定",
+   "value": "-AllowEditing $false でブラウザー編集を禁止、-ReadOnlyForUnmanagedDevices $true でサイト全体を読み取り専用にできる。",
+   "detail": "Set-SPOTenant のリファレンスに ReadOnlyForUnmanagedDevices は見当たらず、Set-SPOSite にはある。",
+   "tokens": [
+    "AllowEditing",
+    "ReadOnlyForUnmanagedDevices"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices",
+   "evidence": "Makes the entire site read-only for impacted users",
+   "id": "SEC-016",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "サイト別のデバイス制御",
+   "value": "サイト単位の設定は組織全体の設定と同等以上に厳しくする必要がある。サイト単位は PowerShell か秘密度ラベルで設定する。",
+   "detail": "事前に Entra 管理センターでアプリによる制限のポリシーを手動作成する。",
+   "tokens": [
+    "at least as restrictive"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices",
+   "evidence": "must be at least as restrictive as the organization-level setting",
+   "id": "SEC-017",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "Anyone リンクは対象外",
+   "value": "Anyone リンクはアンマネージドデバイスのポリシーの影響を受けず、リンクを持つ人はダウンロードできる。",
+   "detail": "条件付きアクセスを有効にするサイトでは Anyone リンクの無効化が推奨されている。",
+   "tokens": [
+    "Anyone"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices",
+   "evidence": "Anyone\" links (shareable links that don't require sign-in) aren't affected",
+   "id": "SEC-018",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "特定ユーザーの外部受信者",
+   "value": "Set-SPOTenant -ApplyAppEnforcedRestrictionsToAdHocRecipients $false で確認コードで入る外部の特定ユーザーをポリシー対象外にできる。",
+   "detail": "",
+   "tokens": [
+    "ApplyAppEnforcedRestrictionsToAdHocRecipients"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices",
+   "evidence": "you can exempt them from this policy",
+   "id": "SEC-019",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "アプリ専用モードは除外",
+   "value": "ウイルス対策や検索クローラーなどアプリ専用 (app-only) モードで動くアプリはデバイスポリシーとダウンロード禁止の対象外。",
+   "detail": "",
+   "tokens": [
+    "app-only"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices",
+   "evidence": "Apps that run in \"app-only\" mode in the service",
+   "id": "SEC-020",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "Multi-Geo への影響",
+   "value": "Entra ID に Multi-Geo 機能がないため、アンマネージドデバイスのブロック・制限はテナントの全 Geo に影響する。",
+   "detail": "",
+   "tokens": [
+    "Multi-Geo"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices",
+   "evidence": "impact all Geos within the Microsoft 365 tenant",
+   "id": "SEC-021",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "先進認証なしアプリ",
+   "value": "アンマネージドデバイスを制限する場合、先進認証を使わないアプリ (Office 2013 より前など) もブロックすることが推奨されている。",
+   "detail": "Access control の Apps that don't use modern authentication で Block access を選ぶ。",
+   "tokens": [
+    "modern authentication",
+    "Office 2013"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices",
+   "evidence": "versions of Office prior to Office 2013",
+   "id": "SEC-022",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "LegacyAuthProtocolsEnabled",
+   "value": "Set-SPOTenant -LegacyAuthProtocolsEnabled は既定 $True で、$False にすると先進認証でない Office クライアントのアクセスを防ぐ。",
+   "detail": "サードパーティアプリも影響を受け得る。反映まで最大 24 時間。",
+   "tokens": [
+    "LegacyAuthProtocolsEnabled"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "evidence": "By default this value is set to $True",
+   "id": "SEC-023",
+   "msDate": "2026-09-23"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "場所ベースのポリシー",
+   "value": "許可した IP アドレス範囲の外からの SharePoint/OneDrive アクセスは、ブラウザー・デスクトップ・モバイルいずれでもブロックされる。",
+   "detail": "認証するゲストも範囲外からはアクセスできない。",
+   "tokens": [
+    "location-based policy"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-based-on-network-location",
+   "evidence": "is blocked",
+   "id": "SEC-024",
+   "msDate": "2024-05-02"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "IP ポリシー対応アプリ",
+   "value": "場所ベースのポリシーに対応するアプリは Teams、Viva Engage、Exchange のみで、それ以外のアプリはブロックされる。",
+   "detail": "Exchange と Viva Engage にも同じポリシーと IP 範囲を設定することが推奨。",
+   "tokens": [
+    "Teams, Viva Engage, and Exchange"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-based-on-network-location",
+   "evidence": "support location-based policies are Teams, Viva Engage, and Exchange",
+   "id": "SEC-025",
+   "msDate": "2024-05-02"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "IP ポリシーの締め出し",
+   "value": "IP 制限は管理センターと PowerShell 実行にも及ぶため、自分の IP を含めないと締め出され、その場合はサポートへの連絡が必要。",
+   "detail": "反映まで最大 15 分。重複する範囲を保存すると The input IP allow list has overlaps のエラー。",
+   "tokens": [
+    "lock yourself out",
+    "15 minutes"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-based-on-network-location",
+   "evidence": "Make sure you include your own IP address",
+   "id": "SEC-026",
+   "msDate": "2024-05-02"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "IPAddressAllowList",
+   "value": "Set-SPOTenant -IPAddressAllowList は信頼する IPv4/IPv6 アドレスや範囲をカンマ区切り・CIDR 表記で指定する。",
+   "detail": "これだけでは制限されず、IPAddressEnforcement を $true にして初めて許可元のみに限定される。",
+   "tokens": [
+    "IPAddressAllowList",
+    "CIDR"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "evidence": "ensure IP ranges use Classless Inter-Domain Routing (CIDR) notation",
+   "id": "SEC-027",
+   "msDate": "2026-09-23"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "IPAddressEnforcement",
+   "value": "Set-SPOTenant -IPAddressEnforcement の既定値は $false (無効)。設定前に IPAddressAllowList に有効なアドレスを入れておく。",
+   "detail": "",
+   "tokens": [
+    "IPAddressEnforcement"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "evidence": "The default value is $false which means the setting is disabled.",
+   "id": "SEC-028",
+   "msDate": "2026-09-23"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "IPAddressWACTokenLifetime",
+   "value": "IP 強制を有効にすると IPAddressWACTokenLifetime が自動で有効になり、IPAddressEnforcement が True のとき既定値は 15 分。",
+   "detail": "",
+   "tokens": [
+    "IPAddressWACTokenLifetime",
+    "15 minutes"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "evidence": "The default value is 15 minutes",
+   "id": "SEC-029",
+   "msDate": "2026-09-23"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "アイドルセッションサインアウト",
+   "value": "ブラウザーで一定時間操作がないユーザーに警告し、その後サインアウトさせる。組織全体のみで、サイトやユーザー別には設定できない。",
+   "detail": "Microsoft Entra ID P1 または P2 が必要。ユーザー別にしたい場合は条件付きアクセスを使う。",
+   "tokens": [
+    "Idle session sign-out",
+    "P1 or P2"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sign-out-inactive-users",
+   "evidence": "applies to the entire organization and can't be set for specific sites",
+   "id": "SEC-030",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "アイドル判定の活動",
+   "value": "活動として数えるのは SharePoint への要求 (ボタン・リスト・リンクのクリック) で、マウス移動やスクロールは数えない。",
+   "detail": "複数タブを開いている場合は全サイトで非アクティブにならない限りサインアウトしない。",
+   "tokens": [
+    "scrolling"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sign-out-inactive-users",
+   "evidence": "Moving the mouse and scrolling aren't counted as activity",
+   "id": "SEC-031",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "サインアウトされない条件",
+   "value": "サインイン時に「サインインしたままにする」を選んだユーザーや、Edge 等を使うマネージドデバイスのユーザーはサインアウトされない。",
+   "detail": "InPrivate や Edge/IE 以外のブラウザーでは対象。Chrome はデバイス状態を渡す拡張機能が必要。",
+   "tokens": [
+    "stay signed in",
+    "inPrivate"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sign-out-inactive-users",
+   "evidence": "Users won't be signed out if they selected to stay signed in",
+   "id": "SEC-032",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "Set-SPOBrowserIdleSignOut",
+   "value": "-Enabled は必須、WarnAfter と SignOutAfter は TimeSpan で両方指定し、SignOutAfter は WarnAfter より大きくする。",
+   "detail": "例は 45 分で警告・60 分でサインアウト。反映約 15 分で既存セッションには影響しない。確認は Get-SPOBrowserIdleSignOut。",
+   "tokens": [
+    "WarnAfter",
+    "SignOutAfter"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sign-out-inactive-users",
+   "evidence": "The SignOutAfter must be greater than the WarnAfter value.",
+   "id": "SEC-033",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "アイドル時間の既定値",
+   "value": "Set-SPOBrowserIdleSignOut の WarnAfter・SignOutAfter のパラメーター既定値は None と記載され、既定の時間は示されていない。",
+   "detail": "公式例は 45 分警告・1 時間サインアウト。",
+   "tokens": [
+    "Default value"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spobrowseridlesignout",
+   "evidence": "sets a warning at 45 minutes and signs out users",
+   "id": "SEC-034",
+   "msDate": "2025-09-18"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "認証コンテキスト",
+   "value": "Entra の認証コンテキストで条件付きアクセスポリシーを SharePoint サイトに結び付けられる。サイトへ直接、または秘密度ラベル経由で適用する。",
+   "detail": "ルートサイト (例 https://contoso.sharepoint.com) には適用できない。",
+   "tokens": [
+    "authentication context"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/authentication-context-example",
+   "evidence": "You can't apply this capability to the root site",
+   "id": "SEC-035",
+   "msDate": "2026-07-28"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "認証コンテキストのライセンス",
+   "value": "認証コンテキストは SAM 前提に加え Microsoft 365 E5/A5 Compliance か E5 Information Protection and Governance が必要。",
+   "detail": "サイトへの直接適用は Microsoft 365 E5 か SAM ライセンスが必要と記載。",
+   "tokens": [
+    "E5/A5 Compliance"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/authentication-context-example",
+   "evidence": "Microsoft 365 E5 Information Protection and Governance",
+   "id": "SEC-036",
+   "msDate": "2026-07-28"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "認証コンテキストの制約",
+   "value": "認証コンテキスト付きサイトは OneDrive 同期アプリで同期されず、SharePoint モバイルアプリや Viva Engage も動作しない。",
+   "detail": "Teams のチャネル会議録画のアップロードや Outlook との連携も失敗する。",
+   "tokens": [
+    "OneDrive sync app"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/authentication-context-example",
+   "evidence": "The OneDrive sync app won't sync sites with an authentication context.",
+   "id": "SEC-037",
+   "msDate": "2026-07-28"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "バックグラウンドアプリ遮断",
+   "value": "Set-SPOTenant -BlockAppAccessWithAuthenticationContext で認証コンテキスト付きサイトへの特定アプリのアクセスを防げる。既定は false。",
+   "detail": "条件付きアクセスポリシーが 1 つ以上必要。",
+   "tokens": [
+    "BlockAppAccessWithAuthenticationContext"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/authentication-context-example",
+   "evidence": "BlockAppAccessWithAuthenticationContext $false/$true (default false)",
+   "id": "SEC-038",
+   "msDate": "2026-07-28"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "SharePoint の Cookie",
+   "value": "SharePoint の Cookie は既定ですべてセッション Cookie で、ブラウザーを閉じると削除される。",
+   "detail": "「サインインしたままにする」で永続 Cookie になる。エクスプローラーで開く等は永続 Cookie が必要。",
+   "tokens": [
+    "session cookies",
+    "rtFA"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/authentication",
+   "evidence": "By default, all SharePoint cookies are session cookies.",
+   "id": "SEC-039",
+   "msDate": "2026-01-26"
+  },
+  {
+   "area": "アクセス制御 (デバイス・場所・セッション)",
+   "topic": "メタデータのバックアップ",
+   "value": "メタデータのバックアップは 14 日間保持され、その期間内の任意の時点に 5 分単位で復元できる。",
+   "detail": "サイトコレクションのごみ箱から消えた項目は 14 日以内ならサポートに依頼してバックアップにアクセスできる。",
+   "tokens": [
+    "14 days",
+    "five-minute"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/safeguarding-your-data",
+   "evidence": "Metadata backups are kept for 14 days",
+   "id": "SEC-040",
+   "msDate": "2025-01-13"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RAC の概要",
+   "value": "制限付きサイトアクセス制御 (RAC) は、指定グループのメンバー以外を、既存の権限や共有リンクがあってもサイトにアクセスさせない。",
+   "detail": "検索と Copilot の結果もこのポリシーに従う。",
+   "tokens": [
+    "Restricted site access control"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control",
+   "evidence": "even if they had prior permissions or a shared link",
+   "id": "SEC-041",
+   "msDate": "2026-07-30"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RAC のグループ上限",
+   "value": "RAC には 1 サイトにつき Entra セキュリティグループまたは Microsoft 365 グループを最大 10 個まで指定できる。",
+   "detail": "動的セキュリティグループも使える。グループに入れても権限は付与されず、権限とメンバーシップの両方が必要。",
+   "tokens": [
+    "up to 10"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control",
+   "evidence": "you can configure up to 10 Microsoft Entra security groups",
+   "id": "SEC-042",
+   "msDate": "2026-07-30"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RAC の組織での有効化",
+   "value": "RAC はまず組織で有効化する (Set-SPOTenant -EnableRestrictedAccessControl $true)。反映まで最大 1 時間。",
+   "detail": "管理センターは Policies > Access control > Site-level access restriction。Multi-Geo は Geo ごとに実行。",
+   "tokens": [
+    "EnableRestrictedAccessControl",
+    "one hour"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control",
+   "evidence": "take up to one hour for the command to take effect.",
+   "id": "SEC-043",
+   "msDate": "2026-07-30"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RAC の既定グループ",
+   "value": "グループ接続サイトでは、接続された Microsoft 365 グループが既定の RAC グループになる。",
+   "detail": "共有チャネル・プライベートチャネルのサイトには親チームの設定が及ばず、個別に設定する。",
+   "tokens": [
+    "Default group"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control",
+   "evidence": "is the default restricted access control group",
+   "id": "SEC-044",
+   "msDate": "2026-07-30"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RAC の委任",
+   "value": "RAC の管理をサイト管理者に委任できる (DelegateRestrictedAccessControlManagement)。既定はオフで、変更時は理由の入力が必要。",
+   "detail": "",
+   "tokens": [
+    "DelegateRestrictedAccessControlManagement"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control",
+   "evidence": "By default, the delegation is turned off.",
+   "id": "SEC-045",
+   "msDate": "2026-07-30"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RAC 外への共有制限",
+   "value": "既定では共有は RAC に従わない。AllowSharingOutsideRestrictedAccessControlGroups $false で RAC グループ外への共有を禁止できる。",
+   "detail": "禁止時は EEEU や SharePoint グループへの共有も不可。",
+   "tokens": [
+    "AllowSharingOutsideRestrictedAccessControlGroups"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control",
+   "evidence": "By default, sharing SharePoint sites and their content doesn't follow",
+   "id": "SEC-046",
+   "msDate": "2026-07-30"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RAC のレポート",
+   "value": "Start-SPORestrictedAccessForSitesInsights で保護サイト (RACProtectedSites) と拒否 (ActionsBlockedByPolicy) のレポートを作れる。",
+   "detail": "画面は上位 100 件、ダウンロードで最大 10,000 件の拒否。拒否は過去 28 日。21Vianet では不可。",
+   "tokens": [
+    "RACProtectedSites",
+    "ActionsBlockedByPolicy"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control",
+   "evidence": "To view up to 10,000 denials, you must download the reports.",
+   "id": "SEC-047",
+   "msDate": "2026-07-30"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RAC 拒否時のリンク",
+   "value": "RestrictedAccessControlForSitesErrorHelpLink でアクセス拒否画面の Learn more リンクを設定できる (テナント単位)。",
+   "detail": "",
+   "tokens": [
+    "RestrictedAccessControlForSitesErrorHelpLink"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control",
+   "evidence": "The Learn more link is a tenant-level setting",
+   "id": "SEC-048",
+   "msDate": "2026-07-30"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "OneDrive アクセス制限",
+   "value": "OneDrive の利用と共有を指定セキュリティグループ (最大 10 個) のユーザーに限定でき、他のユーザーは自分の OneDrive にも入れない。",
+   "detail": "既存の権限があれば検索や Copilot にファイルが表示されることはあるが開けない。",
+   "tokens": [
+    "Restrict OneDrive access",
+    "maximum of 10"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/limit-access",
+   "evidence": "Add the security groups (maximum of 10)",
+   "id": "SEC-049",
+   "msDate": "2026-07-01"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "個別 OneDrive の制限",
+   "value": "特定ユーザーの OneDrive に最大 10 個のグループを割り当て、そのメンバー以外のアクセスを防げる。",
+   "detail": "OneDrive の所有者自身もいずれかのグループに入れないとアクセスを失う。",
+   "tokens": [
+    "OneDrive",
+    "up to 10"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/onedrive-site-access-restriction",
+   "evidence": "The owner of the OneDrive must be included",
+   "id": "SEC-050",
+   "msDate": "2026-07-01"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RCD の概要",
+   "value": "Restricted Content Discovery (RCD) は指定サイトの内容を組織全体の検索と Copilot の応答に出さない。権限は変えない。",
+   "detail": "Copilot ボタンや AI 操作、AI でのページ作成などの入口も非表示にする。",
+   "tokens": [
+    "Restricted Content Discovery"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery",
+   "evidence": "Restricted Content Discovery doesn't change existing permissions.",
+   "id": "SEC-051",
+   "msDate": "2026-10-11"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RCD の対象",
+   "value": "RCD は SharePoint サイトのみで、OneDrive サイトには使えない。サイト内検索やフィード・おすすめには影響しない。",
+   "detail": "検索インデックスからは削除しないため eDiscovery や自動ラベル付けは引き続き動作する。",
+   "tokens": [
+    "not supported for OneDrive"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery",
+   "evidence": "It's not supported for OneDrive sites.",
+   "id": "SEC-052",
+   "msDate": "2026-10-11"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RCD の反映時間",
+   "value": "50 万項目を超えるサイトでは RCD の変更が検索と Copilot に反映されるまで 1 週間以上かかることがある。",
+   "detail": "",
+   "tokens": [
+    "500,000"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery",
+   "evidence": "could take more than a week to fully process",
+   "id": "SEC-053",
+   "msDate": "2026-10-11"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RCD の設定",
+   "value": "Set-SPOSite -RestrictContentOrgWideSearch $true で有効化、$false で解除する。管理センターでは Restrict content from Microsoft Copilot。",
+   "detail": "Copilot ライセンスが前提。",
+   "tokens": [
+    "RestrictContentOrgWideSearch"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery",
+   "evidence": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+   "id": "SEC-054",
+   "msDate": "2026-10-11"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RCD の委任",
+   "value": "既定では SharePoint 管理者のみが RCD を管理する。DelegateRestrictedContentDiscoverabilityManagement $true でサイト管理者に委任できる。",
+   "detail": "サイト管理者が変更する場合は理由の入力が必要。",
+   "tokens": [
+    "DelegateRestrictedContentDiscoverabilityManagement"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery",
+   "evidence": "By default, only SharePoint administrators can manage",
+   "id": "SEC-055",
+   "msDate": "2026-10-11"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "カタログ経由の RCD",
+   "value": "カタログ管理からグループ単位で RCD を一括適用でき、カタログ管理での RCD は最大 20,000 サイトまで。",
+   "detail": "適用はその時点のスナップショットで、後からグループに増えたサイトには自動適用されない。",
+   "tokens": [
+    "20,000"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/catalog-management",
+   "evidence": "There's a limit of 20,000 sites with Restricted Content Discovery",
+   "id": "SEC-056",
+   "msDate": "2026-10-08"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RSS の廃止",
+   "value": "Restricted SharePoint Search は廃止予定で、2026 年 7 月 31 日から新規の有効化がブロックされる。後継は RCD。",
+   "detail": "",
+   "tokens": [
+    "July 31, 2026"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-sharepoint-search",
+   "evidence": "Starting July 31, 2026, new enablement is blocked.",
+   "id": "SEC-057",
+   "msDate": "2026-07-06"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "RSS の許可リスト上限",
+   "value": "RSS の許可リストは最大 100 サイトで、ハブサイトは 1 件と数え、関連サイトは数に含まない。",
+   "detail": "既定はオフで許可リストは空。有効化後 1 時間以内に反映。セキュリティ境界ではない。",
+   "tokens": [
+    "100 sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-sharepoint-search",
+   "evidence": "Restricted SharePoint Search limits to 100 sites",
+   "id": "SEC-058",
+   "msDate": "2026-07-06"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "ダウンロード禁止ポリシー",
+   "value": "Set-SPOSite -BlockDownloadPolicy $true でサイトや OneDrive のダウンロード・印刷・同期を禁止する。組織レベルでは設定できない。",
+   "detail": "条件付きアクセスは不要。他サイトへのファイル移動 (Power Automate 等経由含む) もブロック。",
+   "tokens": [
+    "BlockDownloadPolicy"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/block-download-from-sites",
+   "evidence": "for individual sites, but not at the organization level.",
+   "id": "SEC-059",
+   "msDate": "2026-05-14"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "ダウンロード禁止の除外",
+   "value": "ExcludeBlockDownloadPolicySiteOwners でサイト所有者を、ExcludedBlockDownloadGroupIds 等でグループを対象外にできる。",
+   "detail": "ReadOnlyForBlockDownloadPolicy $true で読み取り専用にもできる。ラベルの詳細設定でも付与可。",
+   "tokens": [
+    "ExcludeBlockDownloadPolicySiteOwners",
+    "ReadOnlyForBlockDownloadPolicy"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/block-download-from-sites",
+   "evidence": "Exclude site owners from the policy so they can download content",
+   "id": "SEC-060",
+   "msDate": "2026-05-14"
+  },
+  {
+   "area": "過剰共有対策 (RAC・RCD・ダウンロード禁止)",
+   "topic": "ダウンロード禁止と sppkg",
+   "value": "アプリカタログのサイトで BlockDownloadPolicy を有効にすると .sppkg のアップロード・更新が失敗することがある。",
+   "detail": "一時的に無効化してアップロードし、その後再度有効化する。",
+   "tokens": [
+    "sppkg",
+    "App package is invalid"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+   "evidence": "uploading or updating SharePoint Framework solution packages",
+   "id": "SEC-061",
+   "msDate": "2026-10-06"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "DAG レポートの種類",
+   "value": "DAG にはスナップショット (サイトの権限・ユーザー別権限・ファイルの秘密度ラベル) とアクティビティ (共有リンク・EEEU) がある。",
+   "detail": "管理センターは Reports > Data access governance。21Vianet では使えない。",
+   "tokens": [
+    "Snapshot reports",
+    "Activity reports"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports",
+   "evidence": "Activity reports help you track potential oversharing activities",
+   "id": "SEC-062",
+   "msDate": "2026-07-09"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "DAG 実行頻度の推奨",
+   "value": "スナップショットレポートは四半期ごと、アクティビティレポートは毎月の実行が推奨されている。",
+   "detail": "",
+   "tokens": [
+    "quarterly",
+    "monthly"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports",
+   "evidence": "Run these reports quarterly",
+   "id": "SEC-063",
+   "msDate": "2026-07-09"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "SAM なしのデータ収集",
+   "value": "SAM がない組織はアクティビティレポートの前にデータ収集を有効にする必要がある。データは 28 日保存、24 時間後から利用可。",
+   "detail": "3 か月レポートを作らないと収集は一時停止し再有効化が必要。",
+   "tokens": [
+    "28 days",
+    "3 months"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports",
+   "evidence": "If no reports are generated for 3 months, data collection pauses",
+   "id": "SEC-064",
+   "msDate": "2026-07-09"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "サイト権限レポートの時間",
+   "value": "サイト権限レポートの初回は組織の規模に関係なく最大 5 日、2 回目以降は 24 時間以内に完了し、再実行は 30 日ごと。",
+   "detail": "データは生成の最大 48 時間前のもの。SharePoint と OneDrive で別レポート。",
+   "tokens": [
+    "5 days",
+    "30 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-site-permissions-report",
+   "evidence": "The first report takes up to 5 days to complete",
+   "id": "SEC-065",
+   "msDate": "2026-07-16"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "サイト権限レポートの除外",
+   "value": "NoAccess でロックされたサイトとアーカイブ済みサイトはサイト権限レポートから除外される。",
+   "detail": "ロックなしと ReadOnly のサイトは含まれる。",
+   "tokens": [
+    "NoAccess",
+    "Archived sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-site-permissions-report",
+   "evidence": "Sites with a NoAccess (lock status) are excluded",
+   "id": "SEC-066",
+   "msDate": "2026-07-16"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "サイト権限レポートの出力",
+   "value": "画面は権限ユーザー数上位 100 サイトを表示し、CSV では最大 100 万サイトをダウンロードできる。",
+   "detail": "CSV には一意権限の項目数、Anyone リンク数、EEEU 権限数などの列がある。",
+   "tokens": [
+    "1 million"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-site-permissions-report",
+   "evidence": "analyze up to 1 million sites offline",
+   "id": "SEC-067",
+   "msDate": "2026-07-16"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "権限ユーザー数の計算",
+   "value": "Total permissioned users はサイトと項目の全グループを展開し重複を除いた一意ユーザー数。",
+   "detail": "共有リンクや EEEU への付与はそれだけでは数を増やさない (潜在的な露出)。",
+   "tokens": [
+    "Total permissioned users"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-site-permissions-report",
+   "evidence": "Expanding all groups across all permission levels",
+   "id": "SEC-068",
+   "msDate": "2026-07-16"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "共有リンクレポート",
+   "value": "共有リンクレポートは Anyone・組織内・外部の特定ユーザーのリンクを最も多く作成したサイトを示す (過去 28 日)。",
+   "detail": "SharePoint サイトのみで OneDrive は PowerShell。完了まで最大 24 時間、再実行は 24 時間ごと。",
+   "tokens": [
+    "Anyone",
+    "28 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-sharing-links-report",
+   "evidence": "You can run reports again every 24 hours",
+   "id": "SEC-069",
+   "msDate": "2026-04-03"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "EEEU レポート",
+   "value": "EEEU レポートは過去 28 日に「外部ユーザー以外の全員」と共有したサイトの上位 100 件を示す。レポートは最大 10 個。",
+   "detail": "管理センターは SharePoint のみで、OneDrive の項目は別手順。CSV は最大 100 万サイト。",
+   "tokens": [
+    "up to 10 reports"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-everyone-except-external-user-report",
+   "evidence": "You can have up to 10 reports.",
+   "id": "SEC-070",
+   "msDate": "2026-05-12"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "DAG と PowerShell",
+   "value": "Start-SPODataAccessGovernanceInsight で DAG レポートを生成し、ReportType は Snapshot か RecentActivity、Workload は SharePoint か OneDriveForBusiness。",
+   "detail": "取得は Get-SPODataAccessGovernanceInsight。",
+   "tokens": [
+    "RecentActivity",
+    "OneDriveForBusiness"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight",
+   "evidence": "Snapshot, RecentActivity",
+   "id": "SEC-071",
+   "msDate": "2026-02-25"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "DAG の ReportEntity",
+   "value": "ReportEntity には PermissionedUsers、EveryoneExceptExternalUsersAtSite、SharingLinks_Anyone、SensitivityLabelForFiles などを指定する。",
+   "detail": "CountOfUsersMoreThan は過剰共有のしきい値 (最小 0)。",
+   "tokens": [
+    "PermissionedUsers",
+    "SharingLinks_Anyone"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight",
+   "evidence": "Specifies the entity that could cause oversharing",
+   "id": "SEC-072",
+   "msDate": "2026-02-25"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "DAG の既知の問題",
+   "value": "組織で非仮名化レポートを選んでいると DAG レポートが動かない場合がある。変更は全体管理者が行う。",
+   "detail": "Microsoft 365 管理センターの Reports 設定で隠し名表示のチェックを外す。",
+   "tokens": [
+    "pseudonymized"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports",
+   "evidence": "Reports might not work if you select nonpseudonymized report data",
+   "id": "SEC-073",
+   "msDate": "2026-07-09"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "サイトアクセスレビュー",
+   "value": "DAG レポートからサイト所有者に権限の見直しを依頼でき、Web 画面では一度に最大 100 サイトまで。",
+   "detail": "SharePoint サイトのみで OneDrive は非対応。21Vianet は非対応。多い場合は PowerShell。",
+   "tokens": [
+    "up to 100 sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-access-review",
+   "evidence": "You can initiate site access reviews for up to 100 sites",
+   "id": "SEC-074",
+   "msDate": "2026-07-09"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "アクセスレビューの月間上限",
+   "value": "サイト権限レポートから開始できるサイトアクセスレビューは暦月あたり 1,000 件まで。月が変わるとリセット。",
+   "detail": "",
+   "tokens": [
+    "1,000"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-access-review",
+   "evidence": "You can initiate up to 1,000 site access reviews",
+   "id": "SEC-075",
+   "msDate": "2026-07-09"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "サイトポリシー比較",
+   "value": "基準サイト (最大 5 つ) と最大 10,000 の対象サイトを AI で比較し、類似度 80% 以上で設定が異なるサイトを示す。",
+   "detail": "比較対象は秘密度ラベル、外部共有、条件付きアクセス、ダウンロード禁止、制限付きサイトアクセスの 5 つ。",
+   "tokens": [
+    "10,000",
+    "80%"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-policy-comparison",
+   "evidence": "got a \"similarity\" score of 80% or higher",
+   "id": "SEC-076",
+   "msDate": "2025-08-27"
+  },
+  {
+   "area": "DAG レポートとアクセスレビュー",
+   "topic": "コンテンツ管理評価",
+   "value": "コンテンツ管理評価は非アクティブ (180 日)、所有者不足、継承の切断、EEEU、共有リンクのレポートを一括実行する。",
+   "detail": "規模により 2〜72 時間。30 日ごとの再実行が推奨。管理センターの Advanced Management から開始。",
+   "tokens": [
+    "180 days",
+    "72 hours"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/content-management-assessment",
+   "evidence": "reports can take between 2 hours and 72 hours to run",
+   "id": "SEC-077",
+   "msDate": "2026-05-05"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "ライフサイクルの 3 ポリシー",
+   "value": "サイトライフサイクル管理はサイト所有権・非アクティブサイト・サイト証明の 3 種類のポリシーで、サイトを直接削除しない。",
+   "detail": "",
+   "tokens": [
+    "Site attestation policy"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-lifecycle-management",
+   "evidence": "policies don't delete SharePoint sites directly",
+   "id": "SEC-078",
+   "msDate": "2026-07-01"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "ポリシーのモード",
+   "value": "シミュレーションモードは 1 回だけ実行してレポートを作り、アクティブモードは毎月実行して通知と強制措置を行う。",
+   "detail": "GCCH と DoD でもシミュレーションモードは 2025 年 11 月 17 日から使える。",
+   "tokens": [
+    "Simulation mode",
+    "Active mode"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy",
+   "evidence": "Runs monthly, generates reports, sends notifications",
+   "id": "SEC-079",
+   "msDate": "2026-08-19"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "非アクティブ判定の範囲",
+   "value": "非アクティブ判定は SharePoint の閲覧・編集・共有・同期に加え、Teams、Viva Engage、Exchange の活動も見る。",
+   "detail": "アプリトークンでの活動は数えない。PnP PowerShell も数えない。",
+   "tokens": [
+    "Viva Engage"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy",
+   "evidence": "Received emails in the Exchange mailbox",
+   "id": "SEC-080",
+   "msDate": "2026-08-19"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "非アクティブの対象外",
+   "value": "OneDrive、システム作成サイト、アプリカタログ、ルートサイト、ホームサイト、共有・プライベートチャネルのサイトは対象外。",
+   "detail": "",
+   "tokens": [
+    "Home sites",
+    "App catalog sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy",
+   "evidence": "The following sites are out of scope",
+   "id": "SEC-081",
+   "msDate": "2026-08-19"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "ポリシーの対象指定",
+   "value": "ポリシーの対象は CSV で最大 10,000 件の URL を指定できる。CSV はテナントのドメインの URL のみ。",
+   "detail": "保持ポリシー・保持ホールドのあるサイトを含めるかも選べる。",
+   "tokens": [
+    "10,000 URLs"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy",
+   "evidence": "Upload a CSV file with a list of up to 10,000 URLs",
+   "id": "SEC-082",
+   "msDate": "2026-08-19"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "強制措置の種類",
+   "value": "3 回の月次通知で応答がないときの措置は「何もしない」「読み取り専用」「読み取り専用期間後にアーカイブ」から選ぶ。",
+   "detail": "読み取り専用期間は 3・6・9・12 か月。アーカイブは Microsoft 365 Archive の有効化が必要。",
+   "tokens": [
+    "Read-only access",
+    "Microsoft 365 Archive"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy",
+   "evidence": "configurable duration (3, 6, 9, or 12 months)",
+   "id": "SEC-083",
+   "msDate": "2026-08-19"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "何もしない場合の通知",
+   "value": "「何もしない」では 3 か月通知後 3 か月休止し、6 か月後も非アクティブなら月次通知を再開する。",
+   "detail": "",
+   "tokens": [
+    "Do nothing"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy",
+   "evidence": "no notifications for the next three months",
+   "id": "SEC-084",
+   "msDate": "2026-08-19"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "サイトの認定",
+   "value": "通知メールの Certify site で認定すると、そのサイトの活動は 1 年間チェックされない。",
+   "detail": "通知メールのリンクを開いただけでは活動にならず、1 時間以内の読み取りも数えない。編集は活動。",
+   "tokens": [
+    "Certify site",
+    "one year"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy",
+   "evidence": "doesn't check the site's activity for one year",
+   "id": "SEC-085",
+   "msDate": "2026-08-19"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "通知の除外上限",
+   "value": "通知の除外リストには最大 100 エントリ (ユーザー・Microsoft 365 グループ・セキュリティグループ) を入れられる。",
+   "detail": "除外は通知先の判定だけで、サイトの評価や権限は変わらない。",
+   "tokens": [
+    "100 entries"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy",
+   "evidence": "You can add up to 100 entries to the exclusion list.",
+   "id": "SEC-086",
+   "msDate": "2026-08-19"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "メールのカスタマイズ",
+   "value": "通知メールは件名 100 文字・本文 500 文字までカスタマイズでき、カスタムドメインの設定が前提。未設定時は noreply@sharepoint.com から送る。",
+   "detail": "ドメイン設定は全体管理者のみ。",
+   "tokens": [
+    "noreply@sharepoint.com",
+    "500 characters"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy",
+   "evidence": "send default emails from noreply@sharepoint.com",
+   "id": "SEC-087",
+   "msDate": "2026-08-19"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "読み取り専用の解除",
+   "value": "読み取り専用はサイト所有者には解除できず、管理センターの Active sites で Unlock する。アーカイブの再有効化もテナント管理者のみ。",
+   "detail": "",
+   "tokens": [
+    "Unlock",
+    "Reactivate"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy",
+   "evidence": "Site owners can't remove a site from read-only mode",
+   "id": "SEC-088",
+   "msDate": "2026-08-19"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "重複ポリシーの通知",
+   "value": "同種のポリシーが同じサイトを含む場合、過去 30 日以内に通知済みなら追加通知は送らない (Notified by another policy)。",
+   "detail": "通知履歴は同種ポリシーの対象から 90 日外れるとリセット。",
+   "tokens": [
+    "Notified by another policy",
+    "90 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-lifecycle-management",
+   "evidence": "If a notification was sent within the last 30 days",
+   "id": "SEC-089",
+   "msDate": "2026-07-01"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "所有権ポリシー",
+   "value": "サイト所有権ポリシーは所有者・サイト管理者・両方の最小人数を定め、満たさないサイトを検出し通知する。",
+   "detail": "例として最小 2 人にすると所有者 1 人のサイトを検出。",
+   "tokens": [
+    "minimum owner count"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-ownership-policy",
+   "evidence": "setting the minimum owner count to 2",
+   "id": "SEC-090",
+   "msDate": "2026-05-14"
+  },
+  {
+   "area": "サイトライフサイクル管理",
+   "topic": "証明の間隔",
+   "value": "サイト証明ポリシーの証明間隔は 3 か月・6 か月・12 か月から選ぶ。",
+   "detail": "最近証明済みのサイトと新規作成サイト (猶予期間) はスキップ。除外は最大 100 サイト。",
+   "tokens": [
+    "3 months, 6 months, and 12 months"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/request-site-attestations",
+   "evidence": "(3 months, 6 months, and 12 months)",
+   "id": "SEC-091",
+   "msDate": "2026-06-26"
+  },
+  {
+   "area": "変更履歴・カタログ・その他 SAM",
+   "topic": "変更履歴レポート",
+   "value": "変更履歴レポートは過去 180 日のサイト設定・組織設定の変更を CSV で確認でき、最大 10 件作れる。",
+   "detail": "Purview の監査ログを有効にする必要がある。グローバル閲覧者は作成・削除不可でダウンロードのみ。",
+   "tokens": [
+    "180 days",
+    "Change history"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-history-report",
+   "evidence": "Create up to 10 reports",
+   "id": "SEC-092",
+   "msDate": "2026-05-14"
+  },
+  {
+   "area": "変更履歴・カタログ・その他 SAM",
+   "topic": "最近の操作パネル",
+   "value": "最近の操作パネルは自分が過去 30 日に行ったサイトプロパティ変更の直近 30 件を表示する (他の管理者分は出ない)。",
+   "detail": "SAM がないと現在のセッション分のみ。グローバル閲覧者は使えない。",
+   "tokens": [
+    "Your recent actions"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/recent-actions-panel",
+   "evidence": "This feature only shows changes made by you",
+   "id": "SEC-093",
+   "msDate": "2026-05-14"
+  },
+  {
+   "area": "変更履歴・カタログ・その他 SAM",
+   "topic": "カタログ管理",
+   "value": "カタログ管理は Entra ID と SharePoint のメタデータからサイトをカテゴリとグループに自動分類する。組み込みは 1 時間ごと更新。",
+   "detail": "CSV のカテゴリは 1 カテゴリ最大 20 グループ。カスタムプロパティは最大 20 個、対象最大 20,000 サイト。",
+   "tokens": [
+    "Catalog management",
+    "every hour"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/catalog-management",
+   "evidence": "refreshed every hour",
+   "id": "SEC-094",
+   "msDate": "2026-10-08"
+  },
+  {
+   "area": "変更履歴・カタログ・その他 SAM",
+   "topic": "アプリのサイト作成制限",
+   "value": "Set-SPORestrictedSiteCreationForApps で非 Microsoft アプリのサイト作成を拒否 (既定) か許可モードで制限する。プレビュー機能。",
+   "detail": "SiteType は All・SharePoint・OneDrive・Team・Communication。アプリ ID リストは毎回置き換え。",
+   "tokens": [
+    "Deny mode",
+    "RestrictedSiteCreationApps"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-site-creation-by-apps",
+   "evidence": "the default mode is set to deny",
+   "id": "SEC-095",
+   "msDate": "2026-05-14"
+  },
+  {
+   "area": "変更履歴・カタログ・その他 SAM",
+   "topic": "SharePoint 通知",
+   "value": "SharePoint モバイルアプリの通知は既定で有効で、管理者が全ユーザー分をオフにできる (Set-SPOTenant -NotificationsInSharePointEnabled)。",
+   "detail": "US 政府環境と 21Vianet では通知は使えない。",
+   "tokens": [
+    "NotificationsInSharePointEnabled"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/notifications",
+   "evidence": "By default, SharePoint mobile app users can receive notifications",
+   "id": "SEC-096",
+   "msDate": "2021-03-01"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "旧レコード管理機能の廃止",
+   "value": "情報管理ポリシー、インプレースレコード管理、文書削除ポリシー、サイト閉鎖・削除ポリシーは 2026 年 4 月にサポート終了。",
+   "detail": "Record Center テンプレートと Content Organizer は 2025 年 1 月に終了。Purview への移行が推奨。",
+   "tokens": [
+    "April 2026",
+    "Content Organizer"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/use-microsoft-purview-risk-and-compliance-solutions",
+   "evidence": "April 2026 - The following features will no longer be supported",
+   "id": "SEC-097",
+   "msDate": "2023-10-25"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "保持ポリシーと旧ポリシー",
+   "value": "保持ポリシーや保持ラベルポリシーが有効な間、サイトのコンテンツタイプポリシーや情報管理ポリシーは無視される。",
+   "detail": "",
+   "tokens": [
+    "information management policies"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/use-microsoft-purview-risk-and-compliance-solutions",
+   "evidence": "those policies continue to be ignored",
+   "id": "SEC-098",
+   "msDate": "2023-10-25"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "保持ホールドライブラリ",
+   "value": "保持対象の項目が編集・削除されると、元の内容が非表示のシステム領域である保持ホールドライブラリにコピーされる。",
+   "detail": "ライブラリは必要時に自動作成。中のファイルを自分で編集・削除・移動することはサポートされない。",
+   "tokens": [
+    "Preservation Hold library"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/retention-policies-sharepoint",
+   "evidence": "the original content is copied to the Preservation Hold library",
+   "id": "SEC-099",
+   "msDate": "2025-09-22"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "初回編集とバージョン",
+   "value": "保持ポリシーでは新しいコンテンツの初回編集時は保持ホールドライブラリにコピーされず、全バージョン保持にはバージョン管理が必要。",
+   "detail": "標準の保持ラベルは編集ではコピーせず、削除時のみコピー。",
+   "tokens": [
+    "versioning"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/retention-policies-sharepoint",
+   "evidence": "isn't copied to the Preservation Hold library the first time",
+   "id": "SEC-100",
+   "msDate": "2025-09-22"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "保持期限後の削除",
+   "value": "保持期限切れの項目は第 2 段階のごみ箱へ移り 93 日後に完全削除される。タイマージョブの実行には最大 7 日かかる。",
+   "detail": "保持ホールドライブラリから直接は完全削除しない。",
+   "tokens": [
+    "93 days",
+    "seven days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/retention-policies-sharepoint",
+   "evidence": "The timer job can take up to seven days to run.",
+   "id": "SEC-101",
+   "msDate": "2025-09-22"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "保持と 30 日判定",
+   "value": "保持ホールドライブラリに 30 日を超えて置かれた内容を、タイマージョブが保持設定のクエリと照合する。",
+   "detail": "",
+   "tokens": [
+    "30 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/retention-policies-sharepoint",
+   "evidence": "more than 30 days",
+   "id": "SEC-102",
+   "msDate": "2025-09-22"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "保持とバージョン上限",
+   "value": "保持ポリシーや eDiscovery ホールドの対象項目は、保持期間が来るまでライブラリのバージョン上限が無視される。",
+   "detail": "保持ラベルのみの場合はバージョン上限が守られ古い版は自動削除されるが、ユーザーは版を削除できない。",
+   "tokens": [
+    "versioning limits"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/retention-policies-sharepoint",
+   "evidence": "the versioning limits for the document library are ignored",
+   "id": "SEC-103",
+   "msDate": "2025-09-22"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "保持の対象範囲",
+   "value": "保持ポリシーはリスト項目に非対応で、保持ラベルはシステムリストを除くリスト項目に対応。アーカイブ済みサイトも保持の対象。",
+   "detail": "LockState が NoAccess か ReadOnly のサイトでは項目を削除できない。サイトはインデックスされている必要あり。",
+   "tokens": [
+    "List items",
+    "LockState"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/retention-policies-sharepoint",
+   "evidence": "List items aren't supported by retention policies",
+   "id": "SEC-104",
+   "msDate": "2025-09-22"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "退職者の OneDrive",
+   "value": "Entra ID でユーザーを削除すると OneDrive の保持期間が始まり、既定は 30 日。OrphanedPersonalSitesRetentionPeriod で 30〜3650 日。",
+   "detail": "ライセンス削除やサインインブロックでは開始しない。既定でマネージャーにアクセスが委任される。",
+   "tokens": [
+    "OrphanedPersonalSitesRetentionPeriod",
+    "3650"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "evidence": "The value range is in days, between 30 and 3650.",
+   "id": "SEC-105",
+   "msDate": "2026-09-23"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "OneDrive 削除の流れ",
+   "value": "保持期間終了の 7 日前にマネージャー等へ通知され、期間後は OneDrive がサイトコレクションのごみ箱に移り 93 日保持される。",
+   "detail": "ごみ箱はインデックスされないため eDiscovery ホールドは見つけられない。復元は PowerShell。",
+   "tokens": [
+    "93 days",
+    "Seven days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion",
+   "evidence": "Seven days before the OneDrive retention period expires",
+   "id": "SEC-106",
+   "msDate": "2026-06-02"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "ライセンスなし OneDrive",
+   "value": "有効なライセンスのない OneDrive は、ライセンスなしの 93 日目に自動的にアーカイブされる。",
+   "detail": "アーカイブ状態でも保持設定・eDiscovery・ホールドは守られる。",
+   "tokens": [
+    "93rd unlicensed day"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion",
+   "evidence": "automatically archived on their 93rd unlicensed day",
+   "id": "SEC-107",
+   "msDate": "2026-06-02"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "コンテナー用秘密度ラベル",
+   "value": "秘密度ラベルでサイトのプライバシー、外部ユーザーアクセス、外部共有、アンマネージドデバイス、認証コンテキストを制御できる。",
+   "detail": "サイト内のアイテムはラベルを継承せず、暗号化やマーキングは適用されない。",
+   "tokens": [
+    "Groups & sites",
+    "Execute-AzureAdLabelSync"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites",
+   "evidence": "Items in these containers however, do not inherit the labels",
+   "id": "SEC-108",
+   "msDate": "2026-05-07"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "ラベルのデバイス設定",
+   "value": "ラベルのアンマネージドデバイス設定はテナント設定より緩いと効果がない。例えば制限付き Web アクセスのテナントでフルアクセスは無効。",
+   "detail": "依存する条件付きアクセスポリシーを作成していない場合も効果なし。",
+   "tokens": [
+    "less restrictive"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites",
+   "evidence": "it will have no effect if it's less restrictive",
+   "id": "SEC-109",
+   "msDate": "2026-05-07"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "ラベル変更の反映待ち",
+   "value": "サイトとグループ用ラベルは新規で 1 時間以上 (共有チャネル制御を含むと 24 時間)、既存ラベルの変更は 24 時間以上待つ。",
+   "detail": "削除は全ラベルポリシーから外して 1 時間以上待ってから行う。",
+   "tokens": [
+    "24 hours",
+    "one hour"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites",
+   "evidence": "Existing label: Wait at least 24 hours.",
+   "id": "SEC-110",
+   "msDate": "2026-05-07"
+  },
+  {
+   "area": "保持・秘密度ラベル・コンプライアンス",
+   "topic": "MembersCanShare",
+   "value": "ラベルの詳細設定 MembersCanShare で、サイトの共有権限を MemberShareAll・MemberShareFileAndFolder・MemberShareNone から設定できる。",
+   "detail": "Set-Label -AdvancedSettings で設定する PowerShell のみの構成。",
+   "tokens": [
+    "MembersCanShare",
+    "MemberShareNone"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites",
+   "evidence": "Set-Label -Identity 8faca7b8-8d20-48a3-8ea2-0f96310a848e",
+   "id": "SEC-111",
+   "msDate": "2026-05-07"
+  }
+ ],
+ "ops": [
+  {
+   "task": "アンマネージドデバイスの制限",
+   "when": "初期設定",
+   "ui": "Policies > Access control > Unmanaged devices",
+   "ps": "Set-SPOTenant -ConditionalAccessPolicy AllowLimitedAccess\nSet-SPOSite -Identity https://contoso.sharepoint.com/sites/research -ConditionalAccessPolicy BlockAccess",
+   "steps": [
+    "SharePoint 管理センターの Access control を開く",
+    "Unmanaged devices を選ぶ",
+    "Allow limited, web-only access または Block access を選んで Save",
+    "Apps that don't use modern authentication も Block access にする",
+    "サイト単位は Entra でアプリによる制限のポリシーを作ってから Set-SPOSite で設定"
+   ],
+   "notes": "反映は最大 24 時間で既存サインインには効かない。サイト単位はテナント設定以上に厳しくする。Anyone リンクは対象外。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices",
+   "id": "SEC-OPS-01",
+   "msDate": "2026-01-26"
+  },
+  {
+   "task": "場所 (IP) ベースのアクセス制限",
+   "when": "初期設定",
+   "ui": "Policies > Access control > Network location",
+   "ps": "Set-SPOTenant -IPAddressAllowList \"172.16.0.0, 192.168.1.0/27\"\nSet-SPOTenant -IPAddressEnforcement $true",
+   "steps": [
+    "自分の接続元 IP を含む許可範囲を決める",
+    "Access control の Network location を開く",
+    "Allow access only from specific IP address ranges をオンにする",
+    "IP アドレスと範囲をカンマ区切りで入力して保存",
+    "Exchange と Viva Engage にも同じ範囲を設定"
+   ],
+   "notes": "自分の IP を含めないと管理センターと PowerShell からも締め出される。重複範囲はエラー。反映は最大 15 分。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-based-on-network-location",
+   "id": "SEC-OPS-02",
+   "msDate": "2024-05-02"
+  },
+  {
+   "task": "アイドルセッションのサインアウト",
+   "when": "初期設定",
+   "ui": "Policies > Access control > Idle session sign-out",
+   "ps": "Set-SPOBrowserIdleSignOut -Enabled $true -WarnAfter (New-TimeSpan -Minutes 45) -SignOutAfter (New-TimeSpan -Hours 1)\nGet-SPOBrowserIdleSignOut",
+   "steps": [
+    "Access control の Idle session sign-out を開く",
+    "Sign out inactive users automatically をオンにする",
+    "サインアウトまでの時間と事前警告の時間を選ぶ",
+    "Save を選ぶ",
+    "Get-SPOBrowserIdleSignOut で値を確認"
+   ],
+   "notes": "Entra ID P1/P2 が必要。組織全体のみ。SignOutAfter は WarnAfter より大きくする。反映約 15 分で既存セッションは対象外。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sign-out-inactive-users",
+   "id": "SEC-OPS-03",
+   "msDate": "2026-01-26"
+  },
+  {
+   "task": "認証コンテキストのサイト適用",
+   "when": "随時",
+   "ui": "Microsoft Entra Conditional Access > Authentication context",
+   "ps": "Set-SPOSite -Identity https://contoso.sharepoint.com/sites/research -ConditionalAccessPolicy AuthenticationContext -AuthenticationContextName \"Sensitive information - guest terms of use\"",
+   "steps": [
+    "Entra で認証コンテキストを作り Publish to apps を選ぶ",
+    "そのコンテキストを対象にした条件付きアクセスポリシーを作る",
+    "Set-SPOSite でサイトに直接適用するか、秘密度ラベルに設定する",
+    "対象サイトで利用アプリの動作を確認する"
+   ],
+   "notes": "ルートサイトには適用不可。同期アプリ、モバイルアプリ、Viva Engage、Outlook 連携などは動かない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/authentication-context-example",
+   "id": "SEC-OPS-04",
+   "msDate": "2026-07-28"
+  },
+  {
+   "task": "非アクティブサイトポリシー作成",
+   "when": "初期設定",
+   "ui": "Policies > Site lifecycle management > Inactive site policies",
+   "ps": "",
+   "steps": [
+    "Inactive site policies の Open から + Create policy",
+    "対象 (テンプレート等、または最大 10,000 URL の CSV) を指定",
+    "非アクティブ期間、通知先、3 回通知後の措置を設定",
+    "必要ならメール文面と除外 (最大 100) を設定",
+    "名前を付けてシミュレーションかアクティブを選び Finish"
+   ],
+   "notes": "事前に RAC 等が所有者の認定を妨げないか確認。アーカイブ措置には Microsoft 365 Archive の有効化が必要。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy",
+   "id": "SEC-OPS-05",
+   "msDate": "2026-08-19"
+  },
+  {
+   "task": "サイト所有権ポリシー作成",
+   "when": "初期設定",
+   "ui": "Policies > Site lifecycle management > Site ownership policies",
+   "ps": "",
+   "steps": [
+    "Site ownership policies の Open から + Create policy",
+    "対象サイトを指定 (CSV は最大 10,000 URL)",
+    "所有者・管理者の区別と最小人数を設定",
+    "名前を付けてモードを選び Finish",
+    "毎月のレポートで不足サイトを確認"
+   ],
+   "notes": "同種ポリシーの対象を重ねないことが推奨。無効化や削除で過去の措置は戻らない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-ownership-policy",
+   "id": "SEC-OPS-06",
+   "msDate": "2026-05-14"
+  },
+  {
+   "task": "サイト権限 DAG レポート実行",
+   "when": "四半期",
+   "ui": "Reports > Data access governance",
+   "ps": "Start-SPODataAccessGovernanceInsight -ReportEntity PermissionedUsers -Workload SharePoint -ReportType Snapshot -Name \"OversharingBaselineReport\" -CountOfUsersMoreThan 0\nGet-SPODataAccessGovernanceInsight -ReportEntity PermissionedUsers",
+   "steps": [
+    "Data access governance を開く",
+    "Site permissions across your organization の View reports",
+    "Create report (2 回目以降は Run reports)",
+    "上位 100 サイトを確認し CSV をダウンロード",
+    "必要なサイトに RAC やサイトアクセスレビューを行う"
+   ],
+   "notes": "初回は最大 5 日、再実行は 30 日ごと。NoAccess ロックとアーカイブ済みサイトは含まれない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-site-permissions-report",
+   "id": "SEC-OPS-07",
+   "msDate": "2026-07-16"
+  },
+  {
+   "task": "共有リンク・EEEU レポート実行",
+   "when": "月次",
+   "ui": "Reports > Data access governance > Activity reports",
+   "ps": "Start-SPODataAccessGovernanceInsight -ReportEntity EveryoneExceptExternalUsers -ReportType Snapshot",
+   "steps": [
+    "Activity reports の Sharing links または EEEU の View reports",
+    "EEEU は Create report で名前・テンプレート・種類を指定",
+    "レポートを選んで Run",
+    "Status が完了になったら上位 100 サイトを確認",
+    "Download detailed report で CSV を取得"
+   ],
+   "notes": "過去 28 日が対象。完了まで最大 24 時間、再実行は 24 時間ごと。EEEU レポートは最大 10 個。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-everyone-except-external-user-report",
+   "id": "SEC-OPS-08",
+   "msDate": "2026-05-12"
+  },
+  {
+   "task": "サイトアクセスレビュー依頼",
+   "when": "月次",
+   "ui": "Reports > Data access governance",
+   "ps": "",
+   "steps": [
+    "対応する DAG レポートの View reports を開く",
+    "レポートとサイトを選ぶ",
+    "Initiate site access review を選ぶ",
+    "Customize and preview email で文面を調整",
+    "Send を選び My review requests で状況を確認"
+   ],
+   "notes": "Web からは一度に最大 100 サイト、サイト権限レポートからは月 1,000 件まで。SharePoint サイトのみ。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-access-review",
+   "id": "SEC-OPS-09",
+   "msDate": "2026-07-09"
+  },
+  {
+   "task": "制限付きサイトアクセス適用",
+   "when": "随時",
+   "ui": "Sites > Active sites > Settings > Restricted site access",
+   "ps": "Set-SPOTenant -EnableRestrictedAccessControl $true\nSet-SPOSite -Identity <siteurl> -RestrictedAccessControl $true\nSet-SPOSite -Identity <siteurl> -AddRestrictedAccessControlGroups <comma separated group GUIDS>",
+   "steps": [
+    "Policies > Access control > Site-level access restriction で Allow access restriction",
+    "Active sites で対象サイトを選ぶ",
+    "Settings タブの Restricted site access で Edit",
+    "Restrict SharePoint site access to only users in specified groups をオン",
+    "グループ (最大 10) を追加して Save"
+   ],
+   "notes": "組織の有効化は最大 1 時間。グループに入れても権限は付与されない。チャネルサイトは個別設定。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control",
+   "id": "SEC-OPS-10",
+   "msDate": "2026-07-30"
+  },
+  {
+   "task": "Copilot からのサイト除外",
+   "when": "随時",
+   "ui": "Sites > Active sites > Settings > Restrict content from Microsoft Copilot",
+   "ps": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true\nGet-SPOSite -Identity <site-url> | Select RestrictContentOrgWideSearch",
+   "steps": [
+    "DAG やコンテンツ管理評価で対象サイトを選ぶ",
+    "Active sites で対象サイトを選ぶ",
+    "Settings タブで Restrict content from Microsoft Copilot をオン",
+    "Save を選ぶ",
+    "見直し完了後に $false で解除"
+   ],
+   "notes": "SharePoint サイトのみ。権限は変わらない。50 万項目超のサイトは反映に 1 週間以上かかることがある。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery",
+   "id": "SEC-OPS-11",
+   "msDate": "2026-10-11"
+  },
+  {
+   "task": "ダウンロード禁止ポリシー",
+   "when": "随時",
+   "ui": "",
+   "ps": "Set-SPOSite -Identity <SiteURL> -BlockDownloadPolicy $true -ExcludeBlockDownloadPolicySiteOwners $true",
+   "steps": [
+    "SharePoint Online Management Shell で接続",
+    "Set-SPOSite -BlockDownloadPolicy $true を実行",
+    "必要に応じ所有者やグループを除外",
+    "必要なら ReadOnlyForBlockDownloadPolicy で読み取り専用にする",
+    "利用アプリ (Power Apps 等) の動作を確認"
+   ],
+   "notes": "組織レベルでは設定不可。アプリカタログのサイトでは .sppkg 更新が失敗することがある。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/block-download-from-sites",
+   "id": "SEC-OPS-12",
+   "msDate": "2026-05-14"
+  },
+  {
+   "task": "OneDrive の利用者制限",
+   "when": "初期設定",
+   "ui": "Policies > Access control > Restrict OneDrive access",
+   "ps": "",
+   "steps": [
+    "Access control を開く",
+    "Restrict OneDrive access を選ぶ",
+    "Restrict OneDrive access to only users in specified security groups を選ぶ",
+    "セキュリティグループ (最大 10) を追加",
+    "Save を選ぶ"
+   ],
+   "notes": "グループ外のユーザーは自分の OneDrive にも入れなくなる。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/limit-access",
+   "id": "SEC-OPS-13",
+   "msDate": "2026-07-01"
+  },
+  {
+   "task": "変更履歴レポート作成",
+   "when": "月次",
+   "ui": "Reports > Change history",
+   "ps": "",
+   "steps": [
+    "Purview で監査ログが有効か確認",
+    "Change history で Create report",
+    "Site settings か Organization settings を選ぶ",
+    "期間・サイト・ユーザーを指定して Create report",
+    "完了後 Download report で CSV を取得"
+   ],
+   "notes": "過去 180 日まで。一覧は 10 件までなので古いものは削除する。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-history-report",
+   "id": "SEC-OPS-14",
+   "msDate": "2026-05-14"
+  },
+  {
+   "task": "RAC の保護状況レポート",
+   "when": "月次",
+   "ui": "",
+   "ps": "Start-SPORestrictedAccessForSitesInsights -RACProtectedSites\nGet-SPORestrictedAccessForSitesInsights -RACProtectedSites -ReportId <Report GUID> -Action Download",
+   "steps": [
+    "Start で RACProtectedSites か ActionsBlockedByPolicy のレポートを作る",
+    "Get で状態を確認",
+    "ReportId を指定して内容を表示",
+    "-Action Download で保存",
+    "拒否が多いユーザーやサイトを確認"
+   ],
+   "notes": "生成に数時間。21Vianet では不可。拒否は過去 28 日、表示は上位 100 件。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control",
+   "id": "SEC-OPS-15",
+   "msDate": "2026-07-30"
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/authentication",
+   "title": "SharePoint authentication - SharePoint in Microsoft 365",
+   "msDate": "2026-01-26"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/safeguarding-your-data",
+   "title": "Cloud data security measures in SharePoint & OneDrive - SharePoint in Microsoft 365",
+   "msDate": "2025-01-13"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices",
+   "title": "Control access from unmanaged devices - SharePoint in Microsoft 365",
+   "msDate": "2026-01-26"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-based-on-network-location",
+   "title": "Network location-based access to SharePoint and OneDrive - SharePoint in Microsoft 365",
+   "msDate": "2024-05-02"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sign-out-inactive-users",
+   "title": "Sign out inactive users - SharePoint in Microsoft 365",
+   "msDate": "2026-01-26"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/authentication-context-example",
+   "title": "Conditional Access policy - SharePoint in Microsoft 365",
+   "msDate": "2026-07-28"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/advanced-management",
+   "title": "SharePoint Advanced Management overview - SharePoint in Microsoft 365",
+   "msDate": "2026-06-29"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites",
+   "title": "Prerequisites for SharePoint Advanced Management - SharePoint in Microsoft 365",
+   "msDate": "2026-06-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-features-copilot-license",
+   "title": "SharePoint Advanced Management features in Microsoft Copilot licenses - SharePoint in Microsoft 365",
+   "msDate": "2026-06-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/content-governance-agent",
+   "title": "SharePoint Admin Agent overview - SharePoint in Microsoft 365",
+   "msDate": "2026-10-09"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-lifecycle-management",
+   "title": "SharePoint site lifecycle management - SharePoint in Microsoft 365",
+   "msDate": "2026-07-01"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-ownership-policy",
+   "title": "Create a SharePoint site ownership policy - SharePoint in Microsoft 365",
+   "msDate": "2026-05-14"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy",
+   "title": "Manage inactive sites using inactive site policies - SharePoint in Microsoft 365",
+   "msDate": "2026-08-19"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/request-site-attestations",
+   "title": "Request recurring site attestations for SharePoint sites - SharePoint in Microsoft 365",
+   "msDate": "2026-06-26"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/catalog-management",
+   "title": "Catalog management in SharePoint Advanced Management - SharePoint in Microsoft 365",
+   "msDate": "2026-10-08"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-history-report",
+   "title": "Create change history reports - SharePoint in Microsoft 365",
+   "msDate": "2026-05-14"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/recent-actions-panel",
+   "title": "Review your recent changes to SharePoint site properties - SharePoint in Microsoft 365",
+   "msDate": "2026-05-14"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-site-creation-by-apps",
+   "title": "Restrict OneDrive and SharePoint site creation by apps - SharePoint in Microsoft 365",
+   "msDate": "2026-05-14"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control",
+   "title": "Restrict SharePoint site access with Microsoft 365 groups and Microsoft Entra security groups - SharePoint in Microsoft 365",
+   "msDate": "2026-07-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/content-management-assessment",
+   "title": "Assess your organization's content management status - SharePoint in Microsoft 365",
+   "msDate": "2026-05-05"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/block-download-from-sites",
+   "title": "Block download policy for SharePoint sites and OneDrive - SharePoint in Microsoft 365",
+   "msDate": "2026-05-14"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery",
+   "title": "Restrict discovery of SharePoint sites and content - SharePoint in Microsoft 365",
+   "msDate": "2026-10-11"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports",
+   "title": "Data access governance reports for SharePoint sites - SharePoint in Microsoft 365",
+   "msDate": "2026-07-09"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-site-permissions-report",
+   "title": "Data access governance reports - get site permission states snapshot report for SharePoint sites - SharePoint in Microsoft 365",
+   "msDate": "2026-07-16"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-sharing-links-report",
+   "title": "Data access governance reports - get sharing links activity report for SharePoint sites - SharePoint in Microsoft 365",
+   "msDate": "2026-04-03"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/data-access-governance-everyone-except-external-user-report",
+   "title": "Data access governance reports - get the 'Everyone except external users' (EEEU) activity report for SharePoint sites - SharePoint in Microsoft 365",
+   "msDate": "2026-05-12"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-access-review",
+   "title": "Initiate site access reviews for Data access governance reports - SharePoint in Microsoft 365",
+   "msDate": "2026-07-09"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-policy-comparison",
+   "title": "Site policy comparison reports for SharePoint sites - SharePoint in Microsoft 365",
+   "msDate": "2025-08-27"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/limit-access",
+   "title": "Restrict OneDrive access by security group - SharePoint in Microsoft 365",
+   "msDate": "2026-07-01"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/onedrive-site-access-restriction",
+   "title": "Restrict access to a user's OneDrive content to people in a group - SharePoint in Microsoft 365",
+   "msDate": "2026-07-01"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-sharepoint-search",
+   "title": "Restricted SharePoint Search - SharePoint in Microsoft 365",
+   "msDate": "2026-07-06"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion",
+   "title": "OneDrive retention and deletion - SharePoint in Microsoft 365",
+   "msDate": "2026-06-02"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/notifications",
+   "title": "Control notifications in the SharePoint mobile app - SharePoint in Microsoft 365",
+   "msDate": "2021-03-01"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/use-microsoft-purview-risk-and-compliance-solutions",
+   "title": "Use Microsoft Purview risk and compliance solutions instead of the older information management and records management features in SharePoint for Microsoft 365 - SharePoint in Microsoft 365",
+   "msDate": "2023-10-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites",
+   "title": "Use sensitivity labels to protect collaborative workspaces (groups and sites)",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/purview/retention-policies-sharepoint",
+   "title": "Learn about retention for SharePoint and OneDrive",
+   "msDate": "2025-09-22"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "title": "Set-SPOTenant (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-09-23"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+   "title": "Set-SPOSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-10-06"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spobrowseridlesignout",
+   "title": "Set-SPOBrowserIdleSignOut (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spobrowseridlesignout",
+   "title": "Get-SPOBrowserIdleSignOut (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight",
+   "title": "Start-SPODataAccessGovernanceInsight (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-02-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spodataaccessgovernanceinsight",
+   "title": "Get-SPODataAccessGovernanceInsight (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-02-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/start-sporestrictedaccessforsitesinsights",
+   "title": "Start-SPORestrictedAccessForSitesInsights (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-06-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-sporestrictedaccessforsitesinsights",
+   "title": "Get-SPORestrictedAccessForSitesInsights (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sporestrictedsitecreationforapps",
+   "title": "Set-SPORestrictedSiteCreationForApps (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-06-02"
+  }
+ ],
+ "unverified": [
+  "Set-SPOBrowserIdleSignOut の WarnAfter/SignOutAfter に既定の時間は書かれていない (パラメーター既定値 None)。管理センター画面の選択肢の値もページ本文に無く未確認。",
+  "非アクティブサイトポリシーで選べる非アクティブ期間の値は本文に無い (実行レポートは 6 か月非アクティブのサイトを列挙と記載)。",
+  "unmanaged devices のページは -ReadOnlyForUnmanagedDevices を組織・サイト両方で使えると書くが、Set-SPOTenant のリファレンスには無く、Set-SPOSite にのみある。",
+  "RAC 外への共有制限で、入れ子のセキュリティグループへの共有を restricted-access-control は可能、onedrive-site-access-restriction は現在不可と書いており食い違う。",
+  "共有リンク DAG レポートは本文で『過去 28 日』と『上位 100 サイト: 過去 30 日』の両方の表記がある。",
+  "サイトポリシー比較は比較に使うファイルを『最近使った最大 5 ファイル』と『上位 10 ファイル』の両方で記載している。",
+  "Start-SPORestrictedContentDiscoverabilityReport / Get-SPORestrictedContentDiscoverabilityReport は RCD ページに記載があるがコマンドレットのリファレンスページが 404 で確認できないため ops に入れていない。RSS 用 Set-SPOTenantRestrictedSearchMode 等のページも 404。",
+  "Set-SPOTenant -RestrictedAccessControlForSitesErrorHelpLink はリファレンス上 RestrictedAccessControlforSitesErrorHelpLink (f が小文字) と表記。",
+  "コマンドレットページ (Set-SPOSite ほか) は ms.date が空のため、msDate には updated_at の日付を入れた。"
+ ]
+}

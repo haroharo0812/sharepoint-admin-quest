@@ -1,0 +1,1689 @@
+{
+ "facts": [
+  {
+   "id": "LIM-001",
+   "area": "テナント容量",
+   "topic": "テナント容量の計算式",
+   "value": "組織全体の容量は 1 TB + 購入ライセンスごとに 10GB(Business/Enterprise/Office 365/SharePoint Plan)。",
+   "detail": "Frontline(F1/F3)は 1TB のみ。各ライセンスユーザーの OneDrive は含まない(脚注4)。",
+   "tokens": [
+    "1 TB + 10GB per license purchased"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "1 TB + 10GB per license purchased"
+  },
+  {
+   "id": "LIM-002",
+   "area": "テナント容量",
+   "topic": "容量計算の例",
+   "value": "基本 1 TB でユーザー 100 人なら合計 2 TB(1 TB + ユーザー分 1 TB)。テナント容量は無制限ではない。",
+   "detail": "",
+   "tokens": [
+    "1 TB base + 1 TB from users"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "your storage would be 2 TB (1 TB base"
+  },
+  {
+   "id": "LIM-003",
+   "area": "テナント容量",
+   "topic": "容量の単位は 2 進 GB",
+   "value": "SharePoint の容量は 2 進ギガバイトで計算し、1 GB = 2^30 バイト。",
+   "detail": "",
+   "tokens": [
+    "binary Gigabytes"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "SharePoint storage is calculated in binary Gigabytes (GB)"
+  },
+  {
+   "id": "LIM-004",
+   "area": "テナント容量",
+   "topic": "追加容量の単位",
+   "value": "追加ストレージは 1GB 単位(テナントごと)で購入でき、購入量に上限はない。",
+   "detail": "Office 365 Extra File Storage を持つ場合は容量が加算される。",
+   "tokens": [
+    "Extra storage",
+    "unlimited amount"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "You can purchase an unlimited amount of more SharePoint storage"
+  },
+  {
+   "id": "LIM-005",
+   "area": "テナント容量",
+   "topic": "OneDrive 単体プランの寄与",
+   "value": "OneDrive 単体プランはライセンスあたり 0.50 GB をテナント容量に加える。",
+   "detail": "",
+   "tokens": [
+    "0.50 GB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "OneDrive standalone plans will contribute to 0.50 GB per license"
+  },
+  {
+   "id": "LIM-006",
+   "area": "テナント容量",
+   "topic": "Teams Essentials の容量",
+   "value": "Microsoft Teams Essentials はユーザーあたり 10-GB のストレージが利用できる。",
+   "detail": "",
+   "tokens": [
+    "Teams Essentials",
+    "10-GB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "Microsoft Teams Essentials: 10-GB storage is available per user"
+  },
+  {
+   "id": "LIM-007",
+   "area": "テナント容量",
+   "topic": "超過時の読み取り専用化",
+   "value": "テナントが容量上限を超えて運用し続けると、環境が読み取り専用モードになるおそれがある。",
+   "detail": "読み取り専用中は使用量を減らすか追加容量を購入するまで追加・変更できない場合がある。",
+   "tokens": [
+    "read-only"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "at a risk of your environment being put into ‘read-only’ mode"
+  },
+  {
+   "id": "LIM-008",
+   "area": "テナント容量",
+   "topic": "読み取り専用の一時解除",
+   "value": "購入後に Confirm purchase を選ぶと読み取り専用を最長 14 日間一時解除できる。365 日に 1 回のみ。",
+   "detail": "",
+   "tokens": [
+    "Confirm purchase",
+    "14 days",
+    "365-day"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "Confirm purchase can be used only once in a 365-day period"
+  },
+  {
+   "id": "LIM-009",
+   "area": "テナント容量",
+   "topic": "超過時のサイト作成ブロック",
+   "value": "テナントの容量を超えると、クラシックサイトの作成と PowerShell によるサイト作成がブロックされる。",
+   "detail": "",
+   "tokens": [
+    "classic site creation"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-storage-planning",
+   "msDate": "2026-09-29",
+   "evidence": "classic site creation and site creation through PowerShell is blocked"
+  },
+  {
+   "id": "LIM-010",
+   "area": "テナント容量",
+   "topic": "ごみ箱の容量は合算対象",
+   "value": "サイトのごみ箱が使う容量は組織全体の容量上限に含まれるため、定期的な監視と空にすることが推奨されている。",
+   "detail": "",
+   "tokens": [
+    "Recycle Bin"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "part of the organization's total storage limit"
+  },
+  {
+   "id": "LIM-011",
+   "area": "テナント容量",
+   "topic": "削除済みサイトは集計外",
+   "value": "ごみ箱にある削除済みサイトは組織の使用量に数えない。使用量の更新は最大 48 時間かかる。",
+   "detail": "",
+   "tokens": [
+    "48 hours"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-storage-planning",
+   "msDate": "2026-09-29",
+   "evidence": "It takes up to 48 hours for the storage usage to update"
+  },
+  {
+   "id": "LIM-012",
+   "area": "テナント容量",
+   "topic": "使用量表示の遅れ",
+   "value": "管理センターの使用量には直近 24-48 時間の変更が含まれない。",
+   "detail": "",
+   "tokens": [
+    "24-48 hours"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-collection-storage-limits",
+   "msDate": "2026-07-30",
+   "evidence": "Storage usage doesn't include changes made within the last 24-48 hours"
+  },
+  {
+   "id": "LIM-013",
+   "area": "テナント容量",
+   "topic": "容量の確認場所",
+   "value": "SharePoint 管理センターの Active sites 右上に、全サイトの使用量とサブスクリプションの総容量が表示される。",
+   "detail": "Multi-Geo では全ジオの使用量も表示される。",
+   "tokens": [
+    "Active sites",
+    "Multi-Geo"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-collection-storage-limits",
+   "msDate": "2026-07-30",
+   "evidence": "In the upper right of the page, see the amount of storage"
+  },
+  {
+   "id": "LIM-014",
+   "area": "テナント容量",
+   "topic": "表示サイズの違い",
+   "value": "ライブラリは現行ファイルのサイズ、Storage Metrics 等はバージョン履歴を含む総消費量を示すため値が異なる。",
+   "detail": "",
+   "tokens": [
+    "Storage Metrics",
+    "version history"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-storage-planning",
+   "msDate": "2026-09-29",
+   "evidence": "Storage values can differ across SharePoint experiences"
+  },
+  {
+   "id": "LIM-015",
+   "area": "テナント容量",
+   "topic": "Visio/Project の寄与",
+   "value": "Visio Plan 2 と Project Plan 3/5 はライセンスあたり約 10 GB をテナント容量に加える。",
+   "detail": "",
+   "tokens": [
+    "Visio Plan 2",
+    "approximately 10 GB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "Contribute approximately 10 GB per license to the SharePoint tenant pool"
+  },
+  {
+   "id": "LIM-016",
+   "area": "テナント容量",
+   "topic": "Dynamics 365 の容量",
+   "value": "D365 ライセンスは主に Dataverse 容量に寄与し、SharePoint の容量には直接寄与しない。",
+   "detail": "Sales/CE が SharePoint に文書を保存する場合は SharePoint の容量を消費する。",
+   "tokens": [
+    "Dataverse"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "primarily contribute to Dataverse storage, not SharePoint"
+  },
+  {
+   "id": "LIM-017",
+   "area": "サイト・リストの上限",
+   "topic": "サイトあたり最大容量",
+   "value": "1 サイト(サイトコレクション)の最大容量は全プランで 25 TB。",
+   "detail": "",
+   "tokens": [
+    "25 TB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "Max storage per site (site collection)"
+  },
+  {
+   "id": "LIM-018",
+   "area": "サイト・リストの上限",
+   "topic": "自動から手動戻し時の値",
+   "value": "手動の上限を自動(プール)に切り替えると、全サイトの上限は 25 TB(25600 GB)にリセットされる。",
+   "detail": "",
+   "tokens": [
+    "25600 GB",
+    "pooled storage"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-collection-storage-limits",
+   "msDate": "2026-07-30",
+   "evidence": "SharePoint resets all the limits to 25 TB (25600 GB)"
+  },
+  {
+   "id": "LIM-019",
+   "area": "サイト・リストの上限",
+   "topic": "サイト数の上限",
+   "value": "組織あたりのサイト(サイトコレクション)数は 2 million。",
+   "detail": "500,000 ユーザーを超える場合は Microsoft の担当者に連絡する。",
+   "tokens": [
+    "2 million"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "Sites (site collection) per organization"
+  },
+  {
+   "id": "LIM-020",
+   "area": "サイト・リストの上限",
+   "topic": "ライセンスユーザー数",
+   "value": "Business 系は最大 300 ユーザー、その他のプランは 1-500,000 ユーザー。",
+   "detail": "",
+   "tokens": [
+    "Up to 300",
+    "1-500,000"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "Designed for SMB"
+  },
+  {
+   "id": "LIM-021",
+   "area": "サイト・リストの上限",
+   "topic": "リストのアイテム数",
+   "value": "リストは最大 30 million アイテム、ライブラリは最大 30 million のファイルとフォルダーを持てる。",
+   "detail": "",
+   "tokens": [
+    "30 million"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "A list can have up to 30 million items"
+  },
+  {
+   "id": "LIM-022",
+   "area": "サイト・リストの上限",
+   "topic": "継承を切れない件数",
+   "value": "100,000 アイテムを超えるリスト・ライブラリ・フォルダーは権限継承の解除も再継承もできない。",
+   "detail": "その中の個々のアイテムでは、固有権限の上限まで継承を解除できる。",
+   "tokens": [
+    "100,000 items"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "contains more than 100,000 items, you can't break permissions inheritance"
+  },
+  {
+   "id": "LIM-023",
+   "area": "サイト・リストの上限",
+   "topic": "リスト・ライブラリ数",
+   "value": "サイトコレクションあたりリストとライブラリは合わせて 2,000 まで。",
+   "detail": "",
+   "tokens": [
+    "2,000 lists and libraries"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "2,000 lists and libraries combined per site collection"
+  },
+  {
+   "id": "LIM-024",
+   "area": "サイト・リストの上限",
+   "topic": "サブサイト数",
+   "value": "サブサイトはサイト(サイトコレクション)あたり 2,000 まで。サブサイトよりハブでの整理が推奨されている。",
+   "detail": "",
+   "tokens": [
+    "Subsites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "2,000 per site (site collection)"
+  },
+  {
+   "id": "LIM-025",
+   "area": "サイト・リストの上限",
+   "topic": "ナビゲーションのリンク数",
+   "value": "サイト・ハブ・グローバル・フッターのナビゲーションは各階層で子リンク 500 まで。超過分はエラー。",
+   "detail": "",
+   "tokens": [
+    "500 child links"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "limited to 500 child links at each level"
+  },
+  {
+   "id": "LIM-026",
+   "area": "サイト・リストの上限",
+   "topic": "ハブサイト数",
+   "value": "組織あたりハブサイトは 2,000 まで。",
+   "detail": "",
+   "tokens": [
+    "2,000 hub sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "Your organization is limited to 2,000 hub sites"
+  },
+  {
+   "id": "LIM-027",
+   "area": "サイト・リストの上限",
+   "topic": "サイトのユーザー数",
+   "value": "ユーザーはサイトコレクションあたり 2 million まで。ゲストの招待数に個別の上限はない。",
+   "detail": "",
+   "tokens": [
+    "2 million per site collection"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "2 million per site collection"
+  },
+  {
+   "id": "LIM-028",
+   "area": "サイト・リストの上限",
+   "topic": "SharePoint グループ",
+   "value": "1 ユーザーは 1 サイトで 5,000 グループに所属でき、1 グループは 5,000 ユーザーまで。",
+   "detail": "Microsoft Entra グループの上限は別途 Entra のサービス制限を参照。",
+   "tokens": [
+    "5,000 groups",
+    "5,000 users"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "A user can belong to 5,000 groups per site"
+  },
+  {
+   "id": "LIM-029",
+   "area": "サイト・リストの上限",
+   "topic": "サイトのグループ数",
+   "value": "サイト(サイトコレクション)あたり SharePoint グループは 10,000 まで。",
+   "detail": "",
+   "tokens": [
+    "10,000 groups"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "You can have up to 10,000 groups per site"
+  },
+  {
+   "id": "LIM-030",
+   "area": "サイト・リストの上限",
+   "topic": "固有権限の上限",
+   "value": "リスト・ライブラリ内のアイテムの固有権限はサポート上限 50,000、推奨上限 5,000。",
+   "detail": "",
+   "tokens": [
+    "50,000",
+    "unique permissions"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "The supported limit of unique permissions for items"
+  },
+  {
+   "id": "LIM-031",
+   "area": "サイト・リストの上限",
+   "topic": "バージョン数",
+   "value": "バージョンは 50,000 のメジャーバージョンと 511 のマイナーバージョンまで。",
+   "detail": "",
+   "tokens": [
+    "50,000 major versions",
+    "511 minor versions"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "50,000 major versions and 511 minor versions"
+  },
+  {
+   "id": "LIM-032",
+   "area": "サイト・リストの上限",
+   "topic": "SharePoint ホスト型アプリ",
+   "value": "SharePoint ホスト型アプリケーションは組織あたり 20,000 インスタンスまで。",
+   "detail": "",
+   "tokens": [
+    "20,000 instances"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "20,000 instances per organization"
+  },
+  {
+   "id": "LIM-033",
+   "area": "サイト・リストの上限",
+   "topic": "SharePoint 2013 WF",
+   "value": "SharePoint 2013 ワークフローは終了条件や停止がなければ無期限に動き続ける設計。",
+   "detail": "",
+   "tokens": [
+    "SharePoint 2013 workflows"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "can run in perpetuity by design"
+  },
+  {
+   "id": "LIM-034",
+   "area": "サイト・リストの上限",
+   "topic": "管理メタデータの上限",
+   "value": "用語は合計 1 million、ラベル 2 million、プロパティ 1 million。グローバル用語セットと グループは各 1,000。",
+   "detail": "管理メタデータ列の既定値は最大 50 用語が推奨(超えると検索等の動作は保証されない)。",
+   "tokens": [
+    "1 million total terms",
+    "1,000 global term sets"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "1 million total terms, having a total of 2 million"
+  },
+  {
+   "id": "LIM-035",
+   "area": "サイト・リストの上限",
+   "topic": "サイトのメタデータ",
+   "value": "サイト全体のメタデータはサイトあたり 1000 GB まで。",
+   "detail": "",
+   "tokens": [
+    "1000 GB per site"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "1000 GB per site (metadata rarely reaches this size)"
+  },
+  {
+   "id": "LIM-036",
+   "area": "サイト・リストの上限",
+   "topic": "保留(ホールド)の上限",
+   "value": "全サイト対象の保留は 13、特定の場所を含める/除外する保留は 2,600 まで。",
+   "detail": "保留はテナントあたり 10,000 のコンプライアンスポリシー上限(DLP・情報バリア・秘密度ラベル含む)に数える。",
+   "tokens": [
+    "2,600",
+    "10,000 per tenant"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "SharePoint or OneDrive (specific locations included or excluded): 2,600"
+  },
+  {
+   "id": "LIM-037",
+   "area": "ファイル・同期・移動",
+   "topic": "ファイルのアップロード上限",
+   "value": "1 ファイルのアップロード上限は 250 GB(Teams のファイル、ライブラリ、OneDrive、Viva Engage)。",
+   "detail": "",
+   "tokens": [
+    "250 GB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "250 GB - File upload limit"
+  },
+  {
+   "id": "LIM-038",
+   "area": "ファイル・同期・移動",
+   "topic": "リストの添付ファイル",
+   "value": "リストアイテムに添付するファイルは 250 MB まで(Microsoft Lists と SharePoint リスト)。",
+   "detail": "",
+   "tokens": [
+    "250 MB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "250 MB - File attached to a list item"
+  },
+  {
+   "id": "LIM-039",
+   "area": "ファイル・同期・移動",
+   "topic": "ZIP ダウンロード",
+   "value": "複数ファイルのダウンロード時に自動生成される ZIP は 20 GB まで。",
+   "detail": "",
+   "tokens": [
+    "20 GB",
+    "ZIP downloads"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "20 GB - ZIP downloads"
+  },
+  {
+   "id": "LIM-040",
+   "area": "ファイル・同期・移動",
+   "topic": "パスの長さ",
+   "value": "デコード後のパス全体(フォルダーパス + ファイル名)は 400 文字まで。",
+   "detail": "",
+   "tokens": [
+    "400 characters"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "can't contain more than 400 characters"
+  },
+  {
+   "id": "LIM-041",
+   "area": "ファイル・同期・移動",
+   "topic": "同期の推奨件数",
+   "value": "1 つの OneDrive またはチームサイトのライブラリで同期するファイルは 300,000 以下が推奨。",
+   "detail": "同期対象の全ライブラリ合計で 300,000 アイテム以上でも同じ性能問題が起きうる。ショートカットフォルダーにも適用。",
+   "tokens": [
+    "300,000 files"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "no more than 300,000 files in a single OneDrive"
+  },
+  {
+   "id": "LIM-042",
+   "area": "ファイル・同期・移動",
+   "topic": "サイト間の移動・コピー",
+   "value": "サイト・コンテナー間の移動/コピーは合計 100 GB 以下、30,000 ファイル以下。",
+   "detail": "OneNote ファイルは 2 GB、クロスジオのコピー/移動は 15 GB のファイルサイズ上限。",
+   "tokens": [
+    "100 GB",
+    "30,000 files",
+    "15 GB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "msDate": "2026-10-06",
+   "evidence": "No more than 100 GB total file size"
+  },
+  {
+   "id": "LIM-043",
+   "area": "OneDrive 容量",
+   "topic": "OneDrive 既定容量",
+   "value": "多くのプランで各ユーザーの OneDrive 既定容量は 1 TB。プランとユーザー数により 5 TB まで増やせる。",
+   "detail": "ライセンス変更後、ユーザーが OneDrive にアクセスしてから 24 時間以内に容量が更新される。",
+   "tokens": [
+    "1 TB",
+    "5 TB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-storage-space",
+   "msDate": "2024-11-04",
+   "evidence": "the default storage space for each user's OneDrive is 1 TB"
+  },
+  {
+   "id": "LIM-044",
+   "area": "OneDrive 容量",
+   "topic": "既定容量の最小値",
+   "value": "管理センターで設定する OneDrive の既定容量の最小値は 1 GB。",
+   "detail": "既定値を下げて超過したユーザーの OneDrive は読み取り専用になる。",
+   "tokens": [
+    "minimum storage is 1 GB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-storage-space",
+   "msDate": "2024-11-04",
+   "evidence": "The minimum storage is 1 GB"
+  },
+  {
+   "id": "LIM-045",
+   "area": "OneDrive 容量",
+   "topic": "PowerShell は MB 指定",
+   "value": "Set-SPOTenant -OneDriveStorageQuota は MB で指定(1048576 = 1 TB、5242880 = 5 TB)。",
+   "detail": "ライセンスの許容を超える値は、そのユーザーではライセンス上限に切り下げられる。",
+   "tokens": [
+    "OneDriveStorageQuota",
+    "1048576",
+    "5242880"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-storage-space",
+   "msDate": "2024-11-04",
+   "evidence": "1048576 for 1 TB or 5242880 for 5 TB"
+  },
+  {
+   "id": "LIM-046",
+   "area": "OneDrive 容量",
+   "topic": "MB 値の丸め",
+   "value": "PowerShell の MB 値は GB に切り下げ表示(5000 MB は 4 GB)。1024 MB 未満は 1 GB に切り上げ。",
+   "detail": "",
+   "tokens": [
+    "5000 MB",
+    "1024 MB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-storage-space",
+   "msDate": "2024-11-04",
+   "evidence": "a value of 5000 MB becomes 4 GB"
+  },
+  {
+   "id": "LIM-047",
+   "area": "OneDrive 容量",
+   "topic": "A1 の容量",
+   "value": "Office 365 A1 ユーザーの OneDrive は 100 GB に制限される。",
+   "detail": "",
+   "tokens": [
+    "A1",
+    "100 GB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-user-storage",
+   "msDate": "2025-11-12",
+   "evidence": "For Office 365 A1 users, storage is limited to 100 GB"
+  },
+  {
+   "id": "LIM-048",
+   "area": "OneDrive 容量",
+   "topic": "ライセンス超過の強制",
+   "value": "ライセンスの容量を超えたユーザーの OneDrive は読み取り専用になる(編集・追加不可、ダウンロード・削除は可)。",
+   "detail": "2026年7月1日から展開、7月中旬完了予定(MC1310684)。政府クラウドは対象外。",
+   "tokens": [
+    "read-only state",
+    "MC1310684"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-storage-overquota-enforcement-faq",
+   "msDate": "2026-07-01",
+   "evidence": "their OneDrive enters a read-only state"
+  },
+  {
+   "id": "LIM-049",
+   "area": "OneDrive 容量",
+   "topic": "追加容量パック",
+   "value": "OneDrive Extra Storage は 100 GB〜6 TB のパックをユーザー単位に割り当て、1 ユーザー合計は 25 TB まで。",
+   "detail": "パックは複数ユーザーに分割できない。",
+   "tokens": [
+    "OneDrive Extra Storage",
+    "25 TB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-storage-overquota-enforcement-faq",
+   "msDate": "2026-07-01",
+   "evidence": "A single user's total storage can't exceed 25 TB"
+  },
+  {
+   "id": "LIM-050",
+   "area": "OneDrive 容量",
+   "topic": "A3/A5 の OneDrive 容量",
+   "value": "SharePoint (Plan 2) for Education を含む A3/A5 は OneDrive 5 TB、A1 は 100 GB が権利。",
+   "detail": "",
+   "tokens": [
+    "SharePoint (Plan 2) for Education",
+    "5 TB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-storage-overquota-enforcement-faq",
+   "msDate": "2026-07-01",
+   "evidence": "entitle the user to a 5 TB OneDrive limit"
+  },
+  {
+   "id": "LIM-051",
+   "area": "OneDrive 容量",
+   "topic": "テナント容量との関係",
+   "value": "テナントのプール容量と個人の OneDrive 容量は別。プールへの追加パックで個人の上限は超えられない。",
+   "detail": "OneDrive 内の容量はすべてテナント全体のプールにも数える。",
+   "tokens": [
+    "Shared tenant storage pool"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-storage-overquota-enforcement-faq",
+   "msDate": "2026-07-01",
+   "evidence": "These two types of storage are separate"
+  },
+  {
+   "id": "LIM-052",
+   "area": "OneDrive 容量",
+   "topic": "OneDrive 従量課金",
+   "value": "Microsoft 365 OneDrive Storage(従量課金)は 2026年7月に公開プレビュー。上限 25,600 GB、ライセンス超過分のみ課金。",
+   "detail": "教育・GCC・21Vianet は対象外。切断するとライセンス容量の強制が再開される。",
+   "tokens": [
+    "Microsoft 365 OneDrive Storage",
+    "25,600 GB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/add-storage-space",
+   "msDate": "2026-06-01",
+   "evidence": "The maximum value remains at 25,600 GB"
+  },
+  {
+   "id": "LIM-053",
+   "area": "ごみ箱・削除・復元",
+   "topic": "ごみ箱の保持期間",
+   "value": "削除したアイテムは元の場所から削除した時点から 93 days 保持される。",
+   "detail": "第 1 段階から削除すると第 2 段階(サイトコレクションのごみ箱)へ移り、残りの期間保持される。",
+   "tokens": [
+    "93 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-items-from-site-collection-recycle-bin",
+   "msDate": "2026-08-28",
+   "evidence": "items are retained for 93 days from the time you delete them"
+  },
+  {
+   "id": "LIM-054",
+   "area": "ごみ箱・削除・復元",
+   "topic": "ごみ箱と使用量",
+   "value": "第 1 段階のごみ箱は使用量に数えるが、第 2 段階は数えない。",
+   "detail": "サブサイトは直接第 2 段階に入り、完全に消去するまで使用量に数える。",
+   "tokens": [
+    "first-stage",
+    "second-stage"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-items-from-site-collection-recycle-bin",
+   "msDate": "2026-08-28",
+   "evidence": "The first-stage Recycle Bin contributes to the storage-used metric"
+  },
+  {
+   "id": "LIM-055",
+   "area": "ごみ箱・削除・復元",
+   "topic": "第 2 段階の容量",
+   "value": "サイトコレクションのごみ箱に割り当てられる容量はサイトコレクションのクォータの 200%。変更不可。",
+   "detail": "超えると古いアイテムから消去される。",
+   "tokens": [
+    "200%"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-items-from-site-collection-recycle-bin",
+   "msDate": "2026-08-28",
+   "evidence": "is 200% of the site collection quota"
+  },
+  {
+   "id": "LIM-056",
+   "area": "ごみ箱・削除・復元",
+   "topic": "バックアップの保持",
+   "value": "SharePoint は実際の削除後さらに 14 days 全コンテンツのバックアップを保持し、サポートに復元を依頼できる。",
+   "detail": "バックアップからの復元はサイトコレクション単位で、個別ファイル・リスト・ライブラリは不可。",
+   "tokens": [
+    "14 additional days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-items-from-site-collection-recycle-bin",
+   "msDate": "2026-08-28",
+   "evidence": "retains backups of all content for 14 additional days"
+  },
+  {
+   "id": "LIM-057",
+   "area": "ごみ箱・削除・復元",
+   "topic": "API の削除は即時消去",
+   "value": "CSOM/REST の delete はごみ箱を経由せず即時に消去され、復元できない(recycle はごみ箱へ)。",
+   "detail": "",
+   "tokens": [
+    "CSOM/REST"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-data-deletion",
+   "msDate": "2026-08-28",
+   "evidence": "deleting results in the item being immediately purged"
+  },
+  {
+   "id": "LIM-058",
+   "area": "ごみ箱・削除・復元",
+   "topic": "削除済みサイトの保持",
+   "value": "削除したサイトは 93 日保持され、その後は完全に削除される。",
+   "detail": "グループ接続サイトを復元するとグループも復元されるが、他のグループリソースは 30 日のみ保持。",
+   "tokens": [
+    "93 days",
+    "Deleted sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-site-collection",
+   "msDate": "2025-05-29",
+   "evidence": "Deleted SharePoint sites are retained for 93 days"
+  },
+  {
+   "id": "LIM-059",
+   "area": "ごみ箱・削除・復元",
+   "topic": "完全削除のタイミング",
+   "value": "第 2 段階から消去、保持・バックアップ期間の満了、Remove-SPODeletedSite でハードデリートとなる。",
+   "detail": "ハードデリート時は削除チャンクの暗号化キーも削除される。",
+   "tokens": [
+    "Remove-SPODeletedSite",
+    "Hard deletion"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-data-deletion",
+   "msDate": "2026-08-28",
+   "evidence": "Hard deletion occurs when a user purges deleted items"
+  },
+  {
+   "id": "LIM-060",
+   "area": "ごみ箱・削除・復元",
+   "topic": "Get-SPOSite と削除済み",
+   "value": "ごみ箱にあるサイトコレクションは Get-SPOSite では取得されない(Get-SPODeletedSite を使う)。",
+   "detail": "",
+   "tokens": [
+    "Get-SPOSite"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-sposite",
+   "msDate": "2026-10-02",
+   "evidence": "Site collections in the Recycle Bin will not be retrieved"
+  },
+  {
+   "id": "LIM-061",
+   "area": "未ライセンス OneDrive",
+   "topic": "読み取り専用とアーカイブ",
+   "value": "未ライセンスの OneDrive は 60 日で読み取り専用、93 日でアーカイブされる。",
+   "detail": "EDU、GCC、DoD には適用されない。",
+   "tokens": [
+    "60 unlicensed days",
+    "93 unlicensed days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts",
+   "msDate": "2026-08-26",
+   "evidence": "put into read-only mode after 60 unlicensed days"
+  },
+  {
+   "id": "LIM-062",
+   "area": "未ライセンス OneDrive",
+   "topic": "365 日の未払い時計",
+   "value": "2026年7月1日から未払いの未ライセンス OneDrive は累積 365 日で削除対象。既存分は 2027年7月1日以降。",
+   "detail": "課金を有効にした期間はカウントが止まり、無効化で再開する(累積)。",
+   "tokens": [
+    "July 1, 2026",
+    "July 1, 2027",
+    "365 cumulative"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts",
+   "msDate": "2026-08-26",
+   "evidence": "subject to a cumulative 365-day nonpayment clock"
+  },
+  {
+   "id": "LIM-063",
+   "area": "未ライセンス OneDrive",
+   "topic": "eDiscovery 対象外",
+   "value": "未ライセンスの OneDrive は 275 日目に eDiscovery で利用できなくなる(既定のタイムライン)。",
+   "detail": "",
+   "tokens": [
+    "Day 275"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts",
+   "msDate": "2026-08-26",
+   "evidence": "The account is no longer available in eDiscovery"
+  },
+  {
+   "id": "LIM-064",
+   "area": "未ライセンス OneDrive",
+   "topic": "再アクティブ化の期間",
+   "value": "アーカイブから再アクティブ化すると最大 24 時間でアクセス可能になり、30 日後に自動で再アーカイブされる。",
+   "detail": "",
+   "tokens": [
+    "30 days",
+    "24 hours"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts",
+   "msDate": "2026-08-26",
+   "evidence": "the account remains active for 30 days"
+  },
+  {
+   "id": "LIM-065",
+   "area": "未ライセンス OneDrive",
+   "topic": "未ライセンスの課金",
+   "value": "再アクティブ化手数料は $0.60/GB、課金有効後は 93 日超の全未ライセンスに $0.05/GB/Month。",
+   "detail": "未使用の SharePoint 容量は使えず、消費した全容量が課金される。",
+   "tokens": [
+    "$0.60/GB",
+    "$0.05/GB/Month"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts",
+   "msDate": "2026-08-26",
+   "evidence": "the storage fee of $0.05/GB/Month is applicable"
+  },
+  {
+   "id": "LIM-066",
+   "area": "未ライセンス OneDrive",
+   "topic": "ライセンス再付与で復帰",
+   "value": "所有者ユーザーがいるアーカイブ済みアカウントはライセンス付与で 24〜48 時間以内に自動再アクティブ化(手数料なし)。",
+   "detail": "",
+   "tokens": [
+    "24 to 48 hours"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts",
+   "msDate": "2026-08-26",
+   "evidence": "automatically reactivated within 24 to 48 hours"
+  },
+  {
+   "id": "LIM-067",
+   "area": "未ライセンス OneDrive",
+   "topic": "Standard storage の期間",
+   "value": "Standard storage を有効にすると、アーカイブまでの期間を 93 から 3,650 日で設定できる。",
+   "detail": "2026年10月から一般提供。読み取り専用はアーカイブの 33 日前から。無期限の設定はできない。",
+   "tokens": [
+    "3,650 days",
+    "33 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/standard-storage-unlicensed-onedrive-accounts",
+   "msDate": "2026-08-26",
+   "evidence": "Supported values are 93 through 3,650 days"
+  },
+  {
+   "id": "LIM-068",
+   "area": "未ライセンス OneDrive",
+   "topic": "再アクティブ化手数料の免除",
+   "value": "Standard storage を有効にしている場合、2026 年中は再アクティブ化手数料が免除される。",
+   "detail": "",
+   "tokens": [
+    "calendar year 2026"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/standard-storage-unlicensed-onedrive-accounts",
+   "msDate": "2026-08-26",
+   "evidence": "During calendar year 2026, the reactivation fee is waived"
+  },
+  {
+   "id": "LIM-069",
+   "area": "未ライセンス OneDrive",
+   "topic": "Standard storage の版",
+   "value": "Standard storage 用のプロパティには PowerShell 16.0.27600.12000 以上が必要。",
+   "detail": "課金ポリシーや Standard storage の有効化自体の PowerShell パラメーターはない。",
+   "tokens": [
+    "16.0.27600.12000"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/standard-storage-unlicensed-onedrive-accounts",
+   "msDate": "2026-08-26",
+   "evidence": "require PowerShell version 16.0.27600.12000 or higher"
+  },
+  {
+   "id": "LIM-070",
+   "area": "検索の上限",
+   "topic": "クロールのファイルサイズ",
+   "value": "クロールでダウンロードできる文書は全種類 150 MB、PDF/PPTX/PPT/DOC/DOCX は 512 MB まで。",
+   "detail": "超えるとメタデータのみダウンロードされ本文は検索できない。",
+   "tokens": [
+    "150 MB",
+    "512 MB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/search-limits",
+   "msDate": "2024-11-14",
+   "evidence": "All File Types: 150 MB"
+  },
+  {
+   "id": "LIM-071",
+   "area": "検索の上限",
+   "topic": "解析する文字数",
+   "value": "検索は 1 アイテム(添付含む)あたり 2 million 文字まで解析し、以降は部分処理とする。",
+   "detail": "解析は 1 アイテムあたり最大 30 秒。",
+   "tokens": [
+    "2 million characters"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/search-limits",
+   "msDate": "2024-11-14",
+   "evidence": "Parsed content size"
+  },
+  {
+   "id": "LIM-072",
+   "area": "検索の上限",
+   "topic": "アクセス可能な主体数",
+   "value": "1 アイテムにアクセスできるユーザー/セキュリティグループが 10,000 を超えると、そのアイテムは誰も検索できない。",
+   "detail": "eDiscovery クエリでのみ返される。",
+   "tokens": [
+    "10,000"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/search-limits",
+   "msDate": "2024-11-14",
+   "evidence": "the item isn't searchable by any user"
+  },
+  {
+   "id": "LIM-073",
+   "area": "検索の上限",
+   "topic": "結果セットの行数",
+   "value": "検索結果セットは 500 行まで(Discovery クエリは 10,000)。",
+   "detail": "全件表示にはページングで追加クエリを発行する。",
+   "tokens": [
+    "500",
+    "Number of rows in a result set"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/search-limits",
+   "msDate": "2024-11-14",
+   "evidence": "Number of rows in a result set"
+  },
+  {
+   "id": "LIM-074",
+   "area": "検索の上限",
+   "topic": "KQL の長さ",
+   "value": "Keyword Query Language のクエリ文字列は 4 KB (4,096 characters) まで。",
+   "detail": "",
+   "tokens": [
+    "4,096 characters"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/search-limits",
+   "msDate": "2024-11-14",
+   "evidence": "4 KB (4,096 characters)"
+  },
+  {
+   "id": "LIM-075",
+   "area": "検索の上限",
+   "topic": "カスタム辞書",
+   "value": "カスタム検索辞書のエントリはテナントあたり 5,000 terms まで。",
+   "detail": "",
+   "tokens": [
+    "5,000 terms per tenant"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/search-limits",
+   "msDate": "2024-11-14",
+   "evidence": "5,000 terms per tenant"
+  },
+  {
+   "id": "LIM-076",
+   "area": "検索の上限",
+   "topic": "管理プロパティの上限",
+   "value": "管理プロパティは索引 512 KB、取得可能 64 KB、並べ替え/絞り込み 16 KB、値は 1,000 個まで。",
+   "detail": "マッピングは管理プロパティあたり 100 まで(Supported)。",
+   "tokens": [
+    "512 KB",
+    "64 KB",
+    "16 KB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/search-limits",
+   "msDate": "2024-11-14",
+   "evidence": "Retrievable managed property size"
+  },
+  {
+   "id": "LIM-077",
+   "area": "検索の上限",
+   "topic": "クエリ調整は無効化不可",
+   "value": "検索のクエリ調整(Query throttling)はオン/オフできない。クライアントの種類ごとに Top/Middle/Bottom の層を設定する。",
+   "detail": "低い層から先に調整される。",
+   "tokens": [
+    "Throttling Tier",
+    "Manage Query Client Types"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/query-throttling",
+   "msDate": "2018-07-11",
+   "evidence": "You can't turn query throttling on or off"
+  },
+  {
+   "id": "LIM-078",
+   "area": "調整(スロットリング)",
+   "topic": "調整時の応答",
+   "value": "アプリの要求が調整されると HTTP 429 または 503 が返り、Retry-After ヘッダーで待ち時間が示される。",
+   "detail": "調整された要求も使用量に数える。超過を続けると 503 でブロックされ Message Center で通知される。",
+   "tokens": [
+    "429",
+    "503",
+    "Retry-After"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online",
+   "msDate": "2025-10-02",
+   "evidence": "HTTP status code 429 (\"Too many requests\") or 503"
+  },
+  {
+   "id": "LIM-079",
+   "area": "調整(スロットリング)",
+   "topic": "ユーザー単位の上限",
+   "value": "ユーザーあたり 5 分 3,000 要求、1 時間の受信 50 GB・送信 100 GB、外部共有メール 1 時間 200。",
+   "detail": "表示は既定値で Microsoft が随時変更しうる。",
+   "tokens": [
+    "3,000",
+    "50 GB",
+    "100 GB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online",
+   "msDate": "2025-10-02",
+   "evidence": "Displayed limits are default values"
+  },
+  {
+   "id": "LIM-080",
+   "area": "調整(スロットリング)",
+   "topic": "テナント単位の上限",
+   "value": "テナントのリソースユニットは 5 分あたり 18,750(〜1,000 ライセンス)から 93,750(50,000+)。",
+   "detail": "Multi-Geo では各ジオが独自の上限を持つ。",
+   "tokens": [
+    "18,750",
+    "93,750"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online",
+   "msDate": "2025-10-02",
+   "evidence": "Some throttling limits are applied at the Tenant level"
+  },
+  {
+   "id": "LIM-081",
+   "area": "調整(スロットリング)",
+   "topic": "アプリ単位の上限",
+   "value": "アプリ×テナントのリソースユニットは 24 時間 1,200,000〜6,000,000、1 分 1,250〜6,250。",
+   "detail": "受信・送信は 1 時間 400 GB。",
+   "tokens": [
+    "1,200,000",
+    "6,000,000",
+    "400 GB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online",
+   "msDate": "2025-10-02",
+   "evidence": "limits are also applied to applications in a tenant"
+  },
+  {
+   "id": "LIM-082",
+   "area": "調整(スロットリング)",
+   "topic": "Graph のリソースユニット",
+   "value": "Graph の単一アイテム取得は 1、複数アイテム・作成更新削除は 2、権限操作は 5 リソースユニット。",
+   "detail": "トークン付き delta は 1 に引き下げられている。",
+   "tokens": [
+    "Resource units per request"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online",
+   "msDate": "2025-10-02",
+   "evidence": "All permission resource operations, including $expand=permissions"
+  },
+  {
+   "id": "LIM-083",
+   "area": "調整(スロットリング)",
+   "topic": "検索 API の調整",
+   "value": "アプリのみ認証(Sites.Read.All 以上)の検索は毎秒 25 要求、委任の検索はユーザーあたり毎秒 10 要求で調整。",
+   "detail": "人物検索は組織全体で毎秒 25 要求。",
+   "tokens": [
+    "25 requests per second",
+    "10 requests per second"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online",
+   "msDate": "2025-10-02",
+   "evidence": "throttled at 25 requests per second"
+  },
+  {
+   "id": "LIM-084",
+   "area": "調整(スロットリング)",
+   "topic": "トラフィックの識別",
+   "value": "AppID/AppTitle と User Agent(ISV|会社名|アプリ名/版 等)の付いた要求は優先される。",
+   "detail": "",
+   "tokens": [
+    "NONISV",
+    "User-Agent"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online",
+   "msDate": "2025-10-02",
+   "evidence": "Well-decorated traffic will be prioritized"
+  },
+  {
+   "id": "LIM-085",
+   "area": "調整(スロットリング)",
+   "topic": "サービス優先順位付け",
+   "value": "Service prioritization を使うと重要アプリのリソース上限を最低 2x から最大 10x に拡大できる(従量課金)。",
+   "detail": "共有の上限は対象外。",
+   "tokens": [
+    "2x",
+    "10x"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-prioritization",
+   "msDate": "2025-11-11",
+   "evidence": "ranging from a minimum of 2x up to 10x"
+  },
+  {
+   "id": "LIM-086",
+   "area": "調整(スロットリング)",
+   "topic": "優先付けの料金",
+   "value": "Standard API は 1,000 要求あたり $0.02、Heavy API は $0.14(2025/11/11 時点)。",
+   "detail": "通常のアプリ上限を超えた要求分に課金される。",
+   "tokens": [
+    "$0.02",
+    "$0.14"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-prioritization",
+   "msDate": "2025-11-11",
+   "evidence": "charged at $0.02 per 1,000 requests"
+  },
+  {
+   "id": "LIM-087",
+   "area": "アーカイブ・追加容量",
+   "topic": "Archive の容量扱い",
+   "value": "アーカイブしたファイル・サイトはテナントのアクティブ容量を消費せず、Archive の容量として扱われる。",
+   "detail": "SharePoint 管理者または全体管理者が SharePoint 管理センターで管理する。",
+   "tokens": [
+    "cold storage tier",
+    "Microsoft 365 Archive"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/archive/archive-overview",
+   "msDate": "2026-08-31",
+   "evidence": "no longer consumes the tenant's active storage quota"
+  },
+  {
+   "id": "LIM-088",
+   "area": "アーカイブ・追加容量",
+   "topic": "アーカイブ不可のサイト",
+   "value": "発行サイト・チャネルサイト・一部の旧テンプレートはアーカイブできない。",
+   "detail": "管理センターではチャネルサイトを持つグループ接続サイトもアーカイブできない。",
+   "tokens": [
+    "Publishing sites",
+    "channel sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/archive/archive-overview",
+   "msDate": "2026-08-31",
+   "evidence": "Publishing sites, channel sites, and some legacy site template types"
+  },
+  {
+   "id": "LIM-089",
+   "area": "アーカイブ・追加容量",
+   "topic": "ファイルの再アーカイブ制限",
+   "value": "再アクティブ化したファイルは 120 days の間は再度アーカイブできない。",
+   "detail": "OneNote、ページ、エージェント、Site Assets ライブラリはファイル単位アーカイブ不可。",
+   "tokens": [
+    "120 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/archive/archive-overview",
+   "msDate": "2026-08-31",
+   "evidence": "Files that are reactivated cannot be archived again for 120 days"
+  },
+  {
+   "id": "LIM-090",
+   "area": "アーカイブ・追加容量",
+   "topic": "サイトの再アクティブ化",
+   "value": "アーカイブ後 7 日間は RecentlyArchived で、再アクティブ化は無料かつ即時。7 日以降は課金され時間がかかる。",
+   "detail": "",
+   "tokens": [
+    "RecentlyArchived",
+    "seven days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+   "msDate": "2025-09-18",
+   "evidence": "For seven days after the operation"
+  },
+  {
+   "id": "LIM-091",
+   "area": "アーカイブ・追加容量",
+   "topic": "SharePoint 従量課金",
+   "value": "Microsoft 365 SharePoint Storage は 2026年6月時点で全商用テナントに公開プレビューの従量課金。",
+   "detail": "加入中は容量超過の通知が出ない。教育・GCC・21Vianet は対象外。",
+   "tokens": [
+    "Microsoft 365 SharePoint Storage",
+    "public preview"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/add-storage-space",
+   "msDate": "2026-06-01",
+   "evidence": "As of June 2026, Microsoft 365 SharePoint storage is in public preview"
+  },
+  {
+   "id": "LIM-092",
+   "area": "サービス概要",
+   "topic": "SharePoint アラート廃止",
+   "value": "SharePoint アラートは 2025年7月から段階的に廃止され、2026年7月までに完全に削除される。",
+   "detail": "代替として Power Automate が推奨されている。",
+   "tokens": [
+    "SharePoint alerts",
+    "July 2026"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+   "msDate": "2026-06-24",
+   "evidence": "By July 2026, SharePoint Alerts will be fully removed"
+  },
+  {
+   "id": "LIM-093",
+   "area": "サービス概要",
+   "topic": "ドメイン分離 Web パーツ",
+   "value": "2026年4月2日に既存テナントでもドメイン分離 Web パーツが使えなくなる。",
+   "detail": "新規テナントは 2025年4月2日に無効化。",
+   "tokens": [
+    "domain-isolated web parts",
+    "April 2, 2026"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+   "msDate": "2026-06-24",
+   "evidence": "On April 2, 2026, Microsoft will remove the ability"
+  },
+  {
+   "id": "LIM-094",
+   "area": "サービス概要",
+   "topic": "Multi-Geo の条件",
+   "value": "Multi-Geo(データ所在地)はアドオンで、最低 500 の Microsoft ライセンスが必要。",
+   "detail": "",
+   "tokens": [
+    "Multi-geo",
+    "500 Microsoft licenses"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+   "msDate": "2026-06-24",
+   "evidence": "requires a minimum of 500 Microsoft licenses"
+  },
+  {
+   "id": "LIM-095",
+   "area": "サービス概要",
+   "topic": "Frontline の管理センター",
+   "value": "Frontline のみの組織は管理センター利用に最低 1 人の Enterprise ユーザーが必要。",
+   "detail": "",
+   "tokens": [
+    "Frontline workers",
+    "at least one Enterprise user"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+   "msDate": "2026-06-24",
+   "evidence": "need at least one Enterprise user to access the admin center"
+  },
+  {
+   "id": "LIM-096",
+   "area": "サービス概要",
+   "topic": "SAM の提供形態",
+   "value": "SharePoint Advanced Management は Microsoft 365 Copilot に含まれるか、アドオンで提供される。",
+   "detail": "",
+   "tokens": [
+    "SharePoint Advanced Management"
+   ],
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+   "msDate": "2026-06-24",
+   "evidence": "is available as part of Microsoft 365 Copilot or as an add-on"
+  }
+ ],
+ "ops": [
+  {
+   "id": "LIM-OPS-01",
+   "task": "テナント容量の監視",
+   "when": "週次",
+   "ui": "Active sites",
+   "ps": "Get-SPOTenant",
+   "steps": [
+    "SharePoint 管理センターの Active sites を開く",
+    "右上の使用量と総容量を確認する",
+    "Multi-Geo の場合はバーにポイントして各ジオの使用量を確認する",
+    "直近 24-48 時間の変更は反映されない点を考慮する",
+    "不足時は追加容量の購入か不要コンテンツの整理を検討する"
+   ],
+   "notes": "Get-SPOTenant は StorageQuota と StorageQuotaAllocated 等の組織レベルの値を返す。容量超過時は読み取り専用化のおそれがある。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-collection-storage-limits",
+   "msDate": "2026-07-30"
+  },
+  {
+   "id": "LIM-OPS-02",
+   "task": "サイト容量の自動/手動切替",
+   "when": "初期設定",
+   "ui": "Settings > Site storage limits",
+   "ps": "",
+   "steps": [
+    "SharePoint 管理センターの Settings を開く",
+    "Site storage limits を選ぶ",
+    "Automatic か Manual を選ぶ",
+    "Save を選ぶ"
+   ],
+   "notes": "手動から自動に切り替えると全サイトの上限は 25 TB(25600 GB)にリセットされる。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-collection-storage-limits",
+   "msDate": "2026-07-30"
+  },
+  {
+   "id": "LIM-OPS-03",
+   "task": "サイト個別の容量上限設定",
+   "when": "随時",
+   "ui": "Active sites > General > Storage limit",
+   "ps": "Set-SPOSite -Identity https://contoso.sharepoint.com/sites/site1 -StorageQuota 1500 -StorageQuotaWarningLevel 1400",
+   "steps": [
+    "Manual 管理になっていることを確認する",
+    "Active sites でサイトを選ぶ",
+    "General タブの Storage limit で Edit を選ぶ",
+    "上限を GB で入力する(最大 25600 GB)",
+    "Notifications をオンにし通知する割合を入れて Save"
+   ],
+   "notes": "PowerShell の -StorageQuota と -StorageQuotaWarningLevel は MB 指定。Automatic 管理中は PowerShell で設定できずエラーになる。",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+   "msDate": "2026-10-06"
+  },
+  {
+   "id": "LIM-OPS-04",
+   "task": "容量超過サイトへの対応",
+   "when": "障害時",
+   "ui": "Site Settings > Storage Metrics",
+   "ps": "",
+   "steps": [
+    "サイト管理者が Storage Metrics で容量を確認する",
+    "必要なら Request more quota で管理者に依頼する",
+    "管理者は Active sites で上限を引き上げる",
+    "ごみ箱や古いバージョンなど不要な容量を整理する"
+   ],
+   "notes": "Request more quota は全体管理者に容量要求メールを送る。Storage Metrics はバージョン履歴を含む総消費量を表示する。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-collection-storage-limits",
+   "msDate": "2026-07-30"
+  },
+  {
+   "id": "LIM-OPS-05",
+   "task": "OneDrive 既定容量の設定",
+   "when": "初期設定",
+   "ui": "Settings > OneDrive Storage limit",
+   "ps": "Set-SPOTenant -OneDriveStorageQuota 1048576",
+   "steps": [
+    "SharePoint 管理センターの Settings を開く",
+    "OneDrive Storage limit を選ぶ",
+    "Default storage limit に GB で入力し Save",
+    "既存ユーザーを新しい既定に戻す場合は Set-SPOSite -StorageQuotaReset を使う"
+   ],
+   "notes": "既定値を下げると超過ユーザーは読み取り専用になる。PowerShell の値は MB(1048576 = 1 TB)。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-storage-space",
+   "msDate": "2024-11-04"
+  },
+  {
+   "id": "LIM-OPS-06",
+   "task": "特定ユーザーの OneDrive 容量変更",
+   "when": "随時",
+   "ui": "Users > Active users > OneDrive",
+   "ps": "Set-SPOSite -Identity <OneDrive URL> -StorageQuota <MB> -StorageQuotaWarningLevel <MB>",
+   "steps": [
+    "Microsoft 365 管理センターで Active users を開く",
+    "ユーザーを選び OneDrive タブを開く",
+    "Storage used の Edit を選ぶ",
+    "Maximum storage for this user で上限を設定し Save"
+   ],
+   "notes": "ライセンスの権利を超える値は読み取り専用化の原因になる(2026年7月から強制)。超える場合は追加パックか従量課金を使う。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-user-storage",
+   "msDate": "2025-11-12"
+  },
+  {
+   "id": "LIM-OPS-07",
+   "task": "ごみ箱からのアイテム復元",
+   "when": "障害時",
+   "ui": "Recycle bin > Second-stage recycle bin",
+   "ps": "",
+   "steps": [
+    "サイトの Recycle bin を開く(コミュニケーションサイトは Site contents から)",
+    "第 1 段階で対象を選び Restore する",
+    "見つからなければ Site Settings の Recycle bin で second-stage を開く",
+    "対象を選び Restore する"
+   ],
+   "notes": "保持は削除から 93 日。第 2 段階の利用には管理者/所有者権限が必要。コンテナーを先に復元する必要がある場合がある。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-items-from-site-collection-recycle-bin",
+   "msDate": "2026-08-28"
+  },
+  {
+   "id": "LIM-OPS-08",
+   "task": "削除済みサイトの復元",
+   "when": "障害時",
+   "ui": "Deleted sites",
+   "ps": "Restore-SPODeletedSite -Identity https://contoso.sharepoint.com/sites/arecycledsite",
+   "steps": [
+    "SharePoint 管理センターの Deleted sites を開く",
+    "復元するサイトを 1 つだけ選ぶ",
+    "Restore を選ぶ",
+    "グループ接続サイトはグループも復元されることを確認する"
+   ],
+   "notes": "削除済みサイトは 93 日保持。他のグループリソースは 30 日のみ。Get-SPODeletedSite で一覧取得できる。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-site-collection",
+   "msDate": "2025-05-29"
+  },
+  {
+   "id": "LIM-OPS-09",
+   "task": "ごみ箱を空にして容量回収",
+   "when": "月次",
+   "ui": "Recycle bin > Empty recycle bin",
+   "ps": "",
+   "steps": [
+    "サイトの Recycle bin を開く",
+    "項目を選ばない状態で Empty recycle bin を選ぶ",
+    "必要なら第 2 段階でも Empty recycle bin を選ぶ",
+    "確認で Delete を選ぶ"
+   ],
+   "notes": "第 2 段階から削除すると完全に削除され戻せない。第 1 段階のごみ箱は使用量に数える。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-data-deletion",
+   "msDate": "2026-08-28"
+  },
+  {
+   "id": "LIM-OPS-10",
+   "task": "削除済みサイトの完全削除",
+   "when": "随時",
+   "ui": "Deleted sites",
+   "ps": "Remove-SPODeletedSite -Identity https://contoso.sharepoint.com/sites/sitetoremove",
+   "steps": [
+    "Get-SPODeletedSite で対象を確認する",
+    "保持要件(保持ポリシー等)がないことを確認する",
+    "Remove-SPODeletedSite を実行する",
+    "ごみ箱から消えたことを確認する"
+   ],
+   "notes": "完全に削除され復元できない。ハードデリート時は暗号化キーも削除される。",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/remove-spodeletedsite",
+   "msDate": "2025-09-18"
+  },
+  {
+   "id": "LIM-OPS-11",
+   "task": "未ライセンス OneDrive の確認",
+   "when": "月次",
+   "ui": "Reports > OneDrive accounts",
+   "ps": "",
+   "steps": [
+    "SharePoint 管理センターの Reports を開く",
+    "OneDrive accounts を選ぶ",
+    "CSV をダウンロードするか View more details を開く",
+    "未ライセンス理由・削除ブロック理由を確認する",
+    "ライセンス付与・削除・再アクティブ化を決める"
+   ],
+   "notes": "既定では 60 日で読み取り専用、93 日でアーカイブ、未払い累積 365 日で削除対象(2026年7月1日から)。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts",
+   "msDate": "2026-08-26"
+  },
+  {
+   "id": "LIM-OPS-12",
+   "task": "アーカイブ済み OneDrive の再開",
+   "when": "随時",
+   "ui": "Reports > OneDrive accounts > View more details",
+   "ps": "Set-SPOSiteArchiveState https://contoso-my.sharepoint.com/personal/user_contoso_com -ArchiveState Active",
+   "steps": [
+    "従量課金(pay-as-you-go)を設定する",
+    "Unlicensed OneDrive accounts の課金を有効にする",
+    "詳細レポートで対象を選び Reactivate を選ぶ",
+    "最大 24 時間後にアクセスする"
+   ],
+   "notes": "再アクティブ化は 30 日で自動再アーカイブ。$0.60/GB の手数料。ライセンス再付与なら手数料なし。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts",
+   "msDate": "2026-08-26"
+  },
+  {
+   "id": "LIM-OPS-13",
+   "task": "サイトのアーカイブ/再開",
+   "when": "随時",
+   "ui": "Active sites",
+   "ps": "Set-SPOSiteArchiveState https://contoso.sharepoint.com/sites/Marketing -ArchiveState Archived",
+   "steps": [
+    "Microsoft 365 Archive を有効にする",
+    "サイト所有者と利用者に事前通知する",
+    "Set-SPOSiteArchiveState で Archived にする",
+    "再開は -ArchiveState Active を使う"
+   ],
+   "notes": "アーカイブ後 7 日以内の再開は無料・即時、それ以降は課金され時間がかかる。発行サイト・チャネルサイトは不可。",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+   "msDate": "2025-09-18"
+  },
+  {
+   "id": "LIM-OPS-14",
+   "task": "スロットリング発生時の対応",
+   "when": "障害時",
+   "ui": "",
+   "ps": "",
+   "steps": [
+    "429/503 応答と Retry-After ヘッダーを確認する",
+    "Retry-After の秒数だけ待ってから再試行する",
+    "同時要求数を減らし要求の集中を避ける",
+    "User Agent と AppID でトラフィックを識別する",
+    "ブロック時は Message Center の通知に従う"
+   ],
+   "notes": "調整された要求も使用量に数える。同じアプリに複数 AppID を作らない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online",
+   "msDate": "2025-10-02"
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
+   "title": "SharePoint limits - Service Descriptions",
+   "msDate": "2026-10-06"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+   "title": "SharePoint service description - Service Descriptions",
+   "msDate": "2026-06-24"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-storage-planning",
+   "title": "Plan for SharePoint storage - SharePoint in Microsoft 365",
+   "msDate": "2026-09-29"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-collection-storage-limits",
+   "title": "Manage site storage limits in SharePoint in Microsoft 365 - SharePoint in Microsoft 365",
+   "msDate": "2026-07-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-storage-space",
+   "title": "Set the default storage space for OneDrive users - SharePoint in Microsoft 365",
+   "msDate": "2024-11-04"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-user-storage",
+   "title": "Change a specific user's OneDrive storage space - SharePoint in Microsoft 365",
+   "msDate": "2025-11-12"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-storage-overquota-enforcement-faq",
+   "title": "OneDrive for Business Storage Quota Bug Fixes FAQ - SharePoint in Microsoft 365",
+   "msDate": "2026-07-01"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/standard-storage-unlicensed-onedrive-accounts",
+   "title": "Standard storage for unlicensed OneDrive accounts - SharePoint in Microsoft 365",
+   "msDate": "2026-08-26"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts",
+   "title": "Manage unlicensed OneDrive user accounts - SharePoint in Microsoft 365",
+   "msDate": "2026-08-26"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/search-limits",
+   "title": "Search limits for SharePoint - SharePoint in Microsoft 365",
+   "msDate": "2024-11-14"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/query-throttling",
+   "title": "Manage query client types - SharePoint in Microsoft 365",
+   "msDate": "2018-07-11"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-prioritization",
+   "title": "Service prioritization in SharePoint - SharePoint in Microsoft 365",
+   "msDate": "2025-11-11"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-items-from-site-collection-recycle-bin",
+   "title": "Restore deleted items from the site collection recycle bin - SharePoint in Microsoft 365",
+   "msDate": "2026-08-28"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-data-deletion",
+   "title": "Microsoft 365 SharePoint Data Deletion - SharePoint in Microsoft 365",
+   "msDate": "2026-08-28"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/archive/archive-overview",
+   "title": "Overview of Microsoft 365 Archive - Microsoft 365 Archive",
+   "msDate": "2026-08-31"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online",
+   "title": "Avoid getting throttled or blocked in SharePoint Online",
+   "msDate": "2025-10-02"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/add-storage-space",
+   "title": "Buy More OneDrive and SharePoint Storage Capacity",
+   "msDate": "2026-06-01"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-site-collection",
+   "title": "Restore deleted sites - SharePoint in Microsoft 365",
+   "msDate": "2025-05-29"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/check-logs-limits-and-reports",
+   "title": "Check logs, limits and reports - SharePoint in Microsoft 365",
+   "msDate": "2017-06-14"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+   "title": "Set-SPOSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-10-06"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "title": "Set-SPOTenant (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-09-23"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-sposite",
+   "title": "Get-SPOSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-10-02"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spotenant",
+   "title": "Get-SPOTenant (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-10-02"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/restore-spodeletedsite",
+   "title": "Restore-SPODeletedSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spodeletedsite",
+   "title": "Get-SPODeletedSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/remove-spodeletedsite",
+   "title": "Remove-SPODeletedSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+   "title": "Set-SPOSiteArchiveState (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  }
+ ],
+ "unverified": [
+  "依頼にあったリストビューのしきい値(5,000)と参照列の上限は、SharePoint limits ページ(2026-10-06)に記載がなく、Learn の英語ページでは確かめられなかった(リンク先「Manage large lists」は Learn 外)。",
+  "組織版のバージョン履歴上限・自動トリムは担当外(versions)として扱い、ここでは Set-SPOSite -EnableAutoExpirationVersionTrim の存在のみ確認。",
+  "Set-SPOTenant -UnlicensedOneDriveAccountsActiveStoragePeriod と Set-SPOSiteArchiveState -KeepActiveUntil は Standard storage ページに例があるが、cmdlet リファレンスページには載っていないため ops の ps に入れていない。",
+  "Set-SPOTenant にテナント全体の -StorageQuota パラメーターはなく、テナント容量は Get-SPOTenant(StorageQuota 等)で参照のみ確認。サイト容量管理の Automatic/Manual を切り替える PowerShell は確認できなかった。",
+  "スロットリングのページで「Use the Retry-After and RateLimit HTTP headers」と書く一方、「SharePoint Online does not return or support IETF RateLimit headers」とも書いており、ページ内で食い違っている。",
+  "未ライセンス OneDrive の課金説明で、93 日超に課金とする箇所と「longer than 90 days」とする箇所(FAQ 8)が食い違っている。",
+  "SharePoint limits の追加容量の表で、Business 列のみ「1 GB」、他は「1GB」と表記が揺れている(値は同じ)。",
+  "cmdlet リファレンスページ(Set-SPOSite / Get-SPOSite / Get-SPOTenant / Set-SPOSiteArchiveState / *-SPODeletedSite)は ms.date が空のため、msDate には更新日(UPDATED_AT)を入れた。",
+  "Get-SPOSite の -Detailed は廃止(deprecated)と書かれているため、サイト使用量(StorageUsageCurrent)の取得方法としては扱っていない。"
+ ]
+}

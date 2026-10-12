@@ -1,0 +1,1788 @@
+{
+ "facts": [
+  {
+   "id": "OPS-001",
+   "area": "管理シェル",
+   "topic": "モジュール名とインストール",
+   "value": "モジュール名は Microsoft.Online.SharePoint.PowerShell で、Install-Module で導入できる。",
+   "detail": "Windows PowerShell 5 の環境で管理者モードの Install-Module が案内されている。インストーラーの実行でも導入できる。",
+   "tokens": [
+    "Microsoft.Online.SharePoint.PowerShell",
+    "Install-Module",
+    "PowerShell 5"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect-sharepoint-online",
+   "msDate": "2025-05-16",
+   "evidence": "Install-Module -Name Microsoft.Online.SharePoint.PowerShell"
+  },
+  {
+   "id": "OPS-002",
+   "area": "管理シェル",
+   "topic": "管理者権限なしの導入",
+   "value": "管理者権限がない場合は -Scope CurrentUser で現在のユーザーだけに導入できる。",
+   "detail": "",
+   "tokens": [
+    "CurrentUser"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect-sharepoint-online",
+   "msDate": "2025-05-16",
+   "evidence": "Install-Module -Name Microsoft.Online.SharePoint.PowerShell -Scope CurrentUser"
+  },
+  {
+   "id": "OPS-003",
+   "area": "管理シェル",
+   "topic": "モジュールの更新",
+   "value": "全コマンドレットを使うには常に最新にし、Update-Module で更新する。",
+   "detail": "古い版の例として、2018年10月以降の TLS 1.2 ネゴシエーションには新しい版が必要になる場合があると書かれている。",
+   "tokens": [
+    "Update-Module",
+    "TLS 1.2",
+    "October 2018"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect-sharepoint-online",
+   "msDate": "2025-05-16",
+   "evidence": "Update-Module -Name Microsoft.Online.SharePoint.PowerShell"
+  },
+  {
+   "id": "OPS-004",
+   "area": "管理シェル",
+   "topic": "PowerShell 7 での利用",
+   "value": "PowerShell 7 で使うには Import-Module に -UseWindowsPowerShell を付けて読み込む必要がある。",
+   "detail": "",
+   "tokens": [
+    "UseWindowsPowerShell",
+    "PowerShell 7"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect-sharepoint-online",
+   "msDate": "2025-05-16",
+   "evidence": "import the SharePoint module using the -UseWindowsPowerShell parameter"
+  },
+  {
+   "id": "OPS-005",
+   "area": "管理シェル",
+   "topic": "管理センター URL の形",
+   "value": "接続先は管理センターの URL で、例は https://contoso-admin.sharepoint.com。",
+   "detail": "Connect-SPOService の -Url に指定する。",
+   "tokens": [
+    "contoso-admin.sharepoint.com",
+    "Connect-SPOService"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect-sharepoint-online",
+   "msDate": "2025-05-16",
+   "evidence": "Connect-SPOService -Url https://contoso-admin.sharepoint.com"
+  },
+  {
+   "id": "OPS-006",
+   "area": "管理シェル",
+   "topic": "MFA アカウントの接続",
+   "value": "MFA のアカウントは -Credential を付けずに接続し、表示されるダイアログでサインインする。",
+   "detail": "",
+   "tokens": [
+    "multifactor authentication"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect-sharepoint-online",
+   "msDate": "2025-05-16",
+   "evidence": "To connect with multifactor authentication (MFA)"
+  },
+  {
+   "id": "OPS-007",
+   "area": "管理シェル",
+   "topic": "接続できないときの対処",
+   "value": "接続エラー時は -ModernAuth $true と -AuthenticationUrl を付けて接続する例がある。",
+   "detail": "AuthenticationUrl の例は https://login.microsoftonline.com/organizations。",
+   "tokens": [
+    "ModernAuth",
+    "login.microsoftonline.com/organizations"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect-sharepoint-online",
+   "msDate": "2025-05-16",
+   "evidence": "you may need to use Modern Authentication"
+  },
+  {
+   "id": "OPS-008",
+   "area": "管理シェル",
+   "topic": "SDK との競合",
+   "value": "SharePoint Client Components SDK と同じ PC にあるとモジュールが読み込めない既知の問題がある。",
+   "detail": "回避策は SDK のアンインストール。",
+   "tokens": [
+    "SharePoint Client Components SDK"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect-sharepoint-online",
+   "msDate": "2025-05-16",
+   "evidence": "the module will fail to load if both are installed"
+  },
+  {
+   "id": "OPS-009",
+   "area": "管理シェル",
+   "topic": "必要なロール",
+   "value": "SharePoint Online の PowerShell を使うには SharePoint 管理者ロールが必要。",
+   "detail": "",
+   "tokens": [
+    "SharePoint Admin role"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/introduction-sharepoint-online-management-shell",
+   "msDate": "2025-04-30",
+   "evidence": "you must have the SharePoint Admin role in Microsoft 365"
+  },
+  {
+   "id": "OPS-010",
+   "area": "管理シェル",
+   "topic": "1 セッション 1 接続",
+   "value": "接続は PowerShell セッションごと・geo ごとに 1 つだけで、再実行すると前の接続は切れて置き換わる。",
+   "detail": "",
+   "tokens": [
+    "per geo",
+    "Connect-SPOService"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/connect-sposervice",
+   "msDate": "2026-03-04",
+   "evidence": "Only one SharePoint Online service connection is supported"
+  },
+  {
+   "id": "OPS-011",
+   "area": "管理シェル",
+   "topic": "接続できる人",
+   "value": "Connect-SPOService は SharePoint 管理者または SharePoint Embedded 管理者が実行できる。",
+   "detail": "",
+   "tokens": [
+    "SharePoint Embedded Administrator"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/connect-sposervice",
+   "msDate": "2026-03-04",
+   "evidence": "you must be a SharePoint Administrator or SharePoint Embedded Administrator"
+  },
+  {
+   "id": "OPS-012",
+   "area": "管理シェル",
+   "topic": "証明書によるアプリ接続",
+   "value": "-ClientId・-TenantId と証明書(パス・拇印・オブジェクト)でアプリとして接続できる。",
+   "detail": "",
+   "tokens": [
+    "ClientId",
+    "TenantId",
+    "CertificateThumbprint"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/connect-sposervice",
+   "msDate": "2026-03-04",
+   "evidence": "by using an app identity and a certificate thumbprint"
+  },
+  {
+   "id": "OPS-013",
+   "area": "管理シェル",
+   "topic": "マネージド ID 接続",
+   "value": "-ManagedIdentity でマネージド ID 接続でき、ユーザー割り当ては -ManagedIdentityType UserAssigned を使う。",
+   "detail": "",
+   "tokens": [
+    "ManagedIdentity",
+    "UserAssigned"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/connect-sposervice",
+   "msDate": "2026-03-04",
+   "evidence": "by using system assigned managed identity"
+  },
+  {
+   "id": "OPS-014",
+   "area": "管理シェル",
+   "topic": "システムブラウザーで認証",
+   "value": "-UseSystemBrowser $true で MSAL によりシステムブラウザーで認証する。",
+   "detail": "毎回付けずに済むよう HKLM\\SOFTWARE\\Microsoft\\SPO\\CMDLETS に REG_DWORD の UseSystemBrowser を設定できる。",
+   "tokens": [
+    "UseSystemBrowser",
+    "REG_DWORD",
+    "MSAL"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/connect-sposervice",
+   "msDate": "2026-03-04",
+   "evidence": "authenticate the user by using the system browser"
+  },
+  {
+   "id": "OPS-015",
+   "area": "管理シェル",
+   "topic": "ModernAuth の条件",
+   "value": "-ModernAuth を使うときは -AuthenticationUrl も指定しなければならない。",
+   "detail": "",
+   "tokens": [
+    "ModernAuth",
+    "AuthenticationUrl"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/connect-sposervice",
+   "msDate": "2026-03-04",
+   "evidence": "you must also specify the AuthenticationUrl parameter"
+  },
+  {
+   "id": "OPS-016",
+   "area": "管理シェル",
+   "topic": "認証リージョン",
+   "value": "-Region の値は Default・ITAR・Delos・France・Germany・China で、既定は Default。",
+   "detail": "ITAR は GCC High と DoD、Delos はドイツのソブリンクラウドのテナントだけに当てはまる。",
+   "tokens": [
+    "ITAR",
+    "Delos"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/connect-sposervice",
+   "msDate": "2026-03-04",
+   "evidence": "The default value is Default"
+  },
+  {
+   "id": "OPS-017",
+   "area": "コマンドレット",
+   "topic": "移行系の廃止コマンド",
+   "value": "New-SPOMigrationPackage・Submit-SPOMigrationJob など移行用コマンドは廃止と表示。",
+   "detail": "代わりに「Migrate to SharePoint using PowerShell」が案内されている。",
+   "tokens": [
+    "New-SPOMigrationPackage",
+    "Submit-SPOMigrationJob",
+    "deprecated"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/",
+   "msDate": "2026-03-04",
+   "evidence": "This cmdlet has been deprecated"
+  },
+  {
+   "id": "OPS-018",
+   "area": "コマンドレット",
+   "topic": "Get-SPOSite の件数",
+   "value": "Get-SPOSite -Limit の既定は 200 件で、全件は ALL を指定する。",
+   "detail": "Limit か Filter を付けると SharingCapability・SensitivityLabel などの一部プロパティは入らず既定値になることがある。",
+   "tokens": [
+    "Limit",
+    "SharingCapability",
+    "SensitivityLabel"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-sposite",
+   "msDate": "2026-10-02",
+   "evidence": "To retrieve all site collections, use ALL."
+  },
+  {
+   "id": "OPS-019",
+   "area": "コマンドレット",
+   "topic": "個人用サイトの除外",
+   "value": "Get-SPOSite の -IncludePersonalSite の既定は $false で、OneDrive(個人用サイト)は返らない。",
+   "detail": "IncludePersonalSite は Filter・Template と同じパラメーターセット(Param Set2)。",
+   "tokens": [
+    "IncludePersonalSite"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-sposite",
+   "msDate": "2026-10-02",
+   "evidence": "By default, the value is $false which means no personal sites"
+  },
+  {
+   "id": "OPS-020",
+   "area": "コマンドレット",
+   "topic": "サーバー側フィルター",
+   "value": "-Filter の演算子は -eq/-ne/-like/-notlike、対象は Owner・Template・LockState・Url など。",
+   "detail": "-or での追加条件は使えない。演算子は大文字小文字を区別する。",
+   "tokens": [
+    "notlike",
+    "LockState",
+    "IsAuthoritative"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-sposite",
+   "msDate": "2026-10-02",
+   "evidence": "Using the -or operator to include an additional filter is not supported."
+  },
+  {
+   "id": "OPS-021",
+   "area": "コマンドレット",
+   "topic": "ごみ箱のサイト",
+   "value": "ごみ箱にあるサイトコレクションは Get-SPOSite では取得されない。",
+   "detail": "ドメイン名変更で作られたサイトリダイレクトは取得される。",
+   "tokens": [
+    "Recycle Bin",
+    "redirects"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-sposite",
+   "msDate": "2026-10-02",
+   "evidence": "Site collections in the Recycle Bin will not be retrieved"
+  },
+  {
+   "id": "OPS-022",
+   "area": "コマンドレット",
+   "topic": "グループ接続・アーカイブ",
+   "value": "-GroupIdDefined $true で Microsoft 365 グループ接続サイト、-ArchiveStatus でアーカイブ状態ごとに絞れる。",
+   "detail": "ArchiveStatus の値は NotArchived・FullyArchived・RecentlyArchived・Reactivating・Archived。",
+   "tokens": [
+    "GroupIdDefined",
+    "ArchiveStatus",
+    "FullyArchived"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-sposite",
+   "msDate": "2026-10-02",
+   "evidence": "return all sites that have an associated Microsoft 365 Group"
+  },
+  {
+   "id": "OPS-023",
+   "area": "コマンドレット",
+   "topic": "Get-SPOTenant",
+   "value": "Get-SPOTenant にパラメーターはなく、StorageQuota・StorageQuotaAllocated などテナント単位の値を返す。",
+   "detail": "SharePoint Online 管理者が実行する。",
+   "tokens": [
+    "StorageQuotaAllocated",
+    "OneDriveStorageQuota"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spotenant",
+   "msDate": "2026-10-02",
+   "evidence": "Currently, there are no parameters for this cmdlet."
+  },
+  {
+   "id": "OPS-024",
+   "area": "コマンドレット",
+   "topic": "削除済みサイトの一覧",
+   "value": "Get-SPODeletedSite は既定で個人用サイトを除き、-IncludeOnlyPersonalSite で個人用だけ返す。",
+   "detail": "2 つのスイッチは別セットで同時に使えない。-Limit の既定は 200。復元はしない。",
+   "tokens": [
+    "IncludeOnlyPersonalSite",
+    "IncludePersonalSite"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spodeletedsite",
+   "msDate": "2025-09-18",
+   "evidence": "To return only Personal Sites, use the IncludeOnlyPersonalSite parameter."
+  },
+  {
+   "id": "OPS-025",
+   "area": "コマンドレット",
+   "topic": "サイトグループの取得",
+   "value": "Get-SPOSiteGroup -Site でサイトコレクションの全グループを返し、-Limit の既定は 200。",
+   "detail": "SharePoint Online 管理者かつサイトコレクション管理者が必要。",
+   "tokens": [
+    "Get-SPOSiteGroup"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spositegroup",
+   "msDate": "2025-09-18",
+   "evidence": "The default value is 200."
+  },
+  {
+   "id": "OPS-026",
+   "area": "コマンドレット",
+   "topic": "サイト利用者の取得",
+   "value": "Get-SPOUser -Site の -Limit は既定で 500 人を返し、全員は \"All\" を指定する。",
+   "detail": "-Group と -LoginName は別のパラメーターセット。",
+   "tokens": [
+    "500 users",
+    "LoginName"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spouser",
+   "msDate": "2025-12-30",
+   "evidence": "The default value is to return 500 users."
+  },
+  {
+   "id": "OPS-027",
+   "area": "コマンドレット",
+   "topic": "外部ユーザーのページ取得",
+   "value": "Get-SPOExternalUser の -PageSize は 50 以下で、-Position は 0 始まりの位置。",
+   "detail": "-SiteUrl を省略すると全サイトの外部ユーザーが返る。",
+   "tokens": [
+    "PageSize",
+    "Position",
+    "SiteUrl"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spoexternaluser",
+   "msDate": "2025-12-30",
+   "evidence": "The value must be less than or equal to 50."
+  },
+  {
+   "id": "OPS-028",
+   "area": "コマンドレット",
+   "topic": "外部ユーザーの削除",
+   "value": "Remove-SPOExternalUser -UniqueIDs は外部ユーザーを恒久的に削除し、全テナント資源へのアクセスを失わせる。",
+   "detail": "共有ダイアログ(Shared With)には名前が残って見えることがある。-WhatIf・-Confirm がある。",
+   "tokens": [
+    "UniqueIDs",
+    "Shared With"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/remove-spoexternaluser",
+   "msDate": "2025-09-18",
+   "evidence": "permanently removes a collection of external users"
+  },
+  {
+   "id": "OPS-029",
+   "area": "コマンドレット",
+   "topic": "OneDrive の事前作成要求",
+   "value": "Request-SPOPersonalSite -UserEmails は 1〜200 人を作成キューに入れ、実際の作成は後でタイマージョブが行う。",
+   "detail": "既に作成済みの人は無視される。空文字があると止まる。-NoWait で状態のポーリングを省ける。",
+   "tokens": [
+    "Request-SPOPersonalSite",
+    "Timer Job",
+    "200 users"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/request-spopersonalsite",
+   "msDate": "2026-01-27",
+   "evidence": "You can specify between 1 and 200 users."
+  },
+  {
+   "id": "OPS-030",
+   "area": "コマンドレット",
+   "topic": "事前作成と Multi-Geo",
+   "value": "Request-SPOPersonalSite は OneDrive Multi-Geo に対応しておらず、データを置く地域ごとに実行する。",
+   "detail": "実行者には SharePoint 管理者ロールと SharePoint ライセンスが要る。",
+   "tokens": [
+    "Multi-Geo"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/request-spopersonalsite",
+   "msDate": "2026-01-27",
+   "evidence": "This cmdlet is NOT OneDrive Multi-Geo aware."
+  },
+  {
+   "id": "OPS-031",
+   "area": "コマンドレット",
+   "topic": "テナントログの取得",
+   "value": "Get-SPOTenantLogEntry はパラメーターなしで新しい順に先頭 1000 行を返し、-MaxRows は 5000 未満。",
+   "detail": "外部システム起因のエラーの一部だけで、Beta 2 では Business Connectivity Services(BCS)のログのみ。",
+   "tokens": [
+    "MaxRows",
+    "Business Connectivity Services",
+    "1000 rows"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spotenantlogentry",
+   "msDate": "2025-09-18",
+   "evidence": "the first 1000 rows in descending time range are returned"
+  },
+  {
+   "id": "OPS-032",
+   "area": "コマンドレット",
+   "topic": "削除済みサイトの復元",
+   "value": "Restore-SPODeletedSite -Identity でごみ箱のサイトコレクションを復元し、-NoWait がある。",
+   "detail": "SharePoint 管理者以上が実行する。",
+   "tokens": [
+    "Restore-SPODeletedSite",
+    "NoWait"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/restore-spodeletedsite",
+   "msDate": "2025-09-18",
+   "evidence": "Restore-SPODeletedSite -Identity https://contoso.sharepoint.com/sites/arecycledsite"
+  },
+  {
+   "id": "OPS-033",
+   "area": "コマンドレット",
+   "topic": "サイト管理者の付与",
+   "value": "Set-SPOUser -Site -LoginName -IsSiteCollectionAdmin $true でサイトコレクション管理者にする。",
+   "detail": "GDAP(きめ細かい委任管理者特権)では使えない。",
+   "tokens": [
+    "IsSiteCollectionAdmin",
+    "GDAP"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spouser",
+   "msDate": "2025-09-18",
+   "evidence": "This cmdlet is not supported for use with granular delegated admin privileges"
+  },
+  {
+   "id": "OPS-034",
+   "area": "コマンドレット",
+   "topic": "同期制限の反映時間",
+   "value": "ドメイン制限を有効にすると反映に最大 24 時間、許可ドメイン一覧の変更は 5 分以内。",
+   "detail": "Microsoft Entra 参加・ワークプレース参加の端末には対応しない。",
+   "tokens": [
+    "24 hours",
+    "five minutes",
+    "Set-SPOTenantSyncClientRestriction"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenantsyncclientrestriction",
+   "msDate": "2025-09-18",
+   "evidence": "it can take up to 24 hours"
+  },
+  {
+   "id": "OPS-035",
+   "area": "コマンドレット",
+   "topic": "拡張子による同期除外",
+   "value": "-ExcludedFileExtensions で同期しない拡張子を指定し、全端末への反映は最大 24 時間。",
+   "detail": "新しい同期クライアント(OneDrive.exe)だけが対応。",
+   "tokens": [
+    "ExcludedFileExtensions"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenantsyncclientrestriction",
+   "msDate": "2025-09-18",
+   "evidence": "it may take up to 24 hours"
+  },
+  {
+   "id": "OPS-036",
+   "area": "コマンドレット",
+   "topic": "退職者 OneDrive の保持日数",
+   "value": "Set-SPOTenant -OrphanedPersonalSitesRetentionPeriod は 30〜3650 日で、既定は 30 日。",
+   "detail": "Active Directory のアカウント削除後に OneDrive の内容が消えるまでの日数。",
+   "tokens": [
+    "OrphanedPersonalSitesRetentionPeriod",
+    "3650"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "msDate": "2026-10-02",
+   "evidence": "between 30 and 3650. The default value is 30."
+  },
+  {
+   "id": "OPS-037",
+   "area": "Microsoft Graph",
+   "topic": "Graph SharePoint API",
+   "value": "Graph の SharePoint API はサイトは読み取りのみで、lists・listItems・driveItems は読み書き可。",
+   "detail": "テナント単位の SharePointSettings も読み書きできる。",
+   "tokens": [
+    "listItems",
+    "driveItems",
+    "SharePointSettings"
+   ],
+   "url": "https://learn.microsoft.com/en-us/graph/api/resources/sharepoint",
+   "msDate": "2024-03-14",
+   "evidence": "Read-only support for site resources (no ability to create new sites)"
+  },
+  {
+   "id": "OPS-038",
+   "area": "Microsoft Graph",
+   "topic": "Selected スコープの種類",
+   "value": "Selected スコープは Sites・Lists・ListItems・Files の 4 種類(例 Sites.Selected)。",
+   "detail": "すべて委任とアプリケーションの両方の形で使える。",
+   "tokens": [
+    "Sites.Selected",
+    "Lists.SelectedOperations.Selected",
+    "Files.SelectedOperations.Selected"
+   ],
+   "url": "https://learn.microsoft.com/en-us/graph/permissions-selected-overview",
+   "msDate": "2024-11-07",
+   "evidence": "all Selected scopes now support delegated and application modes"
+  },
+  {
+   "id": "OPS-039",
+   "area": "Microsoft Graph",
+   "topic": "Selected は個別割当が必要",
+   "value": "Selected スコープは同意しただけではアクセスできず、資源ごとに明示の権限割り当てが必要。",
+   "detail": "同意・割り当て・トークン取得の 3 段階のどれが欠けてもアクセスできない。",
+   "tokens": [
+    "explicit assignment"
+   ],
+   "url": "https://learn.microsoft.com/en-us/graph/permissions-selected-overview",
+   "msDate": "2024-11-07",
+   "evidence": "Selected scopes require an explicit assignment action"
+  },
+  {
+   "id": "OPS-040",
+   "area": "Microsoft Graph",
+   "topic": "割り当てできるロール",
+   "value": "Selected で割り当てるロールは read・write・owner・fullcontrol の 4 つ。",
+   "detail": "サイトへは POST /sites/{siteId}/permissions に grantedToIdentities を付けて割り当てる。",
+   "tokens": [
+    "fullcontrol",
+    "grantedToIdentities"
+   ],
+   "url": "https://learn.microsoft.com/en-us/graph/permissions-selected-overview",
+   "msDate": "2024-11-07",
+   "evidence": "the four roles that can be assigned to an application"
+  },
+  {
+   "id": "OPS-041",
+   "area": "Microsoft Graph",
+   "topic": "継承の切断",
+   "value": "リスト・アイテム・フォルダー・ファイルへのアプリ権限の割り当ては継承を切るが、サイトコレクション単位では切らない。",
+   "detail": "固有権限のサービス上限に注意と書かれている。",
+   "tokens": [
+    "breaks inheritance"
+   ],
+   "url": "https://learn.microsoft.com/en-us/graph/permissions-selected-overview",
+   "msDate": "2024-11-07",
+   "evidence": "breaks inheritance on the assigned resource"
+  },
+  {
+   "id": "OPS-042",
+   "area": "レポート・監視",
+   "topic": "使用状況レポートの期間",
+   "value": "使用状況レポートは一般に過去 7・30・90・180 日で、データは通常 24〜72 時間で揃う。",
+   "detail": "数日かかることもある。",
+   "tokens": [
+    "180 days",
+    "72 hours"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports",
+   "msDate": "2026-08-28",
+   "evidence": "generally available for the last 7, 30, 90, and 180 days"
+  },
+  {
+   "id": "OPS-043",
+   "area": "レポート・監視",
+   "topic": "レポートを見られるロール",
+   "value": "使用状況レポートは SharePoint 管理者・Reports Reader・Usage Summary Reports Reader などが閲覧できる。",
+   "detail": "Usage Summary Reports Reader はユーザー詳細なし。グローバル管理者も可。",
+   "tokens": [
+    "Reports Reader",
+    "Usage Summary Reports Reader"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports",
+   "msDate": "2026-08-28",
+   "evidence": "To view usage reports, you must have one of the following permissions"
+  },
+  {
+   "id": "OPS-044",
+   "area": "レポート・監視",
+   "topic": "名前の匿名化(既定)",
+   "value": "既定ではすべてのレポートでユーザー名・グループ・サイトが隠され、OneDrive と SharePoint ではサイト ID とサイト URL が対象。",
+   "detail": "Graph・Power BI・Teams 管理センターのレポートにも同じ設定が効く。表示に変えると監査ログに記録される。",
+   "tokens": [
+    "Conceal",
+    "Site URLs"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports",
+   "msDate": "2026-08-28",
+   "evidence": "By default, all reports hide user information"
+  },
+  {
+   "id": "OPS-045",
+   "area": "レポート・監視",
+   "topic": "匿名化の解除場所",
+   "value": "Settings > Org Settings > Services > Reports で Conceal… のチェックを外す。",
+   "detail": "グローバル管理者が変更する。adminReportSettings API でも変えられる。",
+   "tokens": [
+    "Org Settings",
+    "adminReportSettings"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports",
+   "msDate": "2026-08-28",
+   "evidence": "uncheck the checkbox next to Conceal user, group, and site names"
+  },
+  {
+   "id": "OPS-046",
+   "area": "レポート・監視",
+   "topic": "匿名化の開始日",
+   "value": "2021年9月1日から、すべてのレポートでユーザー情報が既定で隠されるようになった。",
+   "detail": "",
+   "tokens": [
+    "September 1, 2021"
+   ],
+   "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoft-365/admin/miscellaneous/reports-show-anonymous-user-name",
+   "msDate": "2026-04-16",
+   "evidence": "Starting September 1, 2021, we're hiding user information by default"
+  },
+  {
+   "id": "OPS-047",
+   "area": "レポート・監視",
+   "topic": "サイト使用状況レポート",
+   "value": "Reports > Usage > SharePoint の Site usage タブで 7・30・90・180 日の傾向を見る。",
+   "detail": "特定の日を選ぶと表は現在日から最大 28 日分。Export で .csv に出力できる。",
+   "tokens": [
+    "Site usage",
+    "28 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/sharepoint-site-usage-ww",
+   "msDate": "2026-07-30",
+   "evidence": "The report displays trends over the last 7, 30, 90"
+  },
+  {
+   "id": "OPS-048",
+   "area": "レポート・監視",
+   "topic": "最終活動日の基準",
+   "value": "Last activity date は ActiveFiles・FilesSynced・PagesViewed など 5 群の記録で更新。",
+   "detail": "",
+   "tokens": [
+    "ActiveFiles",
+    "PagesViewed",
+    "FilesSynced"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/sharepoint-site-usage-ww",
+   "msDate": "2026-07-30",
+   "evidence": "LAD updates when any event within these five groups is logged"
+  },
+  {
+   "id": "OPS-049",
+   "area": "レポート・監視",
+   "topic": "サイト URL が出ない条件",
+   "value": "BYOK または Customer Lockbox が有効だとサイト使用状況レポートにサイト URL が表示されない。",
+   "detail": "申請するか PowerShell でサイト URL を解決する方法が案内されている。",
+   "tokens": [
+    "BYOK",
+    "Customer Lockbox"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/sharepoint-site-usage-ww",
+   "msDate": "2026-07-30",
+   "evidence": "The SharePoint site URL doesn't display if Bring Your Own Key"
+  },
+  {
+   "id": "OPS-050",
+   "area": "レポート・監視",
+   "topic": "SharePoint 活動レポート",
+   "value": "活動レポートは利用者ごとに閲覧編集・同期・社内外共有・ページ訪問の件数を示す。",
+   "detail": "Activity タブで表示。期間は 7・30・90・180 日。",
+   "tokens": [
+    "Files shared externally",
+    "Files synced",
+    "Activity"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/sharepoint-activity-ww",
+   "msDate": "2026-05-18",
+   "evidence": "shared with users outside of the organization."
+  },
+  {
+   "id": "OPS-051",
+   "area": "レポート・監視",
+   "topic": "サービス正常性の場所",
+   "value": "サービス正常性は Microsoft 365 管理センターの Health > Service health で見る。",
+   "detail": "Service Support admin と Helpdesk admin のロールでも閲覧できる。",
+   "tokens": [
+    "Service health",
+    "Service Support admin",
+    "Helpdesk admin"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health",
+   "msDate": "2026-02-09",
+   "evidence": "can view service health"
+  },
+  {
+   "id": "OPS-052",
+   "area": "レポート・監視",
+   "topic": "正常性のメール通知",
+   "value": "Customize > Email で通知を設定でき、宛先は管理者ごとに最大 2 つ。",
+   "detail": "インシデント・アドバイザリの別と対象サービスを選べる。個別の問題ごとの通知もある。",
+   "tokens": [
+    "two email addresses",
+    "Customize"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health",
+   "msDate": "2026-02-09",
+   "evidence": "Up to two email addresses."
+  },
+  {
+   "id": "OPS-053",
+   "area": "レポート・監視",
+   "topic": "インシデントとアドバイザリ",
+   "value": "アドバイザリは一部利用者に影響しサービスは使える状態、インシデントはサービスや主要機能が使えない重大な問題。",
+   "detail": "",
+   "tokens": [
+    "advisory",
+    "incident"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health",
+   "msDate": "2026-02-09",
+   "evidence": "it's a critical issue and the service or a major function"
+  },
+  {
+   "id": "OPS-054",
+   "area": "レポート・監視",
+   "topic": "計画メンテナンスの確認先",
+   "value": "計画メンテナンスはサービス正常性に出ず、メッセージセンターの Plan for change で確認する。",
+   "detail": "",
+   "tokens": [
+    "Planned maintenance",
+    "Plan for change"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health",
+   "msDate": "2026-02-09",
+   "evidence": "Planned maintenance events aren't shown in service health."
+  },
+  {
+   "id": "OPS-055",
+   "area": "レポート・監視",
+   "topic": "メッセージセンターの場所",
+   "value": "メッセージセンターは Health > Message center にあり、Major update は対応が必要な場合 30 日以上前に通知される。",
+   "detail": "Tags で Major update に絞れる。",
+   "tokens": [
+    "Message center",
+    "Major update"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center",
+   "msDate": "2026-10-02",
+   "evidence": "Major updates are communicated at least 30 days in advance"
+  },
+  {
+   "id": "OPS-056",
+   "area": "レポート・監視",
+   "topic": "週次ダイジェスト",
+   "value": "ダイジェストメールは既定でオンで主メールアドレスに届き、追加の宛先は最大 2 つ。",
+   "detail": "メールで送られる投稿とダイジェストは英語のみ。",
+   "tokens": [
+    "weekly digest",
+    "Preferences"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center",
+   "msDate": "2026-10-02",
+   "evidence": "Digest emails are turned on by default"
+  },
+  {
+   "id": "OPS-057",
+   "area": "レポート・監視",
+   "topic": "メッセージセンターのロール",
+   "value": "Message center reader で他の権限なしに投稿を読める。Reports reader 等は見られない。",
+   "detail": "Data Privacy タグの投稿はグローバル管理者と Message center Privacy reader に限られる。",
+   "tokens": [
+    "Message center reader",
+    "Reports reader",
+    "Compliance administrator"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center",
+   "msDate": "2026-10-02",
+   "evidence": "assign the Message center reader role"
+  },
+  {
+   "id": "OPS-058",
+   "area": "監査ログ",
+   "topic": "Audit (Standard) の保持",
+   "value": "Audit (Standard) の既定保持は 180 日で、2023年10月17日より前に作られたログは 90 日。",
+   "detail": "",
+   "tokens": [
+    "180 days",
+    "October 17, 2023"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/audit-solutions-overview",
+   "msDate": "2026-05-18",
+   "evidence": "In Audit (Standard), the system retains records for 180 days"
+  },
+  {
+   "id": "OPS-059",
+   "area": "監査ログ",
+   "topic": "Premium の既定保持",
+   "value": "Audit (Premium) は SharePoint・OneDrive・Exchange・Entra の記録を既定 1 年保持。",
+   "detail": "E5 等のライセンスを持つ利用者の活動だけが対象。非 E5 やゲストの記録は 180 日。",
+   "tokens": [
+    "one year",
+    "E5"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/audit-log-retention-policies",
+   "msDate": "2026-06-19",
+   "evidence": "retains all Exchange Online, SharePoint, OneDrive, and Microsoft Entra"
+  },
+  {
+   "id": "OPS-060",
+   "area": "監査ログ",
+   "topic": "10 年保持",
+   "value": "監査ログは最大 10 年保持でき、それには E5 に加えて 10-Year Audit Log Retention アドオンが必要。",
+   "detail": "保持ポリシーは Purview ポータルで作り、既定ポリシーは変更できない。",
+   "tokens": [
+    "10 years",
+    "10-Year Audit Log Retention"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/audit-log-retention-policies",
+   "msDate": "2026-06-19",
+   "evidence": "You can retain audit logs for up to 10 years."
+  },
+  {
+   "id": "OPS-061",
+   "area": "監査ログ",
+   "topic": "監査は既定で有効",
+   "value": "Audit (Standard) は適切なサブスクリプションの組織で既定で有効になっている。",
+   "detail": "",
+   "tokens": [
+    "Enabled by default"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/audit-solutions-overview",
+   "msDate": "2026-05-18",
+   "evidence": "Audit (Standard) is enabled by default for all organizations"
+  },
+  {
+   "id": "OPS-062",
+   "area": "監査ログ",
+   "topic": "監査ログ検索のロール",
+   "value": "監査ログの検索・出力には Audit Reader または Audit Manager のロールグループが要る。",
+   "detail": "Audit Manager は監査の有効化・無効化もできる。Audit Reader は検索と出力のみ。",
+   "tokens": [
+    "Audit Reader",
+    "Audit Manager",
+    "View-Only Audit Logs"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/audit-get-started",
+   "msDate": "2026-02-18",
+   "evidence": "A user assigned to the Audit Reader role group can only search"
+  },
+  {
+   "id": "OPS-063",
+   "area": "監査ログ",
+   "topic": "FileAccessed の間引き",
+   "value": "FileAccessed は同じ利用者・同じファイルについて次の 5 分間は再記録されない。",
+   "detail": "継続アクセスは FileAccessedExtended(最大 3 時間)で記録される。",
+   "tokens": [
+    "FileAccessed",
+    "FileAccessedExtended"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/audit-log-activities",
+   "msDate": "2026-10-01",
+   "evidence": "doesn't log the FileAccessed event again for the same user"
+  },
+  {
+   "id": "OPS-064",
+   "area": "監査ログ",
+   "topic": "共有の監査イベント",
+   "value": "組織外の人との共有は SharingInvitationCreated、匿名リンクは AnonymousLinkCreated。",
+   "detail": "",
+   "tokens": [
+    "SharingInvitationCreated",
+    "AnonymousLinkCreated"
+   ],
+   "url": "https://learn.microsoft.com/en-us/purview/audit-log-activities",
+   "msDate": "2026-10-01",
+   "evidence": "with a user who isn't in your organization's directory"
+  },
+  {
+   "id": "OPS-065",
+   "area": "移行",
+   "topic": "移行管理者ロール",
+   "value": "Migration Manager を使うための Microsoft 365 Migration Administrator ロールが用意された。",
+   "detail": "以前は SharePoint 管理者ロールが必要だった。",
+   "tokens": [
+    "Migration Administrator"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/migrate-to-sharepoint-online",
+   "msDate": "2026-04-28",
+   "evidence": "A Microsoft 365 Migration Administrator role is now available"
+  },
+  {
+   "id": "OPS-066",
+   "area": "移行",
+   "topic": "Mover の廃止",
+   "value": "Mover は管理者主導の移行で廃止され、Google Drive・Box・Dropbox・Egnyte は MM に統合。",
+   "detail": "Migration Manager は Amazon S3 と Azure blob storage には対応しない。個人・学生向け Mover は 2024年10月31日以降使えない。",
+   "tokens": [
+    "Mover",
+    "Egnyte",
+    "Amazon S3",
+    "October 31, 2024"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/migrate-to-sharepoint-online",
+   "msDate": "2026-04-28",
+   "evidence": "Mover is now retired for all Admin led migrations"
+  },
+  {
+   "id": "OPS-067",
+   "area": "移行",
+   "topic": "移行元ファイルは残る",
+   "value": "Microsoft 365 への移行はコピーであり、移行元のファイルは削除されない。",
+   "detail": "",
+   "tokens": [
+    "source files"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/migrate-to-sharepoint-online",
+   "msDate": "2026-04-28",
+   "evidence": "Your source files are not deleted."
+  },
+  {
+   "id": "OPS-068",
+   "area": "移行",
+   "topic": "MM の仕組み",
+   "value": "Migration Manager は移行元の PC や VM にエージェントを入れ、タスクを自動で割り当てる。",
+   "detail": "エージェントはサービスとして動き、移行先と移行元の両方に認証する。CSV で複数タスクを作れる。",
+   "tokens": [
+    "Migration Manager",
+    "agent"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/mm-get-started",
+   "msDate": "2026-04-29",
+   "evidence": "The agent runs as a service and authenticates"
+  },
+  {
+   "id": "OPS-069",
+   "area": "移行",
+   "topic": "ファイルサイズ上限",
+   "value": "Migration Manager のファイル共有移行で扱えるファイルは最大 250 GB。",
+   "detail": "",
+   "tokens": [
+    "250 GB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/mm-get-started",
+   "msDate": "2026-04-29",
+   "evidence": "We support files up to 250 GB in size"
+  },
+  {
+   "id": "OPS-070",
+   "area": "移行",
+   "topic": "MM の前提と権限",
+   "value": "移行元サーバーは SMB 2.0 以上が必要で、移行先はグローバル管理者か OneDrive/SharePoint 管理者で操作する。",
+   "detail": "移行元にはファイル共有を読める Windows 資格情報が要る。",
+   "tokens": [
+    "SMB 2.0",
+    "OneDrive/SharePoint admin"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/mm-get-started",
+   "msDate": "2026-04-29",
+   "evidence": "must support SMB 2.0 or higher"
+  },
+  {
+   "id": "OPS-071",
+   "area": "移行",
+   "topic": "エージェント PC の要件",
+   "value": "推奨は 64 ビット 4 コア・RAM 16 GB・SSD 空き 150 GB・1 Gbps で、最小は RAM 8 GB。",
+   "detail": ".NET 4.6.2 以上、Windows Server 2016 以上または Windows 10。ウイルス対策は速度を落とすことがある。",
+   "tokens": [
+    "16 GB",
+    "150-GB",
+    "4.6.2"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/mm-prerequisites",
+   "msDate": "2025-07-14",
+   "evidence": "Solid-state disk: 150-GB free space"
+  },
+  {
+   "id": "OPS-072",
+   "area": "移行",
+   "topic": "SPMT の移行元",
+   "value": "SPMT は無料で SharePoint Server 2010〜2019・Foundation 2010/2013・ファイル共有から移行。",
+   "detail": "SharePoint Server 2010 の標準ワークフローと SharePoint Designer 2010/2013 ワークフローも移行対象。",
+   "tokens": [
+    "SPMT",
+    "SharePoint Foundation 2010",
+    "2019"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/introducing-the-sharepoint-migration-tool",
+   "msDate": "2026-08-14",
+   "evidence": "SharePoint Server 2010, 2013, 2016, and 2019"
+  },
+  {
+   "id": "OPS-073",
+   "area": "移行",
+   "topic": "SPMT の認証方式",
+   "value": "SPMT は NTLM・Kerberos・Forms・ADFS・MFA・SAML・クライアント証明書に対応する。",
+   "detail": "複数の認証プロバイダーを構成したサーバーでは Windows 認証は使えない。",
+   "tokens": [
+    "NTLM",
+    "Kerberos",
+    "ADFS"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/introducing-the-sharepoint-migration-tool",
+   "msDate": "2026-08-14",
+   "evidence": "SPMT supports NTLM, Kerberos, Forms, ADFS, multifactor authentication"
+  },
+  {
+   "id": "OPS-074",
+   "area": "移行",
+   "topic": "SPMT の制約と事前評価",
+   "value": "SPMT は 21Vianet 運用では使えない。事前評価には SMAT(2010/2013/2016 対象)がある。",
+   "detail": "移行先には OneDrive/SharePoint 管理者かサイト管理者が要る。",
+   "tokens": [
+    "21Vianet",
+    "SMAT"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/introducing-the-sharepoint-migration-tool",
+   "msDate": "2026-08-14",
+   "evidence": "isn't available for users of Office 365 operated by 21Vianet"
+  },
+  {
+   "id": "OPS-075",
+   "area": "移行",
+   "topic": "移行の調整(スロットリング)",
+   "value": "移行・DLP・バックアップの背景アプリは平日日中に絞られ、スロットリングは解除できない(サポート依頼でも不可)。",
+   "detail": "夜間と週末は多くの要求を処理できる。",
+   "tokens": [
+    "weekday daytime",
+    "Throttling"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/sharepoint-online-and-onedrive-migration-speed",
+   "msDate": "2025-09-16",
+   "evidence": "Throttling rules can't be disabled or suspended."
+  },
+  {
+   "id": "OPS-076",
+   "area": "移行",
+   "topic": "パッケージの推奨サイズ",
+   "value": "1 回の転送は 250 ファイル以上、パッケージは 100 MB 以上 250 MB 未満が推奨。",
+   "detail": "",
+   "tokens": [
+    "250 files",
+    "100 MB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/sharepoint-online-and-onedrive-migration-speed",
+   "msDate": "2025-09-16",
+   "evidence": "we recommend that you package at least 250 files per transfer"
+  },
+  {
+   "id": "OPS-077",
+   "area": "移行",
+   "topic": "移行速度の目安",
+   "value": "速度の目安は Light(ISO・動画)10 TB/日、Medium(Office ファイル)1 TB/日、Heavy(小ファイル)250 GB/日。",
+   "detail": "小さいファイルほど遅く、ファイルはリストアイテムより速い。",
+   "tokens": [
+    "10 TB/day",
+    "1 TB/day"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/sharepoint-online-and-onedrive-migration-speed",
+   "msDate": "2025-09-16",
+   "evidence": "Large file size migrates faster than smaller ones."
+  },
+  {
+   "id": "OPS-078",
+   "area": "移行",
+   "topic": "キューのジョブ数",
+   "value": "キューにある移行ジョブ・要求は 5,000 を超えないよう推奨されている。",
+   "detail": "サイトコレクションを分けて並列実行すると速くなる。",
+   "tokens": [
+    "5,000"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/sharepoint-online-and-onedrive-migration-speed",
+   "msDate": "2025-09-16",
+   "evidence": "don't have more than 5,000 migration jobs/requests in the queue"
+  },
+  {
+   "id": "OPS-079",
+   "area": "移行",
+   "topic": "100 TB 超の移行",
+   "value": "100 TB を超え 30 日以内に始める移行はサポート要求を出す手順がある。",
+   "detail": "",
+   "tokens": [
+    "100 TB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/sharepoint-online-and-onedrive-migration-speed",
+   "msDate": "2025-09-16",
+   "evidence": "The migration is over 100 TB of data."
+  },
+  {
+   "id": "OPS-080",
+   "area": "移行",
+   "topic": "required-urls の対象",
+   "value": "required-urls-and-ports は個人向け OneDrive の宛先一覧で、ポートは TCP 80 と 443。",
+   "detail": "Microsoft 365 の OneDrive の宛先は「Microsoft 365 URLs and IP address ranges」を見るよう書かれている。",
+   "tokens": [
+    "consumer",
+    "TCP 443"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/required-urls-and-ports",
+   "msDate": "2025-03-27",
+   "evidence": "lists all endpoints used by the consumer version of Microsoft OneDrive"
+  },
+  {
+   "id": "OPS-081",
+   "area": "OneDrive 管理",
+   "topic": "未ライセンスの自動アーカイブ",
+   "value": "有効なライセンスのない OneDrive は未ライセンス 93 日目に自動アーカイブされる。",
+   "detail": "アーカイブ中も保持ポリシー・保留は守られるが、未払いのまま 12 か月経つと保持設定に関係なく削除されることがある。",
+   "tokens": [
+    "93rd unlicensed day",
+    "12 month"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion",
+   "msDate": "2026-06-02",
+   "evidence": "automatically archived on their 93rd unlicensed day"
+  },
+  {
+   "id": "OPS-082",
+   "area": "OneDrive 管理",
+   "topic": "マネージャーへの自動委任",
+   "value": "既定ではユーザー削除時にそのマネージャーへ OneDrive のアクセスが自動で与えられる。",
+   "detail": "設定は More features > User profiles > My Site Settings > Setup My Sites の My Site Cleanup。セカンダリ所有者も指定できる。",
+   "tokens": [
+    "Enable access delegation",
+    "My Site Cleanup",
+    "secondary owner"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion",
+   "msDate": "2026-06-02",
+   "evidence": "the user's manager is automatically given access to the user's OneDrive"
+  },
+  {
+   "id": "OPS-083",
+   "area": "OneDrive 管理",
+   "topic": "削除処理の開始条件",
+   "value": "OneDrive の削除処理は Entra ID からユーザーを削除したときだけ始まり、サインイン禁止やライセンス削除では始まらない。",
+   "detail": "",
+   "tokens": [
+    "cleanup process"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion",
+   "msDate": "2026-06-02",
+   "evidence": "No other action causes the cleanup process to occur"
+  },
+  {
+   "id": "OPS-084",
+   "area": "OneDrive 管理",
+   "topic": "削除の流れ",
+   "value": "保持期限の 7 日前に再通知があり、期限後はサイトコレクションのごみ箱に 93 日置かれる。",
+   "detail": "ごみ箱の間は共有内容にアクセスできず、復元は PowerShell で行う。",
+   "tokens": [
+    "93 days",
+    "Clean Up Job"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion",
+   "msDate": "2026-06-02",
+   "evidence": "the site collection recycle bin, where it's kept for 93 days"
+  },
+  {
+   "id": "OPS-085",
+   "area": "OneDrive 管理",
+   "topic": "保持ポリシーが優先",
+   "value": "保持ポリシー・保持ラベルは OneDrive の標準削除処理より常に優先され、電子情報開示の保留中は削除されない。",
+   "detail": "ごみ箱は索引されず、電子情報開示の保留はごみ箱の内容を見つけられない。",
+   "tokens": [
+    "eDiscovery",
+    "retention labels"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion",
+   "msDate": "2026-06-02",
+   "evidence": "always take precedence to the standard OneDrive deletion process"
+  },
+  {
+   "id": "OPS-086",
+   "area": "OneDrive 管理",
+   "topic": "保持日数の設定場所",
+   "value": "Settings > Retention で削除ユーザーの OneDrive を保持する日数を 30〜3650 日で設定。",
+   "detail": "次に削除されるユーザーと削除処理中のユーザーに適用される。",
+   "tokens": [
+    "Days to retain files",
+    "3650"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-retention",
+   "msDate": "2025-04-05",
+   "evidence": "Enter a value from 30 through 3650"
+  },
+  {
+   "id": "OPS-087",
+   "area": "OneDrive 管理",
+   "topic": "削除済み OneDrive の復元",
+   "value": "削除後 30 日以内は管理センターでユーザーごと復元、以後は PowerShell で復元する。",
+   "detail": "復元した OneDrive は明示的に削除するまで残る。完全削除は Remove-SPOSite と Remove-SPODeletedSite。",
+   "tokens": [
+    "Get-SPODeletedSite",
+    "Restore-SPODeletedSite",
+    "Remove-SPODeletedSite"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-onedrive",
+   "msDate": "2025-02-07",
+   "evidence": "you need to use PowerShell to restore the OneDrive"
+  },
+  {
+   "id": "OPS-088",
+   "area": "OneDrive 管理",
+   "topic": "OneDrive の URL 形式",
+   "value": "OneDrive の URL は UPN から作られ、user1@contoso.com は /personal/user1_contoso_com になる。",
+   "detail": "",
+   "tokens": [
+    "contoso-my.sharepoint.com",
+    "user1_contoso_com"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/upn-changes",
+   "msDate": "2025-04-04",
+   "evidence": "A user's OneDrive URL is based on their UPN"
+  },
+  {
+   "id": "OPS-089",
+   "area": "OneDrive 管理",
+   "topic": "UPN 変更の影響",
+   "value": "UPN を変えると OneDrive の URL が変わり、保存済みリンクと共有リンクが使えなくなるため再共有が要る。",
+   "detail": "伝わるまで数時間かかる。大量に変えるときはバッチに分け、週末前や閑散時に行うよう推奨。",
+   "tokens": [
+    "reshare",
+    "UPN"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/upn-changes",
+   "msDate": "2025-04-04",
+   "evidence": "The user needs to reshare the files."
+  },
+  {
+   "id": "OPS-090",
+   "area": "OneDrive 管理",
+   "topic": "OneDrive の事前作成",
+   "value": "OneDrive は既定で初回アクセス時に作られ、事前作成する利用者はサインイン可能で SharePoint ライセンスが必要。",
+   "detail": "全ライセンス利用者を 199 人ずつ Request-SPOPersonalSite に渡すスクリプト例がある。大量だと数日かかる。",
+   "tokens": [
+    "pre-provision",
+    "199",
+    "multiple days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/pre-provision-accounts",
+   "msDate": "2025-04-05",
+   "evidence": "pre-provisions OneDrive in batches of 199"
+  },
+  {
+   "id": "OPS-091",
+   "area": "OneDrive 管理",
+   "topic": "同期ボタンを隠す",
+   "value": "Set-SPOTenant -HideSyncButtonOnTeamSite $true で同期ボタンを消すと新しい同期は始められないが、既存の同期は続く。",
+   "detail": "",
+   "tokens": [
+    "HideSyncButtonOnTeamSite"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-sync",
+   "msDate": "2025-05-29",
+   "evidence": "doesn't affect existing syncs"
+  },
+  {
+   "id": "OPS-092",
+   "area": "OneDrive 管理",
+   "topic": "拡張子のアップロード阻止",
+   "value": "Settings > Sync の Block upload of specific file types で拡張子を指定し、同期アプリへの反映は約 8 時間。",
+   "detail": "拡張子にピリオドは付けない。アップロードだけを止めダウンロードは止めない。.tmp と .ini は元々同期されない。",
+   "tokens": [
+    "8 hours",
+    "Block upload of specific file types",
+    ".tmp"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/block-file-types",
+   "msDate": "2024-04-09",
+   "evidence": "it takes approximately 8 hours for the OneDrive sync app"
+  },
+  {
+   "id": "OPS-093",
+   "area": "OneDrive 管理",
+   "topic": "ドメイン参加 PC だけ同期",
+   "value": "Settings > Sync で Allow syncing only on computers joined… を選びドメイン GUID を入れる。",
+   "detail": "Active Directory ドメインのみ対象で Entra ドメインには効かない。Multi-Geo では geo ごとに設定できる。",
+   "tokens": [
+    "GUID",
+    "Active Directory domains"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/allow-syncing-only-on-specific-domains",
+   "msDate": "2025-12-19",
+   "evidence": "This setting is only applicable to Active Directory domains."
+  },
+  {
+   "id": "OPS-094",
+   "area": "移行",
+   "topic": "ハイブリッドの対象",
+   "value": "SharePoint Server ハイブリッドは 2013・2016・2019・Subscription Edition が対象。",
+   "detail": "検索・Follow・ユーザープロファイルなどを統合でき、段階的な移行の道筋になる。",
+   "tokens": [
+    "Subscription Edition",
+    "staged migration"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/hybrid/hybrid",
+   "msDate": "2017-06-20",
+   "evidence": "provides a staged migration path"
+  }
+ ],
+ "ops": [
+  {
+   "id": "OPS-OPS-01",
+   "task": "サービス正常性の確認",
+   "when": "日次",
+   "ui": "Microsoft 365 admin center: Health > Service health",
+   "ps": "",
+   "steps": [
+    "Health > Service health を開く",
+    "Issues for your organization to act on の有無を見る",
+    "Active issues Microsoft is working on のインシデント・アドバイザリで SharePoint Online と OneDrive を確認する",
+    "該当があれば題名を開き User Impact と All Updates を読む",
+    "載っていない障害は Report an issue で報告する"
+   ],
+   "notes": "計画メンテナンスはここに出ないのでメッセージセンターを見る。通知メールは管理者ごとに最大 2 宛先。",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health",
+   "msDate": "2026-02-09"
+  },
+  {
+   "id": "OPS-OPS-02",
+   "task": "メッセージセンターの確認",
+   "when": "週次",
+   "ui": "Microsoft 365 admin center: Health > Message center",
+   "ps": "",
+   "steps": [
+    "Health > Message center を開く",
+    "Service で SharePoint Online と OneDrive に絞る",
+    "Tags の Major update と Act by 列のある投稿を先に読む",
+    "対応が要る投稿は Share か Planner 同期で担当に渡す",
+    "処理済みは Archive する(自分の表示だけに効く)"
+   ],
+   "notes": "Major update は対応が要る場合 30 日以上前に通知。週次ダイジェストは既定でオン。",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center",
+   "msDate": "2026-10-02"
+  },
+  {
+   "id": "OPS-OPS-03",
+   "task": "使用状況レポートの出力",
+   "when": "月次",
+   "ui": "Microsoft 365 admin center: Reports > Usage > SharePoint (Site usage / Activity)",
+   "ps": "",
+   "steps": [
+    "Reports > Usage > SharePoint を開く",
+    "Site usage タブで期間(7・30・90・180 日)を選ぶ",
+    "Export で .csv を保存する",
+    "Activity タブも同じ期間で Export する",
+    "Root Web Template 列でサイト種別を絞る"
+   ],
+   "notes": "既定でサイト URL は隠される(Org Settings > Services > Reports の Conceal を外すのはグローバル管理者)。BYOK・Customer Lockbox 有効時は URL が出ない。",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/sharepoint-site-usage-ww",
+   "msDate": "2026-07-30"
+  },
+  {
+   "id": "OPS-OPS-04",
+   "task": "ゲスト(外部ユーザー)の棚卸し",
+   "when": "四半期",
+   "ui": "",
+   "ps": "Get-SPOExternalUser -Position 0 -PageSize 50\nGet-SPOExternalUser -Position 0 -PageSize 50 -SiteUrl https://contoso.sharepoint.com",
+   "steps": [
+    "Connect-SPOService で管理センターに接続する",
+    "Get-SPOExternalUser を -PageSize 50 で取得し -Position をずらして全件読む",
+    "必要に応じ -SiteUrl でサイト別に確認する",
+    "不要な外部ユーザーは Remove-SPOExternalUser -UniqueIDs で削除する"
+   ],
+   "notes": "PageSize は 50 以下。Remove-SPOExternalUser は恒久削除で全テナント資源へのアクセスを失う。",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spoexternaluser",
+   "msDate": "2025-12-30"
+  },
+  {
+   "id": "OPS-OPS-05",
+   "task": "サイト一覧の出力",
+   "when": "月次",
+   "ui": "",
+   "ps": "Get-SPOSite -Limit ALL | Select-Object Url, Owner, Template, StorageUsageCurrent | Export-Csv -Path .\\sites.csv -NoTypeInformation -Encoding UTF8",
+   "steps": [
+    "Connect-SPOService で接続する",
+    "Get-SPOSite -Limit ALL で全サイトを取得する",
+    "Select-Object で列を選び Export-Csv で保存する",
+    "OneDrive も含めるときは -IncludePersonalSite $true を付ける"
+   ],
+   "notes": "既定は 200 件。Limit を付けると SharingCapability など一部プロパティは既定値になる。ごみ箱のサイトは出ない。",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-sposite",
+   "msDate": "2026-10-02"
+  },
+  {
+   "id": "OPS-OPS-06",
+   "task": "グループ接続サイトの抽出",
+   "when": "随時",
+   "ui": "",
+   "ps": "Get-SPOSite -Limit ALL -GroupIdDefined $true",
+   "steps": [
+    "Connect-SPOService で接続する",
+    "Get-SPOSite -Limit ALL -GroupIdDefined $true を実行する",
+    "Teams 接続は結果を IsTeamsConnected で絞る"
+   ],
+   "notes": "-Filter の演算子は大文字小文字を区別し -or は使えない。",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-sposite",
+   "msDate": "2026-10-02"
+  },
+  {
+   "id": "OPS-OPS-07",
+   "task": "退職者 OneDrive の対応",
+   "when": "随時",
+   "ui": "SharePoint admin center: More features > User profiles > Setup My Sites (My Site Cleanup)",
+   "ps": "",
+   "steps": [
+    "My Site Cleanup で Enable access delegation とセカンダリ所有者を確認する",
+    "Entra ID からユーザーを削除する(サインイン禁止やライセンス削除では処理は始まらない)",
+    "マネージャーに保持期間内のファイル移動を依頼する",
+    "保持日数は Settings > Retention で 30〜3650 日の範囲で確認する"
+   ],
+   "notes": "既定は 30 日。期限後はごみ箱に 93 日。未ライセンスは 93 日目にアーカイブ。保持ポリシーと保留が優先。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion",
+   "msDate": "2026-06-02"
+  },
+  {
+   "id": "OPS-OPS-08",
+   "task": "削除済み OneDrive の復元",
+   "when": "障害時",
+   "ui": "",
+   "ps": "Get-SPODeletedSite -IncludeOnlyPersonalSite | FT url\nRestore-SPODeletedSite -Identity <URL>\nSet-SPOUser -Site <URL> -LoginName <UPN> -IsSiteCollectionAdmin $True",
+   "steps": [
+    "30 日以内ならユーザーを Microsoft 365 管理センターで復元する",
+    "それ以降は Get-SPODeletedSite -IncludeOnlyPersonalSite で対象を探す",
+    "Restore-SPODeletedSite で復元する",
+    "Set-SPOUser で管理者を付けて必要なデータを取り出す"
+   ],
+   "notes": "復元した OneDrive は明示的に削除するまで残る。完全削除すると戻せない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-onedrive",
+   "msDate": "2025-02-07"
+  },
+  {
+   "id": "OPS-OPS-09",
+   "task": "OneDrive の事前作成",
+   "when": "随時",
+   "ui": "",
+   "ps": "Request-SPOPersonalSite -UserEmails $users -NoWait",
+   "steps": [
+    "対象者がサインイン可能で SharePoint ライセンスを持つことを確かめる",
+    "Users.txt に UPN を並べる",
+    "Connect-SPOService で接続する",
+    "200 人以内ずつ Request-SPOPersonalSite に渡す"
+   ],
+   "notes": "作成はタイマージョブで後から行われ、大量だと数日かかる。Multi-Geo 非対応のため地域ごとに実行。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/pre-provision-accounts",
+   "msDate": "2025-04-05"
+  },
+  {
+   "id": "OPS-OPS-10",
+   "task": "同期制限の設定",
+   "when": "初期設定",
+   "ui": "SharePoint admin center: Settings > Sync",
+   "ps": "Set-SPOTenantSyncClientRestriction -Enable -DomainGuids \"<GUID>\"\nGet-SPOTenantSyncClientRestriction",
+   "steps": [
+    "Settings > Sync を開く",
+    "必要なら Allow syncing only on computers joined to specific domains にドメイン GUID を入れる",
+    "必要なら Block upload of specific file types に拡張子をピリオドなしで入れる",
+    "Get-SPOTenantSyncClientRestriction で設定値を確認する"
+   ],
+   "notes": "ドメイン制限は AD ドメインのみで Entra 参加端末には効かない。反映は最大 24 時間(拡張子は約 8 時間と案内)。",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenantsyncclientrestriction",
+   "msDate": "2025-09-18"
+  },
+  {
+   "id": "OPS-OPS-11",
+   "task": "監査ログの検索準備",
+   "when": "初期設定",
+   "ui": "Microsoft Purview portal: Roles (Audit Reader / Audit Manager)",
+   "ps": "",
+   "steps": [
+    "監査担当に Audit Reader または Audit Manager を割り当てる",
+    "Audit (Standard) が既定で有効なことを確認する",
+    "保持期間(Standard は 180 日)を運用ルールに書く",
+    "長期保存が要る場合は E5 と保持ポリシーを検討資料にまとめる"
+   ],
+   "notes": "2023年10月17日より前の Standard ログは 90 日保持。",
+   "url": "https://learn.microsoft.com/en-us/purview/audit-get-started",
+   "msDate": "2026-02-18"
+  },
+  {
+   "id": "OPS-OPS-12",
+   "task": "移行計画の作成",
+   "when": "随時",
+   "ui": "SharePoint admin center: Migration Manager",
+   "ps": "",
+   "steps": [
+    "移行元(ファイル共有・SharePoint Server・他クラウド)と量を調べる",
+    "エージェント PC の要件(RAM 16 GB 推奨・SSD 150 GB)と必要なエンドポイントを確かめる",
+    "パッケージ 250 ファイル以上・100〜250 MB を目安に分ける",
+    "夜間・週末に並列タスクで流す計画にする",
+    "100 TB 超ならサポート要求を出す"
+   ],
+   "notes": "スロットリングは解除できない。ファイルは最大 250 GB。移行元ファイルは消えない。",
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/sharepoint-online-and-onedrive-migration-speed",
+   "msDate": "2025-09-16"
+  },
+  {
+   "id": "OPS-OPS-13",
+   "task": "SharePoint 管理シェルの準備",
+   "when": "初期設定",
+   "ui": "",
+   "ps": "Install-Module -Name Microsoft.Online.SharePoint.PowerShell -Scope CurrentUser\nConnect-SPOService -Url https://contoso-admin.sharepoint.com",
+   "steps": [
+    "Get-Module -ListAvailable で導入済みか確かめる",
+    "Install-Module または Update-Module で最新にする",
+    "PowerShell 7 では Import-Module -UseWindowsPowerShell で読み込む",
+    "Connect-SPOService で管理センター URL に接続する"
+   ],
+   "notes": "接続は 1 セッション 1 つ。MFA は -Credential なしで接続する。",
+   "url": "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect-sharepoint-online",
+   "msDate": "2025-05-16"
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect-sharepoint-online",
+   "title": "Get started with the SharePoint Online Management Shell | Microsoft Learn",
+   "msDate": "2025-05-16"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/introduction-sharepoint-online-management-shell",
+   "title": "Intro to SharePoint Online Management Shell | Microsoft Learn",
+   "msDate": "2025-04-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/",
+   "title": "Microsoft.Online.SharePoint.PowerShell Module | Microsoft Learn",
+   "msDate": "2026-03-04"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/connect-sposervice",
+   "title": "Connect-SPOService (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2026-03-04"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-sposite",
+   "title": "Get-SPOSite (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2026-10-02"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spotenant",
+   "title": "Get-SPOTenant (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2026-10-02"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spodeletedsite",
+   "title": "Get-SPODeletedSite (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spositegroup",
+   "title": "Get-SPOSiteGroup (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spouser",
+   "title": "Get-SPOUser (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2025-12-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spoexternaluser",
+   "title": "Get-SPOExternalUser (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2025-12-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/remove-spoexternaluser",
+   "title": "Remove-SPOExternalUser (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/request-spopersonalsite",
+   "title": "Request-SPOPersonalSite (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2026-01-27"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spotenantlogentry",
+   "title": "Get-SPOTenantLogEntry (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/restore-spodeletedsite",
+   "title": "Restore-SPODeletedSite (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spouser",
+   "title": "Set-SPOUser (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "title": "Set-SPOTenant (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2026-10-02"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenantsyncclientrestriction",
+   "title": "Set-SPOTenantSyncClientRestriction (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spotenantsyncclientrestriction",
+   "title": "Get-SPOTenantSyncClientRestriction (Microsoft.Online.SharePoint.PowerShell) | Microsoft Learn",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/graph/api/resources/sharepoint",
+   "title": "Working with SharePoint sites in Microsoft Graph - Microsoft Graph v1.0 | Microsoft Learn",
+   "msDate": "2024-03-14"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/graph/permissions-selected-overview",
+   "title": "Overview of Selected Permissions in OneDrive and SharePoint - Microsoft Graph | Microsoft Learn",
+   "msDate": "2024-11-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/sharepoint-site-usage-ww",
+   "title": "SharePoint Site Usage Report - Microsoft 365 admin | Microsoft Learn",
+   "msDate": "2026-07-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/sharepoint-activity-ww",
+   "title": "SharePoint Activity Report - Microsoft 365 admin | Microsoft Learn",
+   "msDate": "2026-05-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports",
+   "title": "Microsoft 365 Admin Center Usage Reports Overview - Microsoft 365 admin | Microsoft Learn",
+   "msDate": "2026-08-28"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoft-365/admin/miscellaneous/reports-show-anonymous-user-name",
+   "title": "",
+   "msDate": "2026-04-16"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health",
+   "title": "How to check Microsoft 365 service health - Microsoft 365 Enterprise | Microsoft Learn",
+   "msDate": "2026-02-09"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center",
+   "title": "Prepare for Microsoft 365 updates with Message center - Microsoft 365 admin | Microsoft Learn",
+   "msDate": "2026-10-02"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/purview/audit-log-activities",
+   "title": "Audit log activities | Microsoft Learn",
+   "msDate": "2026-10-01"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/purview/audit-log-retention-policies",
+   "title": "Manage audit log retention policies | Microsoft Learn",
+   "msDate": "2026-06-19"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/purview/audit-solutions-overview",
+   "title": "Learn about auditing solutions in Microsoft Purview | Microsoft Learn",
+   "msDate": "2026-05-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/purview/audit-get-started",
+   "title": "",
+   "msDate": "2026-02-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/migrate-to-sharepoint-online",
+   "title": "Migrate to Microsoft 365 - Migrate to Microsoft 365 | Microsoft Learn",
+   "msDate": "2026-04-28"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/mm-get-started",
+   "title": "Migrate your file shares to Microsoft 365 with Migration Manager - Migrate to Microsoft 365 | Microsoft Learn",
+   "msDate": "2026-04-29"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/mm-prerequisites",
+   "title": "Migration Manager Prerequisites and Endpoints - Migrate to Microsoft 365 | Microsoft Learn",
+   "msDate": "2025-07-14"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/introducing-the-sharepoint-migration-tool",
+   "title": "SharePoint Migration Tool for SharePoint and OneDrive - Migrate to Microsoft 365 | Microsoft Learn",
+   "msDate": "2026-08-14"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/sharepoint-online-and-onedrive-migration-speed",
+   "title": "Migration performance guide for SharePoint & OneDrive - Migrate to Microsoft 365 | Microsoft Learn",
+   "msDate": "2025-09-16"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/required-urls-and-ports",
+   "title": "Required URLs and ports for OneDrive consumer - SharePoint in Microsoft 365 | Microsoft Learn",
+   "msDate": "2025-03-27"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion",
+   "title": "OneDrive retention and deletion - SharePoint in Microsoft 365 | Microsoft Learn",
+   "msDate": "2026-06-02"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-retention",
+   "title": "Set the OneDrive retention for deleted users - SharePoint in Microsoft 365 | Microsoft Learn",
+   "msDate": "2025-04-05"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/pre-provision-accounts",
+   "title": "Pre-provision OneDrive for users in your organization - SharePoint in Microsoft 365 | Microsoft Learn",
+   "msDate": "2025-04-05"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-onedrive",
+   "title": "Restore a deleted OneDrive - SharePoint in Microsoft 365 | Microsoft Learn",
+   "msDate": "2025-02-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/upn-changes",
+   "title": "How UPN changes affect OneDrive - SharePoint in Microsoft 365 | Microsoft Learn",
+   "msDate": "2025-04-04"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-sync",
+   "title": "Sync in SharePoint and OneDrive - SharePoint in Microsoft 365 | Microsoft Learn",
+   "msDate": "2025-05-29"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/block-file-types",
+   "title": "Block syncing of specific file types - SharePoint in Microsoft 365 | Microsoft Learn",
+   "msDate": "2024-04-09"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/allow-syncing-only-on-specific-domains",
+   "title": "Allow syncing only on computers joined to specific domains - SharePoint in Microsoft 365 | Microsoft Learn",
+   "msDate": "2025-12-19"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/hybrid/hybrid",
+   "title": "Hybrid for SharePoint Server - SharePoint Server | Microsoft Learn",
+   "msDate": "2017-06-20"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv",
+   "title": "Export-Csv (Microsoft.PowerShell.Utility) - PowerShell | Microsoft Learn",
+   "msDate": "2025-12-27"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepointmigration/mm-required-endpoints",
+   "title": "(404 Not Found)",
+   "msDate": ""
+  }
+ ],
+ "unverified": [
+  "PowerShell コマンドレットのリファレンスページ(get-sposite など)には ms.date が無く、msDate にはページの updated_at の日付を入れた。",
+  "モジュール一覧ページにコマンドレット数の記載は無い。一覧の行を数えると 308 件(Get 112・Set 51・Remove 51)だったが公式の数値ではないため事実には入れなかった。",
+  "SharePoint Server からの移行元の版がページで食い違う: migrate-to-sharepoint-online は 2010・2013・2016 のみ、SPMT 概要は 2010〜2019 と記載。",
+  "同期での拡張子ブロックの反映時間が食い違う: block-file-types は約 8 時間、Set-SPOTenantSyncClientRestriction は最大 24 時間。",
+  "required-urls-and-ports は個人向け(consumer)OneDrive のページで、SharePoint/OneDrive for work の必要 URL は別ページ(Microsoft 365 URLs and IP address ranges)のため未取得。Migration Manager の必要エンドポイントは mm-prerequisites で確認(mm-required-endpoints は 404)。",
+  "Learn 上で Microsoft 所有のマルチテナントアプリ(PnP 管理シェル)の廃止に触れた記述は今回のページでは見つからなかった。",
+  "Get-SPOTenantLogEntry は「Beta 2」の記述が残っており、現在の対象範囲(BCS 以外)は確認できなかった。",
+  "使用状況レポート閲覧ロールの一覧(activity-reports)と、匿名化解除はグローバル管理者が行うという記述は確認したが、SharePoint 管理者が解除できるかは明記が無かった。"
+ ]
+}

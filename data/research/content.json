@@ -1,0 +1,2108 @@
+{
+ "facts": [
+  {
+   "id": "CNT-001",
+   "area": "バージョン履歴",
+   "topic": "上限を設定できる階層",
+   "value": "バージョン履歴の上限は組織・サイト・ライブラリ・OneDrive ユーザーの各レベルで設定できる。",
+   "detail": "組織の既定は新しいライブラリに適用され、サイト所有者はサイトやライブラリで継承を切って上書きできる。",
+   "tokens": [
+    "break inheritance",
+    "OneDrive user account"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/document-library-version-history-limits",
+   "msDate": "2024-10-03",
+   "evidence": "set at organization, site, library or OneDrive user account level"
+  },
+  {
+   "id": "CNT-002",
+   "area": "バージョン履歴",
+   "topic": "組織の既定値",
+   "value": "組織の既定は「手動・メジャーバージョン 500・期限なし」。",
+   "detail": "管理センターの Settings > Version history limits で確認・変更する。",
+   "tokens": [
+    "500 major",
+    "no expiration"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-org-version-limits",
+   "msDate": "2024-10-03",
+   "evidence": "500 major version count limit and no expiration"
+  },
+  {
+   "id": "CNT-003",
+   "area": "バージョン履歴",
+   "topic": "組織設定の反映範囲と時間",
+   "value": "組織レベルの変更は変更後に作られた新しいライブラリと OneDrive にだけ適用され、反映まで最大 24 時間。",
+   "detail": "既存ライブラリの設定は変わらず、既存バージョンも削減されない。組織レベルでの既存適用・一括削減は非対応。",
+   "tokens": [
+    "upto 24 hours",
+    "new libraries"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-org-version-limits",
+   "msDate": "2024-10-03",
+   "evidence": "can take upto 24 hours to be reflected on new libraries"
+  },
+  {
+   "id": "CNT-004",
+   "area": "バージョン履歴",
+   "topic": "組織レベルで既存削減は不可",
+   "value": "既存バージョンの削減を組織レベルで行う機能はなく、サイト・ライブラリ・OneDrive 単位で行う。",
+   "detail": "既存ライブラリの設定更新もサイト単位またはライブラリ単位で行う。",
+   "tokens": [
+    "trim existing versions",
+    "not supported"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-org-version-limits",
+   "msDate": "2024-10-03",
+   "evidence": "ability to trim existing versions at the organization level is not supported"
+  },
+  {
+   "id": "CNT-005",
+   "area": "バージョン履歴",
+   "topic": "画面で入力できる範囲",
+   "value": "管理センターでは手動のメジャーバージョン数に 100〜50,000 を入力し、期限の独自値は 30 日超を入力する。",
+   "detail": "期限を Never にすると期限は付かない。",
+   "tokens": [
+    "50,000",
+    "Never"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-org-version-limits",
+   "msDate": "2024-10-03",
+   "evidence": "Enter a value between 100 and 50,000"
+  },
+  {
+   "id": "CNT-006",
+   "area": "バージョン履歴",
+   "topic": "100 版・30 日未満の扱い",
+   "value": "UI では 100 版未満・30 日未満は設定できず、公開 API なら可能だが推奨されない。",
+   "detail": "100 版未満・30 日未満はユーザー操作で意図しないデータ損失を招くおそれがあると書かれている。",
+   "tokens": [
+    "less than 100",
+    "30 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/document-library-version-history-limits",
+   "msDate": "2024-10-03",
+   "evidence": "UI doesn't allow a value less than 100 major versions"
+  },
+  {
+   "id": "CNT-007",
+   "area": "バージョン履歴",
+   "topic": "PowerShell の値の範囲",
+   "value": "Set-SPOTenant の MajorVersionLimit は 1〜50,000、ExpireVersionsAfterDays は 0(期限なし)か 30 以上。",
+   "detail": "自動(EnableAutoExpirationVersionTrim $true)のときにこの 2 つを指定するとエラーになる。",
+   "tokens": [
+    "MajorVersionLimit",
+    "ExpireVersionsAfterDays",
+    "1 through 50,000"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "msDate": "2026-09-23",
+   "evidence": "MajorVersionLimit accepts values from 1 through 50,000 (inclusive)."
+  },
+  {
+   "id": "CNT-008",
+   "area": "バージョン履歴",
+   "topic": "自動設定のコマンド",
+   "value": "組織の既定を自動にするには Set-SPOTenant -EnableAutoExpirationVersionTrim $true を実行する。",
+   "detail": "確認は Get-SPOTenant の EnableAutoExpirationVersionTrim・ExpireVersionsAfterDays・MajorVersionLimit。",
+   "tokens": [
+    "EnableAutoExpirationVersionTrim",
+    "Get-SPOTenant"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-org-version-limits",
+   "msDate": "2024-10-03",
+   "evidence": "Set-SPOTenant -EnableAutoExpirationVersionTrim $true"
+  },
+  {
+   "id": "CNT-009",
+   "area": "バージョン履歴",
+   "topic": "組織設定の対象はライブラリのみ",
+   "value": "組織レベルの上限はドキュメントライブラリ(リストテンプレート Base Type = 1)だけが対象。",
+   "detail": "リストのバージョン設定・メジャー/マイナー作成・コンテンツ承認は個々のリストやライブラリで設定する。マルチジオでは geo ごとに設定できる。",
+   "tokens": [
+    "Base Type",
+    "multi-geo"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-org-version-limits",
+   "msDate": "2024-10-03",
+   "evidence": "configure version settings on libraries only"
+  },
+  {
+   "id": "CNT-010",
+   "area": "バージョン履歴",
+   "topic": "自動設定:30 日以内",
+   "value": "自動設定では作成後 30 日以内のバージョンは 500 個の上限内ですべて保持される。",
+   "detail": "自動設定は推奨設定とされ、管理者が数や期間を見積もる必要がない。",
+   "tokens": [
+    "500 count limit",
+    "first 30 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/plan-version-storage",
+   "msDate": "2025-05-29",
+   "evidence": "All versions created within 500 count limit in first 30 days."
+  },
+  {
+   "id": "CNT-011",
+   "area": "バージョン履歴",
+   "topic": "自動設定:30 日以降",
+   "value": "自動設定では 30〜60 日は毎時、60〜180 日は毎日、180 日超は毎週の版が残り、間の版は削られる。",
+   "detail": "毎週の版は 500 個の上限に達するまで無期限に保持される。",
+   "tokens": [
+    "Hourly versions",
+    "180 day",
+    "Weekly versions"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/plan-version-storage",
+   "msDate": "2025-05-29",
+   "evidence": "between 60 to 180 day period"
+  },
+  {
+   "id": "CNT-012",
+   "area": "バージョン履歴",
+   "topic": "自動設定の削減効果の例",
+   "value": "例として、自動設定は件数上限だけの場合と比べて 6 か月で 96% のバージョン容量を削減したと書かれている。",
+   "detail": "別の例(6 月〜1 月)では約 94% 削減。",
+   "tokens": [
+    "96%",
+    "94%"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/plan-version-storage",
+   "msDate": "2025-05-29",
+   "evidence": "resulting in 96% version storage reduction in six months period"
+  },
+  {
+   "id": "CNT-013",
+   "area": "バージョン履歴",
+   "topic": "期限付き手動設定の注意",
+   "value": "期限付きの手動設定では、しばらく編集されないファイルは全バージョンが削除されうる。",
+   "detail": "例:6 か月編集のないファイルに 6 か月の期限を適用すると全バージョンが削除される。",
+   "tokens": [
+    "no recent edits",
+    "six-month"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/plan-version-storage",
+   "msDate": "2025-05-29",
+   "evidence": "files with no recent edits to have all their versions trimmed"
+  },
+  {
+   "id": "CNT-014",
+   "area": "バージョン履歴",
+   "topic": "期限日の基準",
+   "value": "期限付き上限では、版が履歴になった日(SnapshotDate)を基準に作成時に期限日が付く。",
+   "detail": "2023 年 1 月 1 日より前に履歴化した版の SnapshotDate は推定値の場合がある。",
+   "tokens": [
+    "SnapshotDate",
+    "January 1, 2023"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/document-library-version-history-limits",
+   "msDate": "2024-10-03",
+   "evidence": "estimated if the version was snapshotted before January 1, 2023"
+  },
+  {
+   "id": "CNT-015",
+   "area": "バージョン履歴",
+   "topic": "上限超過の削除はごみ箱を通らない",
+   "value": "ライブラリの上限を超えた版や削減ジョブで消した版は完全に削除され、ごみ箱から戻せない。",
+   "detail": "ユーザーが手動で版を消した場合はサイトのごみ箱に入り、一定期間復元できる。",
+   "tokens": [
+    "bypasses the normal recycle bin",
+    "permanent deletion"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/document-library-version-history-limits",
+   "msDate": "2024-10-03",
+   "evidence": "This version deletion workflow bypasses the normal recycle bin"
+  },
+  {
+   "id": "CNT-016",
+   "area": "バージョン履歴",
+   "topic": "保持ポリシー・保留が優先",
+   "value": "保持ポリシーや電子情報開示の保留の対象アイテムでは、ライブラリのバージョン上限は無視される。",
+   "detail": "保持期間の終了または保留の解除まで続く。保持ラベルだけの場合は上限が適用されるがユーザーは版を削除できない。",
+   "tokens": [
+    "eDiscovery hold",
+    "retention policy"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/document-library-version-history-limits",
+   "msDate": "2024-10-03",
+   "evidence": "the versioning limits for the document library are ignored"
+  },
+  {
+   "id": "CNT-017",
+   "area": "バージョン履歴",
+   "topic": "削減ジョブと保留中の版",
+   "value": "削減ジョブが保持・保留中の版に当たると、削除せず期限日を付け、期限時に保留が続けば延長、解除なら削除する。",
+   "detail": "読み取り専用(ロック)サイトでは期限切れ版の削減はロック解除まで止まる。",
+   "tokens": [
+    "stamp an expiration date",
+    "extended"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/document-library-version-history-limits",
+   "msDate": "2024-10-03",
+   "evidence": "stamp an expiration date on the version instead of deleting it"
+  },
+  {
+   "id": "CNT-018",
+   "area": "バージョン履歴",
+   "topic": "レコードの版",
+   "value": "レコードとしてマークされたドキュメントの版の削除はブロックされる。",
+   "detail": "",
+   "tokens": [
+    "marked as records"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/document-library-version-history-limits",
+   "msDate": "2024-10-03",
+   "evidence": "Version deletion on documents marked as records is blocked."
+  },
+  {
+   "id": "CNT-019",
+   "area": "バージョン履歴",
+   "topic": "バージョン操作の監査",
+   "value": "組織・サイト・ライブラリの上限変更、レポートや一括削除ジョブの登録、版の削除は Microsoft Purview の監査に記録される。",
+   "detail": "",
+   "tokens": [
+    "Purview",
+    "Auditing versioning events"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/document-library-version-history-limits",
+   "msDate": "2024-10-03",
+   "evidence": "Audit events are available on the Microsoft Purview portal"
+  },
+  {
+   "id": "CNT-020",
+   "area": "バージョン履歴",
+   "topic": "件数上限を下げたとき",
+   "value": "件数上限を超えた既存の版はファイル更新のたびに約 20 個ずつ削除され、上限に合うまで続く。",
+   "detail": "例:500 から 300 に下げると、更新ごとに古い 20 版が消される。",
+   "tokens": [
+    "approximately 20",
+    "count limits"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/faqs-for-versions",
+   "msDate": "2024-04-30",
+   "evidence": "Each file update triggers approximately 20 version deletions"
+  },
+  {
+   "id": "CNT-021",
+   "area": "バージョン履歴",
+   "topic": "期限切れ版の削除時期",
+   "value": "期限切れの版はバックグラウンドのタイマージョブが完全削除し、実際の期限日から数日かかることがある。",
+   "detail": "",
+   "tokens": [
+    "couple of days",
+    "timer jobs"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/faqs-for-versions",
+   "msDate": "2024-04-30",
+   "evidence": "this process may take a couple of days"
+  },
+  {
+   "id": "CNT-022",
+   "area": "バージョン履歴",
+   "topic": "ライブラリの期限変更",
+   "value": "ライブラリの期限設定を変えると、新しい期限は以後に作られる版だけに適用される。",
+   "detail": "既に作られた版には影響しない。",
+   "tokens": [
+    "newly created versions only",
+    "Never Expire"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/library-version-limits",
+   "msDate": "2024-10-03",
+   "evidence": "the new expiration limit is applied to newly created versions only"
+  },
+  {
+   "id": "CNT-023",
+   "area": "バージョン履歴",
+   "topic": "ファイル種類別上限の対象",
+   "value": "ファイル種類別の上限は audio・video・outlookpst の 3 区分に対応する。",
+   "detail": "拡張子で種類が決まる(例 mp3・mp4・pst)。名前は大文字小文字を区別しない。",
+   "tokens": [
+    "outlookpst",
+    "audio",
+    "video"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/file-type-version-limits",
+   "msDate": "2025-12-12",
+   "evidence": "the following file-type categories are supported"
+  },
+  {
+   "id": "CNT-024",
+   "area": "バージョン履歴",
+   "topic": "種類別上限の効き方",
+   "value": "ライブラリに種類別上限を設定すると、その種類の版はライブラリ既定ではなく種類別上限だけに従う。",
+   "detail": "OutlookPST は既定で「手動・メジャー 30 版・期限なし」。",
+   "tokens": [
+    "OutlookPST",
+    "30 major versions"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/file-type-version-limits",
+   "msDate": "2025-12-12",
+   "evidence": "OutlookPST files use a manual limit that keeps 30 major versions"
+  },
+  {
+   "id": "CNT-025",
+   "area": "バージョン履歴",
+   "topic": "組織の種類別上限は PS のみ",
+   "value": "組織レベルのファイル種類別上限は PowerShell だけで、Set-SPOTenant -FileTypesForVersionExpiration を使う。",
+   "detail": "解除は -RemoveVersionExpirationFileTypeOverride、確認は (Get-SPOTenant).VersionPolicyFileTypeOverride。",
+   "tokens": [
+    "FileTypesForVersionExpiration",
+    "RemoveVersionExpirationFileTypeOverride"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-org-version-limits",
+   "msDate": "2024-10-03",
+   "evidence": "Currently only PowerShell is supported."
+  },
+  {
+   "id": "CNT-026",
+   "area": "バージョン履歴",
+   "topic": "サイトの上限は PS のみ",
+   "value": "サイトレベルのバージョン上限は PowerShell(Set-SPOSite)でしか設定できない。",
+   "detail": "-ApplyToNewDocumentLibraries で新規のみ、-ApplyToExistingDocumentLibraries で既存のみ、指定なしで両方。",
+   "tokens": [
+    "ApplyToNewDocumentLibraries",
+    "ApplyToExistingDocumentLibraries"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-version-limits",
+   "msDate": "2024-10-03",
+   "evidence": "Site level Version history limits can be set using PowerShell cmdlets only."
+  },
+  {
+   "id": "CNT-027",
+   "area": "バージョン履歴",
+   "topic": "既存ライブラリ更新の時間",
+   "value": "サイトの既存ライブラリへの上限適用はバックグラウンドジョブで非同期に行われ、最大 24 時間かかる。",
+   "detail": "サイト上限の設定は既存バージョンを削減しない。ジョブを取り消しても処理済みライブラリは戻らない。",
+   "tokens": [
+    "up to 24 hours",
+    "Remove-SPOSiteVersionPolicyJob"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-version-limits",
+   "msDate": "2024-10-03",
+   "evidence": "which can take up to 24 hours to process"
+  },
+  {
+   "id": "CNT-028",
+   "area": "バージョン履歴",
+   "topic": "更新ジョブの状態",
+   "value": "サイトの設定更新ジョブの状態は NoRequestFound・New・InProgress・CompleteSuccess・CompleteWithFailure。",
+   "detail": "Set-SPOSite で始めたジョブは Get-SPOSiteVersionPolicyJobProgress で確認する。",
+   "tokens": [
+    "NoRequestFound",
+    "CompleteWithFailure",
+    "Get-SPOSiteVersionPolicyJobProgress"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-version-limits",
+   "msDate": "2024-10-03",
+   "evidence": "CompleteWithFailure"
+  },
+  {
+   "id": "CNT-029",
+   "area": "バージョン履歴",
+   "topic": "サイト設定の解除",
+   "value": "サイトの上限を解除して組織の上限を継承させるには Set-SPOSite -InheritVersionPolicyFromTenant を使う。",
+   "detail": "解除は新しいライブラリにだけ効き、既存ライブラリの設定や既存版は変わらない。",
+   "tokens": [
+    "InheritVersionPolicyFromTenant"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-version-limits",
+   "msDate": "2024-10-03",
+   "evidence": "Set-SPOSite -Identity $siteUrl -InheritVersionPolicyFromTenant"
+  },
+  {
+   "id": "CNT-030",
+   "area": "バージョン履歴",
+   "topic": "バージョン使用量レポート",
+   "value": "サイト・ライブラリの全ファイル版を CSV にするレポートは、小さなサイトでも 24 時間超、大きなサイトは数日かかる。",
+   "detail": "CSV は指定したサイト内の場所に保存される。作成中にファイルを更新するとジョブが失敗する。",
+   "tokens": [
+    "over 24 hours",
+    "CSV"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/version-storage-report-site",
+   "msDate": "2024-04-30",
+   "evidence": "For smaller sites or libraries, it takes over 24 hours to complete."
+  },
+  {
+   "id": "CNT-031",
+   "area": "バージョン履歴",
+   "topic": "レポート作成の取り消し",
+   "value": "作成中のレポートを取り消すにはレポートファイルを削除すればよい。",
+   "detail": "メンバーに見せたくない場合は所有者だけがアクセスできるフォルダーに出力することが書かれている。",
+   "tokens": [
+    "delete the report file"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/version-storage-report-site",
+   "msDate": "2024-04-30",
+   "evidence": "you may simply delete the report file"
+  },
+  {
+   "id": "CNT-032",
+   "area": "バージョン履歴",
+   "topic": "レポートの期限列",
+   "value": "レポートには CurrentExpirationDate・AutomaticPolicyExpirationDate・TargetExpirationDate の期限列がある。",
+   "detail": "TargetExpirationDate は What-if 分析と期限の一括更新に使う。",
+   "tokens": [
+    "AutomaticPolicyExpirationDate",
+    "TargetExpirationDate"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/version-storage-report-site",
+   "msDate": "2024-04-30",
+   "evidence": "TargetExpirationDate"
+  },
+  {
+   "id": "CNT-033",
+   "area": "バージョン履歴",
+   "topic": "削減ジョブは完全削除",
+   "value": "削減ジョブで消した版は完全削除され、Microsoft 365 Backup 等で事前に保存していなければ戻せない。",
+   "detail": "実行前に What-If 分析を行うことが強く推奨されている。",
+   "tokens": [
+    "Microsoft 365 Backup",
+    "What-If"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/trim-versions",
+   "msDate": "2026-07-27",
+   "evidence": "Versions deleted using trimming jobs are permanently deleted."
+  },
+  {
+   "id": "CNT-034",
+   "area": "バージョン履歴",
+   "topic": "削減モードの種類",
+   "value": "削減モードは自動(推奨)・手動の期限・手動の件数上限の 3 種類。",
+   "detail": "ジョブはバックグラウンドで動き、オフピーク時間の処理ロジックの影響を受ける。",
+   "tokens": [
+    "Automatic trim mode",
+    "Manual count limit trim mode",
+    "off-peak"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/trim-versions",
+   "msDate": "2026-07-27",
+   "evidence": "Manual count limit trim mode"
+  },
+  {
+   "id": "CNT-035",
+   "area": "バージョン履歴",
+   "topic": "期限モードの制限",
+   "value": "手動の期限モードは直近 30 日に作られた版を削除せず、2023 年 1 月 1 日より前の版は必ずすべて削除する。",
+   "detail": "DeleteBeforeDays の値は 2023 年 1 月 1 日より後の日付になるよう指定する。",
+   "tokens": [
+    "DeleteBeforeDays",
+    "last 30 days",
+    "January 1, 2023"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/trim-versions",
+   "msDate": "2026-07-27",
+   "evidence": "always deletes all versions that were created before January 1, 2023"
+  },
+  {
+   "id": "CNT-036",
+   "area": "バージョン履歴",
+   "topic": "テナント単位の削減",
+   "value": "テナント単位のバージョン削減はプライベートプレビューで、SharePoint Advanced Management か Copilot のライセンスが必要。",
+   "detail": "1 テナントで同時に 1 ジョブのみ。マルチジオは geo ごとに実行。New-SPOTenantApplyFileVersionPolicyJob を使う。",
+   "tokens": [
+    "private preview",
+    "New-SPOTenantApplyFileVersionPolicyJob"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/trim-versions",
+   "msDate": "2026-07-27",
+   "evidence": "Tenant-level version trimming is currently in private preview."
+  },
+  {
+   "id": "CNT-037",
+   "area": "バージョン履歴",
+   "topic": "テナント削減の除外サイト",
+   "value": "テナント単位の削減では読み取り専用・ロック・アーカイブ済み・バージョン設定の継承を切ったサイトは処理されない。",
+   "detail": "実行中に方針を変えると未処理のサイトに新方針が適用され、処理済みサイトは再評価されない。",
+   "tokens": [
+    "Archived sites",
+    "broken inheritance"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/trim-versions",
+   "msDate": "2026-07-27",
+   "evidence": "Sites with version policy broken inheritance"
+  },
+  {
+   "id": "CNT-038",
+   "area": "リスト・ライブラリ",
+   "topic": "個人リストの作成を禁止",
+   "value": "Set-SPOTenant -DisablePersonalListCreation $true で「My lists」への保存を無効にできる。",
+   "detail": "無効にするとリスト作成時に保存先の SharePoint サイトを必ず選ぶ。$false で再び有効。",
+   "tokens": [
+    "DisablePersonalListCreation",
+    "My lists"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-lists",
+   "msDate": "2025-04-22",
+   "evidence": "Set-SPOTenant -DisablePersonalListCreation $true"
+  },
+  {
+   "id": "CNT-039",
+   "area": "リスト・ライブラリ",
+   "topic": "組み込みリストテンプレートの無効化",
+   "value": "Set-SPOTenant -DisableModernListTemplateIds でテンプレートを指定すると Lists アプリ・Teams・サイトのすべてから消える。",
+   "detail": "再有効化は EnableModernListTemplateIds。ページには Issue tracker など 18 個のテンプレート ID が載っている。",
+   "tokens": [
+    "DisableModernListTemplateIds",
+    "EnableModernListTemplateIds",
+    "Issue tracker"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-lists",
+   "msDate": "2025-04-22",
+   "evidence": "Disabling these templates removes them from all places users create lists"
+  },
+  {
+   "id": "CNT-040",
+   "area": "リスト・ライブラリ",
+   "topic": "独自リストテンプレートの作成",
+   "value": "Get-SPOSiteScriptFromList → Add-SPOSiteScript → Add-SPOListDesign の順で独自リストテンプレートを作る。",
+   "detail": "作ったテンプレートは「From your organization」タブに表示される。",
+   "tokens": [
+    "Get-SPOSiteScriptFromList",
+    "Add-SPOListDesign",
+    "From your organization"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/lists-custom-template",
+   "msDate": "2026-06-25",
+   "evidence": "When users in your organization create a list"
+  },
+  {
+   "id": "CNT-041",
+   "area": "リスト・ライブラリ",
+   "topic": "テンプレートは更新できない",
+   "value": "追加したリストテンプレートは更新できず、削除して更新版を追加し直す。",
+   "detail": "削除は Remove-SPOListDesign、参照するサイトスクリプトは Remove-SPOSiteScript。",
+   "tokens": [
+    "Remove-SPOListDesign",
+    "Remove-SPOSiteScript"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/lists-custom-template",
+   "msDate": "2026-06-25",
+   "evidence": "List templates can't be updated after you add them."
+  },
+  {
+   "id": "CNT-042",
+   "area": "リスト・ライブラリ",
+   "topic": "テンプレートの公開範囲",
+   "value": "独自リストテンプレートは既定で組織の全員が使え、Grant-SPOSiteDesignRights で特定ユーザーやグループに絞れる。",
+   "detail": "",
+   "tokens": [
+    "Grant-SPOSiteDesignRights"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/lists-custom-template",
+   "msDate": "2026-06-25",
+   "evidence": "By default, the custom list template is available to everyone"
+  },
+  {
+   "id": "CNT-043",
+   "area": "リスト・ライブラリ",
+   "topic": "Lists 同期の無効化ポリシー",
+   "value": "グループポリシー DisableListSync で端末の Lists 同期を止める。レジストリ値の名前は DisableNucleusSync。",
+   "detail": "既定では Lists 同期は有効。外部組織のリスト同期は BlockExternalListSync で止める。",
+   "tokens": [
+    "DisableNucleusSync",
+    "DisableListSync",
+    "BlockExternalListSync"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/lists-sync-policies",
+   "msDate": "2021-07-02",
+   "evidence": "This policy's registry value name DisableNucleusSync differs from the policy name"
+  },
+  {
+   "id": "CNT-044",
+   "area": "リスト・ライブラリ",
+   "topic": "クラシック表示の既定化",
+   "value": "組織全体でクラシックのリスト・ライブラリ表示を既定にすることはもうできず、サイトコレクション機能で個別に切り替える。",
+   "detail": "ユーザーは個々のリストやライブラリで既定の表示を上書きできる。",
+   "tokens": [
+    "classic experience",
+    "site collection feature"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-default-list-and-library-experience",
+   "msDate": "2026-06-25",
+   "evidence": "It's no longer possible to select the classic experience as the default"
+  },
+  {
+   "id": "CNT-045",
+   "area": "メタデータ・コンテンツタイプ",
+   "topic": "用語ストアの場所",
+   "value": "用語ストア管理ツールは SharePoint 管理センターの Content services > Term store で開く。",
+   "detail": "既定の言語と作業言語(working languages)もここで編集する。サイトのローカル用語はサイト設定の Term store management から。",
+   "tokens": [
+    "Term store",
+    "Content services",
+    "working languages"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/open-term-store-management-tool",
+   "msDate": "2024-05-28",
+   "evidence": "under Content services , choose Term store"
+  },
+  {
+   "id": "CNT-046",
+   "area": "メタデータ・コンテンツタイプ",
+   "topic": "用語ストアの役割",
+   "value": "用語を作成・変更できる役割は term store admin・group manager・contributor の 3 つ。",
+   "detail": "グループマネージャーの追加は用語ストア管理者だけができる。",
+   "tokens": [
+    "term store admin",
+    "group manager",
+    "contributor"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/assign-roles-and-permissions-to-manage-term-sets",
+   "msDate": "2018-07-11",
+   "evidence": "term store admin, group manager, or contributor"
+  },
+  {
+   "id": "CNT-047",
+   "area": "メタデータ・コンテンツタイプ",
+   "topic": "所有者などのラベル",
+   "value": "用語セットの Owner・Contact・Stakeholders は権限を与えず、担当者を記録するためのもの。",
+   "detail": "",
+   "tokens": [
+    "Stakeholders",
+    "Owner"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/assign-roles-and-permissions-to-manage-term-sets",
+   "msDate": "2018-07-11",
+   "evidence": "These labels do not grant any specific permission"
+  },
+  {
+   "id": "CNT-048",
+   "area": "メタデータ・コンテンツタイプ",
+   "topic": "ローカルとグローバルの用語セット",
+   "value": "ローカル用語セットはそのサイトコレクション内だけ、グローバル用語セットは同じ管理メタデータサービスを使う全サイトで使える。",
+   "detail": "用語セットは閉じた(権限が必要)か開いた(列から追加可)にできる。",
+   "tokens": [
+    "Local term sets",
+    "Global term sets",
+    "open term set"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/managed-metadata",
+   "msDate": "2026-06-25",
+   "evidence": "Local term sets are created within the context of a site collection"
+  },
+  {
+   "id": "CNT-049",
+   "area": "メタデータ・コンテンツタイプ",
+   "topic": "企業キーワード列",
+   "value": "Enterprise Keywords 列は既定で複数値の列で、入力時に用語セットとキーワードから候補が出る。",
+   "detail": "",
+   "tokens": [
+    "Enterprise Keywords",
+    "multi-value"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/managed-metadata",
+   "msDate": "2026-06-25",
+   "evidence": "By default, it is a multi-value column."
+  },
+  {
+   "id": "CNT-050",
+   "area": "メタデータ・コンテンツタイプ",
+   "topic": "全体用語の操作に必要な権限",
+   "value": "グローバル用語を扱うには SharePoint 管理者以上か Term Store Administrator が必要。",
+   "detail": "Taxonomy のプロパティ名には [ ] ; \" , < > | & などの文字を使えない。",
+   "tokens": [
+    "Term Store Administrator",
+    "Taxonomy property names"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/managed-metadata",
+   "msDate": "2026-06-25",
+   "evidence": "you must be a SharePoint Administrator and above in Microsoft 365"
+  },
+  {
+   "id": "CNT-051",
+   "area": "メタデータ・コンテンツタイプ",
+   "topic": "コンテンツタイプハブ",
+   "value": "管理センターで作ったコンテンツタイプは /sites/ContentTypeHub のコンテンツタイプハブに保存される。",
+   "detail": "Content type gallery はグローバル閲覧者の役割では使えない。",
+   "tokens": [
+    "ContentTypeHub",
+    "Content type gallery",
+    "global reader"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-customize-content-type",
+   "msDate": "2025-01-13",
+   "evidence": "saved to the SharePoint content type hub"
+  },
+  {
+   "id": "CNT-052",
+   "area": "メタデータ・コンテンツタイプ",
+   "topic": "コンテンツタイプの発行解除",
+   "value": "コンテンツタイプを Unpublish すると、他サイトで使われているコピーはローカルのコンテンツタイプに変わる。",
+   "detail": "発行は Publish、更新の反映は Republish。",
+   "tokens": [
+    "Unpublish",
+    "Republish",
+    "local content type"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/publish-content-type",
+   "msDate": "2020-06-19",
+   "evidence": "will be converted to a local content type"
+  },
+  {
+   "id": "CNT-053",
+   "area": "検索・プロファイル",
+   "topic": "2 つの検索体験",
+   "value": "SharePoint にはクラシック検索と Microsoft Search があり、どちらも既定で有効で管理者は無効にできない。",
+   "detail": "両者は同じ検索インデックスを使う。クラシックの設定の一部は両方に影響する。",
+   "tokens": [
+    "Microsoft Search",
+    "classic search"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/overview-of-search",
+   "msDate": "2024-04-24",
+   "evidence": "Both search experiences use the same search index"
+  },
+  {
+   "id": "CNT-054",
+   "area": "検索・プロファイル",
+   "topic": "検索管理ページ",
+   "value": "クラシックの検索管理ページは管理センターの More features > Search > Open で開き、変更はテナント全体に効く。",
+   "detail": "シソーラスは SharePoint in Microsoft 365 では使えない。",
+   "tokens": [
+    "search administration page",
+    "Thesaurus"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-search-the-admin-center",
+   "msDate": "2018-07-11",
+   "evidence": "valid for the whole tenant"
+  },
+  {
+   "id": "CNT-055",
+   "area": "検索・プロファイル",
+   "topic": "新規管理プロパティの制限",
+   "value": "新しく作る管理プロパティは Text か Yes/No だけで、絞り込み・並べ替えには使えない。",
+   "detail": "他の型や絞り込みが必要なら既存の未使用プロパティ(RefinableString00 など)を別名で使う。",
+   "tokens": [
+    "Yes/No",
+    "sortable",
+    "RefinableString00"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-search-schema",
+   "msDate": "2025-05-29",
+   "evidence": "it can't be refinable or sortable"
+  },
+  {
+   "id": "CNT-056",
+   "area": "検索・プロファイル",
+   "topic": "未使用の絞り込みプロパティ数",
+   "value": "未使用の RefinableString は 00〜219 の 220 個、RefinableInt は 00〜49、RefinableDate は 00〜19 ある。",
+   "detail": "絞り込み可能な管理プロパティは新規作成できない。",
+   "tokens": [
+    "RefinableString219",
+    "RefinableInt49",
+    "RefinableDate19"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-search-schema",
+   "msDate": "2025-05-29",
+   "evidence": "RefinableString00 to RefinableString219"
+  },
+  {
+   "id": "CNT-057",
+   "area": "検索・プロファイル",
+   "topic": "Excel の数値は索引外",
+   "value": "Excel ファイル内の数値データはインデックスされない(例:\"PO123456789\" は対象、\"123456789\" は対象外)。",
+   "detail": "",
+   "tokens": [
+    "PO123456789"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-search-schema",
+   "msDate": "2025-05-29",
+   "evidence": "Numeric data in Microsoft Excel files isn't indexed."
+  },
+  {
+   "id": "CNT-058",
+   "area": "検索・プロファイル",
+   "topic": "自動生成プロパティ",
+   "value": "サイト列などから自動生成された管理プロパティは大文字小文字を区別する。",
+   "detail": "REST などで読むときは綴りの大小を合わせないと値が返らない。",
+   "tokens": [
+    "case-sensitive",
+    "Auto-generated"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-search-schema",
+   "msDate": "2025-05-29",
+   "evidence": "Auto-generated managed properties are case-sensitive."
+  },
+  {
+   "id": "CNT-059",
+   "area": "検索・プロファイル",
+   "topic": "スキーマ変更と再クロール",
+   "value": "管理プロパティの変更は内容が再クロールされるまで反映されず、サイトは自動では再インデックスされない。",
+   "detail": "サイトコレクションのスキーマはテナントのスキーマを基にする。",
+   "tokens": [
+    "re-crawled",
+    "re-index"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-search-schema",
+   "msDate": "2025-05-29",
+   "evidence": "the changes take effect only after the content is re-crawled"
+  },
+  {
+   "id": "CNT-060",
+   "area": "検索・プロファイル",
+   "topic": "再インデックスの注意",
+   "value": "サイトの再インデックスは検索システムに大きな負荷をかけるため、必要な変更をしたときだけ行う。",
+   "detail": "サイトは Search and offline availability、リスト/ライブラリは Advanced settings から要求し、次回の定期クロールで処理される。",
+   "tokens": [
+    "Reindex site",
+    "Search and offline availability"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/crawl-site-content",
+   "msDate": "2025-04-15",
+   "evidence": "Reindexing a site can cause a massive load on the search system."
+  },
+  {
+   "id": "CNT-061",
+   "area": "検索・プロファイル",
+   "topic": "検索結果の一時削除",
+   "value": "Remove Search Results で URL を即時に検索結果から消せるが、次回クロールで再び表示される。",
+   "detail": "URL にワイルドカード(*)は使えず、1 行に 1 URL。",
+   "tokens": [
+    "Remove Search Results",
+    "wildcard"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/remove-search-results",
+   "msDate": "2018-07-11",
+   "evidence": "show up again in your search results after the next crawl"
+  },
+  {
+   "id": "CNT-062",
+   "area": "検索・プロファイル",
+   "topic": "結果ソースの廃止プロトコル",
+   "value": "2024 年 9 月から結果ソースの OpenSearch と Remote SharePoint は廃止され、設定済みのものは 0 件を返す。",
+   "detail": "モダン検索は既定の結果ソースを使うため、既定を変えるとクラシックとモダンの両方に影響する。",
+   "tokens": [
+    "OpenSearch",
+    "Remote SharePoint",
+    "default result source"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-result-sources",
+   "msDate": "2018-07-11",
+   "evidence": "will have zero results returned"
+  },
+  {
+   "id": "CNT-063",
+   "area": "検索・プロファイル",
+   "topic": "クエリルールとモダン検索",
+   "value": "2021 年 12 月に組織範囲クエリの昇格結果は非推奨となり、Bookmark と Q&A に置き換えられた。",
+   "detail": "モダン検索に効くのは昇格結果を返すクエリルールだけ。ルールはテナント・サイトコレクション・サイトで作れる。",
+   "tokens": [
+    "December 2021",
+    "Bookmark",
+    "promoted results"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-query-rules",
+   "msDate": "2026-06-25",
+   "evidence": "In December 2021, Microsoft deprecated query rules with promoted results"
+  },
+  {
+   "id": "CNT-064",
+   "area": "検索・プロファイル",
+   "topic": "プロファイル同期の構成",
+   "value": "UPA に同期されるプロファイル属性は変更できず、Entra ID から SharePoint を経て UPA とサイトへ同期される。",
+   "detail": "既定の同期属性は Entra ID の値で上書きされる。サインインがブロックされたアカウントは処理されない。",
+   "tokens": [
+    "UPA",
+    "UPA sync process"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/user-profile-sync",
+   "msDate": "2025-01-15",
+   "evidence": "synced by the UPA sync process aren't configurable"
+  },
+  {
+   "id": "CNT-065",
+   "area": "検索・プロファイル",
+   "topic": "Education でのプロファイル",
+   "value": "Microsoft 365 Education では新しいアカウントのプロファイルは既定で作られず、初回アクセス時にスタブが作られる。",
+   "detail": "",
+   "tokens": [
+    "stub profile",
+    "Education"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/user-profile-sync",
+   "msDate": "2025-01-15",
+   "evidence": "user profiles aren't created for new accounts by default"
+  },
+  {
+   "id": "CNT-066",
+   "area": "検索・プロファイル",
+   "topic": "OneDrive 作成の権限",
+   "value": "既定では「Everyone except external users」が「Create Personal Site」権限を持ち、OneDrive を作成できる。",
+   "detail": "User profiles > Manage User Permissions で対象グループを絞る。既存の OneDrive は削除されない。",
+   "tokens": [
+    "Create Personal Site",
+    "Everyone except external users"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-user-profiles",
+   "msDate": "2025-04-30",
+   "evidence": "By default, \"Everyone except external users\" has permission"
+  },
+  {
+   "id": "CNT-067",
+   "area": "検索・プロファイル",
+   "topic": "対象ユーザー(Audiences)",
+   "value": "Audiences はクラシックテンプレートのサイトだけで使え、約 1 週間ごとにコンパイルされ、セキュリティ機能ではない。",
+   "detail": "",
+   "tokens": [
+    "Manage Audiences",
+    "weekly"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-user-profiles",
+   "msDate": "2025-04-30",
+   "evidence": "Audiences compile approximately weekly"
+  },
+  {
+   "id": "CNT-068",
+   "area": "アプリ・カスタマイズ",
+   "topic": "カスタムアプリの追加",
+   "value": "Apps サイトの Manage apps で .sppkg などをアップロードし、Enable this app and add it to all sites で全サイトに追加できる。",
+   "detail": "Teams に追加できるアプリは Add to Teams も選べる。広く配る前に検証することが推奨されている。",
+   "tokens": [
+    "sppkg",
+    "Manage apps",
+    "Add to all sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/use-app-catalog",
+   "msDate": "2026-04-03",
+   "evidence": "SharePoint Framework solutions have the file name extension .sppkg."
+  },
+  {
+   "id": "CNT-069",
+   "area": "アプリ・カスタマイズ",
+   "topic": "アプリの削除の影響",
+   "value": "Manage apps からアプリを削除すると、既にサイトに追加されたインスタンスも動かなくなる。",
+   "detail": "利用だけ止めるには Properties で Enabled のチェックを外す。",
+   "tokens": [
+    "Enabled",
+    "recycle bin"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/use-app-catalog",
+   "msDate": "2026-04-03",
+   "evidence": "existing instances of the app will no longer work"
+  },
+  {
+   "id": "CNT-070",
+   "area": "アプリ・カスタマイズ",
+   "topic": "アプリ要求の保存先",
+   "value": "ユーザーのアプリ要求は Apps サイトの App Requests リストに保存される。",
+   "detail": "Configure store settings の「Click here to view app requests」から Active requests を開いて承認・却下する。",
+   "tokens": [
+    "App Requests",
+    "Active requests"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-app-requests",
+   "msDate": "2025-01-21",
+   "evidence": "App requests are saved to the App Requests list"
+  },
+  {
+   "id": "CNT-071",
+   "area": "アプリ・カスタマイズ",
+   "topic": "ストアからの取得",
+   "value": "既定ではユーザーは SharePoint Store からアプリを取得・要求でき、設定変更には Apps サイトが必要。",
+   "detail": "取得を禁止しても閲覧と要求はできる。Apps for Office from the Store でドキュメント内アプリの起動も制御できる。",
+   "tokens": [
+    "App Purchases",
+    "Apps for Office from the Store"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/configure-sharepoint-store-settings",
+   "msDate": "2018-07-11",
+   "evidence": "configured to allow users to get or request apps"
+  },
+  {
+   "id": "CNT-072",
+   "area": "アプリ・カスタマイズ",
+   "topic": "アプリ承認の委任",
+   "value": "Apps サイトのサイト管理者に追加したユーザーは、組織全体に影響するアプリのインストールを承認できる。",
+   "detail": "",
+   "tokens": [
+    "Apps site",
+    "site admins"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/request-app-installation-permissions",
+   "msDate": "2018-05-22",
+   "evidence": "you can add them as site admins on the Apps site"
+  },
+  {
+   "id": "CNT-073",
+   "area": "アプリ・カスタマイズ",
+   "topic": "API アクセス承認の役割",
+   "value": "Microsoft Graph など Microsoft の API の承認には全体管理者、テナント登録の他社 API はアプリケーション管理者で足りる。",
+   "detail": "API access ページはグローバル閲覧者では使えない。",
+   "tokens": [
+    "application administrator",
+    "Global Administrator"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/api-access",
+   "msDate": "2024-09-25",
+   "evidence": "the Global Administrator role is required"
+  },
+  {
+   "id": "CNT-074",
+   "area": "アプリ・カスタマイズ",
+   "topic": "承認された委任アクセス許可",
+   "value": "承認した委任型アクセス許可は Entra ID の SharePoint Online Client Extensibility Web Application Principal に追加される。",
+   "detail": "既に許可があるリソースに承認すると、要求スコープが既存の許可に追加される。",
+   "tokens": [
+    "Client Extensibility",
+    "delegated"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/api-access",
+   "msDate": "2024-09-25",
+   "evidence": "Permissions of type delegated are added to the SharePoint Online Client Extensibility"
+  },
+  {
+   "id": "CNT-075",
+   "area": "アプリ・カスタマイズ",
+   "topic": "却下・取り消しの影響",
+   "value": "要求を却下・取り消してもアプリは Apps サイトから消えず、開発者は同じリソースとスコープで要求し直す必要がある。",
+   "detail": "PowerShell は Get-/Approve-/Deny-SPOTenantServicePrincipalPermissionRequest(s) と Revoke-SPOTenantServicePrincipalPermission。",
+   "tokens": [
+    "Deny-SPOTenantServicePrincipalPermissionRequest",
+    "Revoke-SPOTenantServicePrincipalPermission"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/api-access",
+   "msDate": "2024-09-25",
+   "evidence": "Rejecting access doesn't remove the app from the Apps site."
+  },
+  {
+   "id": "CNT-076",
+   "area": "アプリ・カスタマイズ",
+   "topic": "サイトコレクションアプリカタログ",
+   "value": "Add-SPOSiteCollectionAppCatalog -Site でサイトにサイトコレクション単位のアプリカタログを追加する。",
+   "detail": "実行には SharePoint 管理者、テナントアプリカタログのサイトコレクション管理者、対象サイトのサイトコレクション管理者が必要。",
+   "tokens": [
+    "Add-SPOSiteCollectionAppCatalog",
+    "tenant app catalog"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/add-spositecollectionappcatalog",
+   "msDate": "2025-09-18",
+   "evidence": "Adds a Site Collection scoped App Catalog to a site."
+  },
+  {
+   "id": "CNT-077",
+   "area": "アプリ・カスタマイズ",
+   "topic": "カスタムスクリプトの既定",
+   "value": "管理センターや New-SPOSite で作ったサイト、OneDrive、モダンのチーム/コミュニケーションサイト、ルートサイトでは既定でスクリプト不可。",
+   "detail": "許可すると Add and Customize Pages 権限を持つ全員が任意のスクリプトを追加できる。",
+   "tokens": [
+    "New-SPOSite",
+    "Add and Customize Pages"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/allow-or-prevent-custom-script",
+   "msDate": "2026-02-03",
+   "evidence": "By default, SharePoint doesn't allow script on most sites"
+  },
+  {
+   "id": "CNT-078",
+   "area": "アプリ・カスタマイズ",
+   "topic": "一時許可は 24 時間で戻る",
+   "value": "Set-SPOSite <SiteURL> -DenyAddAndCustomizePages 0 で一時的に許可でき、24 時間以内に「Not allowed」に戻される。",
+   "detail": "個人の OneDrive ではカスタムスクリプトを許可できない。",
+   "tokens": [
+    "DenyAddAndCustomizePages",
+    "within 24 hours"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/allow-or-prevent-custom-script",
+   "msDate": "2026-02-03",
+   "evidence": "overridden to Not allowed within 24 hours"
+  },
+  {
+   "id": "CNT-079",
+   "area": "アプリ・カスタマイズ",
+   "topic": "恒久的にブロック",
+   "value": "新しいカスタムスクリプトを恒久的にブロックするには Baseline security mode の設定を有効にする。",
+   "detail": "Active sites の Custom script 列や「Custom script allowed sites」ビューで許可中のサイトを確認できる。",
+   "tokens": [
+    "Baseline security mode",
+    "Custom script allowed sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/allow-or-prevent-custom-script",
+   "msDate": "2026-02-03",
+   "evidence": "Turn on Baseline security mode settings"
+  },
+  {
+   "id": "CNT-080",
+   "area": "アプリ・カスタマイズ",
+   "topic": "ロック中サイトの扱い",
+   "value": "ReadOnly・NoAccess でロックされたサイトの設定変更は管理センターに表示されず、ロック解除時に直ちに「Not allowed」になる。",
+   "detail": "",
+   "tokens": [
+    "ReadOnly",
+    "NoAccess"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/allow-or-prevent-custom-script",
+   "msDate": "2026-02-03",
+   "evidence": "custom script settings immediately turn to Not allowed"
+  },
+  {
+   "id": "CNT-081",
+   "area": "アプリ・カスタマイズ",
+   "topic": "ブロック時のファイル種類",
+   "value": "スクリプトをブロックしたライブラリでは .aspx・.asmx・.master・.xsf などをアップロード・コピー・移動・開くことができない。",
+   "detail": "既存のファイルは影響を受けない。プロパティバッグ更新は AllowWebPropertyBagUpdateWhenDenyAddAndCustomizePagesIsEnabled で許可できる。",
+   "tokens": [
+    "asmx",
+    "xsf",
+    "AllowWebPropertyBagUpdateWhenDenyAddAndCustomizePagesIsEnabled"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/allow-or-prevent-custom-script",
+   "msDate": "2026-02-03",
+   "evidence": "Existing files in the library aren't impacted."
+  },
+  {
+   "id": "CNT-082",
+   "area": "アプリ・カスタマイズ",
+   "topic": "SPFx の requiresCustomScript",
+   "value": "requiresCustomScript が true の SPFx Web パーツは、スクリプトをブロックすると選択肢に出ず、既存配置分も表示されない。",
+   "detail": "",
+   "tokens": [
+    "requiresCustomScript"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/allow-or-prevent-custom-script",
+   "msDate": "2026-02-03",
+   "evidence": "requiresCustomScript value set to true"
+  },
+  {
+   "id": "CNT-083",
+   "area": "アプリ・カスタマイズ",
+   "topic": "2015 年以前の組織",
+   "value": "2015 年より前に導入した組織は設定が「Not Configured」のままの場合があり、サイト間コピーができない。",
+   "detail": "管理センターの Settings ページで OK を選ぶとクロスサイトコピーが有効になる。",
+   "tokens": [
+    "Not Configured",
+    "before 2015"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/allow-or-prevent-custom-script",
+   "msDate": "2026-02-03",
+   "evidence": "If your organization's SharePoint deployment was done before 2015"
+  },
+  {
+   "id": "CNT-084",
+   "area": "アプリ・カスタマイズ",
+   "topic": "スクリプトの監査不可",
+   "value": "スクリプトを許可すると、挿入されたコード・場所・挿入者を特定できず、止めるにはホストするページを削除するしかない。",
+   "detail": "代替として SharePoint Framework が推奨されている。",
+   "tokens": [
+    "SharePoint Framework",
+    "Script Editor"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/security-considerations-of-allowing-custom-script",
+   "msDate": "2024-09-23",
+   "evidence": "only way you can stop it is to delete the page"
+  },
+  {
+   "id": "CNT-085",
+   "area": "アプリ・カスタマイズ",
+   "topic": "旧来とモダンのカスタマイズ",
+   "value": "SharePoint Designer のワークフローは Power Automate、InfoPath のフォームは Power Apps、サンドボックスの Web パーツはアプリカタログの SPFx に置き換える。",
+   "detail": "",
+   "tokens": [
+    "SharePoint Designer",
+    "sandbox solution"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/extend-and-develop",
+   "msDate": "2026-06-24",
+   "evidence": "Create a workflow using SharePoint Designer"
+  },
+  {
+   "id": "CNT-086",
+   "area": "廃止・終了",
+   "topic": "SharePoint アドインの廃止日",
+   "value": "SharePoint アドインは新規テナントで 2024 年 11 月 1 日、全テナントで 2026 年 4 月 2 日に動作しなくなる。",
+   "detail": "政府クラウドと米国国防総省を含む全環境が対象。SPFx は影響を受けない。",
+   "tokens": [
+    "November 1st, 2024",
+    "April 2nd, 2026",
+    "SPFx"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/retirement-announcement-for-add-ins",
+   "msDate": "2023-07-30",
+   "evidence": "they will stop working for all tenants as of April 2nd, 2026"
+  },
+  {
+   "id": "CNT-087",
+   "area": "廃止・終了",
+   "topic": "マーケットプレースのアドイン",
+   "value": "2024 年 3 月 1 日から新規アドインの掲載受付が止まり、2024 年 7 月 1 日からマーケットプレースで取得できない。",
+   "detail": "テナントアプリカタログ経由の提供は 2026 年 4 月 2 日まで可能とされていた。",
+   "tokens": [
+    "March 1st, 2024",
+    "July 1st, 2024"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/retirement-announcement-for-add-ins",
+   "msDate": "2023-07-30",
+   "evidence": "as of July 1st, 2024, SharePoint Add-Ins cannot be acquired"
+  },
+  {
+   "id": "CNT-088",
+   "area": "廃止・終了",
+   "topic": "アドインの無効化設定",
+   "value": "Set-SPOTenant -IsSharePointAddInsDisabled $true でアドインの新規追加を止められ、追加済みのものは使い続けられる。",
+   "detail": "無効化後は管理者もテナント/サイトコレクションのアプリカタログに新しいアドインを追加できない。",
+   "tokens": [
+    "IsSharePointAddInsDisabled"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/retirement-announcement-for-add-ins",
+   "msDate": "2023-07-30",
+   "evidence": "Set-SPOTenant -IsSharePointAddInsDisabled $true"
+  },
+  {
+   "id": "CNT-089",
+   "area": "廃止・終了",
+   "topic": "Azure ACS の廃止日",
+   "value": "SharePoint Online の Azure ACS は新規テナントで 2024 年 11 月 1 日、既存テナントで 2026 年 4 月 2 日に完全廃止。",
+   "detail": "2026 年 4 月 2 日以降に延長する選択肢はない。移行先は Microsoft Entra ID。",
+   "tokens": [
+    "Azure ACS",
+    "November 1st, 2024",
+    "April 2nd, 2026"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/retirement-announcement-for-azure-acs",
+   "msDate": "2023-11-13",
+   "evidence": "fully retired as of April 2nd, 2026"
+  },
+  {
+   "id": "CNT-090",
+   "area": "廃止・終了",
+   "topic": "ACS アプリ専用アクセスの停止",
+   "value": "Set-SPOTenant -DisableCustomAppAuthentication $true で ACS のアプリ専用アクセスを止められる。",
+   "detail": "この設定はプロバイダーホスト型アドインの ACS 利用には影響しない。利用調査には Microsoft 365 Assessment tool を使う。",
+   "tokens": [
+    "DisableCustomAppAuthentication",
+    "Microsoft 365 Assessment tool"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/retirement-announcement-for-azure-acs",
+   "msDate": "2023-11-13",
+   "evidence": "Set-SPOTenant -DisableCustomAppAuthentication $true"
+  },
+  {
+   "id": "CNT-091",
+   "area": "廃止・終了",
+   "topic": "SharePoint 2013 ワークフロー",
+   "value": "2013 ワークフローは 2023 年 4 月に非推奨、2024 年 4 月 2 日に新規テナントで停止、2026 年 4 月 2 日に既存テナントで完全廃止。",
+   "detail": "SharePoint 2010 ワークフローは 2020 年 11 月に廃止済み。移行先は Power Automate。",
+   "tokens": [
+    "April 2, 2024",
+    "April 2, 2026",
+    "November 2020"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/transform/modernize-workflows",
+   "msDate": "2022-05-25",
+   "evidence": "fully retired for existing tenants on April 2, 2026"
+  },
+  {
+   "id": "CNT-092",
+   "area": "廃止・終了",
+   "topic": "BCS の廃止日程",
+   "value": "BCS は 2024 年 1 月 8 日から新規テナントで既定ブロック、2024 年 9 月 30 日に Microsoft 365 で完全廃止。",
+   "detail": "外部リスト・外部列・外部コンテンツタイプが対象。廃止後は Set-SPOTenant で再有効化できない。",
+   "tokens": [
+    "September 30, 2024",
+    "January 8, 2024",
+    "External lists"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/business-connectivity-services-retirement",
+   "msDate": "2023-10-04",
+   "evidence": "September 30, 2024: Business Connectivity Services is fully retired in Microsoft 365."
+  },
+  {
+   "id": "CNT-093",
+   "area": "廃止・終了",
+   "topic": "SharePoint Server の BCS",
+   "value": "SharePoint Server 2016/2019 の BCS は製品のサポート終了日 2026 年 7 月 14 日までサポートされる。",
+   "detail": "Subscription Edition の BCS は現時点で廃止予定なし。",
+   "tokens": [
+    "July 14, 2026",
+    "Subscription Edition"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/business-connectivity-services-retirement",
+   "msDate": "2023-10-04",
+   "evidence": "end of support date of July 14, 2026"
+  },
+  {
+   "id": "CNT-094",
+   "area": "廃止・終了",
+   "topic": "Secure Store の廃止日程",
+   "value": "Secure Store は 2025 年 5 月 31 日に新規登録を制限、2025 年 9 月 30 日に Microsoft 365 で完全廃止。",
+   "detail": "廃止は自動で行われ、既存の構成は削除される。代替は Azure Key Vault。",
+   "tokens": [
+    "September 30, 2025",
+    "May 31, 2025",
+    "Azure Key Vault"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/secure-store-service-retirement-in-microsoft-365",
+   "msDate": "2025-04-08",
+   "evidence": "Secure Store Service is fully retired in Microsoft 365."
+  },
+  {
+   "id": "CNT-095",
+   "area": "廃止・終了",
+   "topic": "InfoPath Forms Services",
+   "value": "InfoPath Forms Services 2013 が最後のリリースで、サポートは SharePoint Server 2016 のライフサイクルに合わせる。",
+   "detail": "代替は Power Apps。ブラウザー対応ユーザーフォームテンプレートは既定で発行・表示ともに可能。",
+   "tokens": [
+    "InfoPath Forms Services 2013",
+    "browser-enabled"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/configure-infopath-forms-services",
+   "msDate": "2018-07-11",
+   "evidence": "InfoPath Forms Services 2013 is the last release of InfoPath Forms Services."
+  },
+  {
+   "id": "CNT-096",
+   "area": "Copilot・エージェント",
+   "topic": "Copilot in SharePoint の GA",
+   "value": "Copilot in SharePoint はパブリックプレビュー中で、一般提供は 2026 年 9 月 30 日から順次展開される。",
+   "detail": "日常的な機能は Microsoft 365 Copilot ライセンスに含まれる。",
+   "tokens": [
+    "September 30, 2026",
+    "public preview"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-get-started",
+   "msDate": "2026-09-25",
+   "evidence": "General availability begins rolling out on September 30, 2026."
+  },
+  {
+   "id": "CNT-097",
+   "area": "Copilot・エージェント",
+   "topic": "プレビュー用 PowerShell の廃止",
+   "value": "KnowledgeAgentScope などプレビュー用の PowerShell 設定は 2026 年 11 月 1 日まで有効で、その後は Site AI 設定と RCD で管理する。",
+   "detail": "対象は KnowledgeAgentScope・KnowledgeAgentSelectedSitesList・KnowledgeAgentSelectedSitesListOperation。",
+   "tokens": [
+    "KnowledgeAgentScope",
+    "November 1, 2026"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-get-started",
+   "msDate": "2026-09-25",
+   "evidence": "Existing PowerShell settings continue to be honored until November 1, 2026"
+  },
+  {
+   "id": "CNT-098",
+   "area": "Copilot・エージェント",
+   "topic": "KnowledgeAgentScope の値",
+   "value": "KnowledgeAgentScope は AllSites・IncludeSelectedSites・ExcludeSelectedSites・NoSites で、既定は NoSites。",
+   "detail": "サイト一覧(KnowledgeAgentSelectedSitesList)は 100 件まで。Management Shell 16.0.26615.12013 以降が必要。",
+   "tokens": [
+    "NoSites",
+    "IncludeSelectedSites",
+    "100 items"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-get-started",
+   "msDate": "2026-09-25",
+   "evidence": "NoSites : Copilot in SharePoint isn't available on any sites."
+  },
+  {
+   "id": "CNT-099",
+   "area": "Copilot・エージェント",
+   "topic": "高度な作業と Copilot Credits",
+   "value": "高度な作業には従量課金と Copilot Credits が必要で、Microsoft 365 管理センターの Copilot > Cost management で支出ポリシーを作る。",
+   "detail": "Agents and services で Advanced work in SharePoint を選ぶ。サイト全体のリアルタイム Autofill はサイトでも従量課金の有効化が必要。",
+   "tokens": [
+    "Copilot Credits",
+    "Advanced work in SharePoint"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-get-started",
+   "msDate": "2026-09-25",
+   "evidence": "Under Agents and services , select Advanced work in SharePoint ."
+  },
+  {
+   "id": "CNT-100",
+   "area": "Copilot・エージェント",
+   "topic": "クレジット残量の通知",
+   "value": "月間クレジット上限の残りが 20% になると通知され、上限到達で翌月まで従量機能が止まる。",
+   "detail": "プロンプトに /cost と入力すると使用量と残量が分かる。",
+   "tokens": [
+    "20%",
+    "monthly limit"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-get-started",
+   "msDate": "2026-09-25",
+   "evidence": "When 20% of the monthly credit limit remains"
+  },
+  {
+   "id": "CNT-101",
+   "area": "Copilot・エージェント",
+   "topic": "利用制限と非対応環境",
+   "value": "プレビュー時の週次の上限は GA で撤廃され、まれに日次のサービス保護上限が適用される。",
+   "detail": "GCC・GCC High・DoD・エアギャップ・21Vianet は現在非対応。RCD が有効なサイトでは Copilot は表示されない。",
+   "tokens": [
+    "weekly limits",
+    "GCC High",
+    "Restricted Content Discovery"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-get-started",
+   "msDate": "2026-09-25",
+   "evidence": "The weekly limits that applied during public preview are removed"
+  },
+  {
+   "id": "CNT-102",
+   "area": "Copilot・エージェント",
+   "topic": "エージェントの利用条件",
+   "value": "SharePoint のエージェントは有効化不要で、Copilot ライセンスか従量課金(pay-as-you-go)があれば使え、作成にはライセンスが必要。",
+   "detail": "ライセンスも従量課金もないユーザーは作成も利用もできない。",
+   "tokens": [
+    "pay-as-you-go",
+    "Copilot license"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/get-started-sharepoint-agents",
+   "msDate": "2026-06-25",
+   "evidence": "Agents in SharePoint don't require activation."
+  },
+  {
+   "id": "CNT-103",
+   "area": "Copilot・エージェント",
+   "topic": ".agent ファイルの権限",
+   "value": "SharePoint のエージェントは .agent ファイルで、ファイルの権限で利用・編集できる人が決まる。",
+   "detail": ".agent ファイルには秘密度ラベルを直接付けられず、DLP では拡張子の条件を使う。",
+   "tokens": [
+    "agent files",
+    "sensitivity label"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-access-agents-in-sharepoint",
+   "msDate": "2026-09-24",
+   "evidence": "Agents in SharePoint are represented as .agent files"
+  },
+  {
+   "id": "CNT-104",
+   "area": "Copilot・エージェント",
+   "topic": "エージェントのブロック範囲",
+   "value": "Microsoft 365 管理センターでエージェントをブロックしても、影響は Copilot Chat だけで OneDrive・SharePoint・Teams には及ばない。",
+   "detail": "サイト単位で全エージェント機能を止めるには Restricted Content Discovery を使う。",
+   "tokens": [
+    "Copilot Chat",
+    "Restricted Content Discovery"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-access-agents-in-sharepoint",
+   "msDate": "2026-09-24",
+   "evidence": "blocking an agent only affects its availability in Copilot Chat"
+  },
+  {
+   "id": "CNT-105",
+   "area": "Copilot・エージェント",
+   "topic": "従量課金の準備",
+   "value": "従量課金には SharePoint 管理者と、Azure サブスクリプションとリソースグループの Owner または Contributor が必要。",
+   "detail": "Owner/Contributor は課金設定の間だけ必要。",
+   "tokens": [
+    "Owner or Contributor",
+    "resource group"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-agents-azure-billing",
+   "msDate": "2026-04-03",
+   "evidence": "Owner or Contributor Azure roles to an Azure subscription"
+  },
+  {
+   "id": "CNT-106",
+   "area": "Copilot・エージェント",
+   "topic": "エージェントの課金単位",
+   "value": "SharePoint エージェントは 1 回の応答で 12 メッセージ(テナントグラフのグラウンディング 10+生成回答 2)を使う。",
+   "detail": "請求書では Copilot Studio のメーターに計上される。Copilot ユーザーの対話利用は追加料金なし。",
+   "tokens": [
+    "12 messages",
+    "Copilot Studio meter"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-agents-azure-billing",
+   "msDate": "2026-04-03",
+   "evidence": "each interaction with a SharePoint agent uses 12 messages"
+  },
+  {
+   "id": "CNT-107",
+   "area": "Copilot・エージェント",
+   "topic": "課金ポリシーの数",
+   "value": "課金ポリシーは最大 10 個作れ、各ポリシーに 1 つのセキュリティグループを割り当てる。",
+   "detail": "そのグループのユーザーだけがエージェントを使える。",
+   "tokens": [
+    "up to 10 policies",
+    "security group"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-agents-azure-billing",
+   "msDate": "2026-04-03",
+   "evidence": "You can create up to 10 policies"
+  },
+  {
+   "id": "CNT-108",
+   "area": "Copilot・エージェント",
+   "topic": "管理センターの Copilot",
+   "value": "SharePoint 管理センターの Copilot は Copilot ライセンスで自動的に有効になり、構成の変更は代行しない。",
+   "detail": "無効にするには CopilotForM365AdminExclude というセキュリティグループに対象の管理者を入れる。",
+   "tokens": [
+    "CopilotForM365AdminExclude"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/copilot-skills-sharepoint-admin-centers",
+   "msDate": "2026-06-25",
+   "evidence": "Copilot doesn't make any configuration changes on your behalf."
+  },
+  {
+   "id": "CNT-109",
+   "area": "Copilot・エージェント",
+   "topic": "権威あるサイト",
+   "value": "Set-SPOSite -IsAuthoritative $true で Copilot Search が信頼するサイトに指定でき、上限は 100 サイト、反映は最大 72 時間。",
+   "detail": "個人用サイトは不可。マルチジオは geo ごと。Copilot ライセンスが必要。CSOM は 16.1.26914.12004 以降。",
+   "tokens": [
+    "IsAuthoritative",
+    "72 hours",
+    "100 sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-authoritative-sites",
+   "msDate": "2026-08-26",
+   "evidence": "You can mark up to 100 sites as authoritative."
+  }
+ ],
+ "ops": [
+  {
+   "id": "CNT-OPS-01",
+   "task": "組織の既定バージョン上限を設定",
+   "when": "初期設定",
+   "ui": "Settings > Version history limits",
+   "ps": "Set-SPOTenant -EnableAutoExpirationVersionTrim $true\nSet-SPOTenant -EnableAutoExpirationVersionTrim $false -MajorVersionLimit 500 -ExpireVersionsAfterDays 0",
+   "steps": [
+    "管理センターの Settings で Version history limits を開く",
+    "Automatically または Manually を選ぶ",
+    "手動ならメジャー版数(100〜50,000)と期限を入れる",
+    "Save と Confirm で保存する",
+    "Get-SPOTenant で値を確認する"
+   ],
+   "notes": "新しいライブラリだけに効き、反映まで最大 24 時間。既存ライブラリと既存の版は変わらない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-org-version-limits",
+   "msDate": "2024-10-03"
+  },
+  {
+   "id": "CNT-OPS-02",
+   "task": "サイトのバージョン上限を設定",
+   "when": "随時",
+   "ui": "",
+   "ps": "Set-SPOSite -Identity $siteUrl -EnableAutoExpirationVersionTrim $true -ApplyToExistingDocumentLibraries",
+   "steps": [
+    "SharePoint Online Management Shell で管理者として接続する",
+    "Set-SPOSite で自動または手動の上限を指定する",
+    "新規のみなら -ApplyToNewDocumentLibraries、既存のみなら -ApplyToExistingDocumentLibraries を付ける",
+    "既存分の進み具合を Get-SPOSiteVersionPolicyJobProgress で確認する"
+   ],
+   "notes": "サイトの上限は PowerShell だけで設定でき、既存ライブラリへの反映は最大 24 時間。既存の版は削減されない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-version-limits",
+   "msDate": "2024-10-03"
+  },
+  {
+   "id": "CNT-OPS-03",
+   "task": "ライブラリのバージョン上限を設定",
+   "when": "随時",
+   "ui": "",
+   "ps": "Set-SPOListVersionPolicy -Site $siteUrl -List $libName -EnableAutoExpirationVersionTrim $true",
+   "steps": [
+    "管理シェルで接続する",
+    "Get-SPOListVersionPolicy で現状を見る",
+    "Set-SPOListVersionPolicy で自動または手動の上限を指定する",
+    "親サイトに合わせるなら -Sync を使う"
+   ],
+   "notes": "期限の変更は新しい版だけに効く。件数を下げると更新のたびに約 20 版ずつ削られる。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/library-version-limits",
+   "msDate": "2024-10-03"
+  },
+  {
+   "id": "CNT-OPS-04",
+   "task": "バージョン使用量レポートを作成",
+   "when": "四半期",
+   "ui": "",
+   "ps": "New-SPOSiteFileVersionExpirationReportJob -Identity $siteUrl -ReportUrl $reportUrl\nGet-SPOSiteFileVersionExpirationReportJobProgress -Identity $siteUrl -ReportUrl $reportUrl",
+   "steps": [
+    "レポートの保存先(所有者だけが見られるフォルダーなど)を決める",
+    "New-SPOSiteFileVersionExpirationReportJob でジョブを登録する",
+    "Get-SPOSiteFileVersionExpirationReportJobProgress で完了を確認する",
+    "CSV を開き期限列で What-if 分析する"
+   ],
+   "notes": "小さなサイトでも 24 時間超、大きいと数日かかる。作成中に CSV を更新するとジョブが失敗する。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/version-storage-report-site",
+   "msDate": "2024-04-30"
+  },
+  {
+   "id": "CNT-OPS-05",
+   "task": "既存バージョンを削減",
+   "when": "随時",
+   "ui": "",
+   "ps": "New-SPOSiteFileVersionBatchDeleteJob -Identity $siteUrl -Automatic",
+   "steps": [
+    "使用量レポートで What-If 分析を行う",
+    "削減モード(自動・期限・件数)と範囲を決める",
+    "New-SPOSiteFileVersionBatchDeleteJob でジョブを登録する",
+    "Get-SPOSiteFileVersionBatchDeleteJobProgress で進み具合を確認する"
+   ],
+   "notes": "削除はごみ箱を通らない完全削除で戻せない。期限モードは直近 30 日の版を消さない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/trim-versions",
+   "msDate": "2026-07-27"
+  },
+  {
+   "id": "CNT-OPS-06",
+   "task": "サイトコレクションアプリカタログ作成",
+   "when": "随時",
+   "ui": "",
+   "ps": "Add-SPOSiteCollectionAppCatalog -Site \"https://contoso.sharepoint.com/sites/FinanceTeamsite\"",
+   "steps": [
+    "必要な役割(SharePoint 管理者・テナントアプリカタログと対象サイトのサイトコレクション管理者)を確認する",
+    "管理シェルで接続する",
+    "Add-SPOSiteCollectionAppCatalog -Site で対象サイトを指定する",
+    "不要になれば Remove-SPOSiteCollectionAppCatalog で外す"
+   ],
+   "notes": "テナントアプリカタログのサイトコレクション管理者であることも必要。",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/add-spositecollectionappcatalog",
+   "msDate": "2025-09-18"
+  },
+  {
+   "id": "CNT-OPS-07",
+   "task": "Apps サイトにカスタムアプリを追加",
+   "when": "随時",
+   "ui": "More features > Apps > Open",
+   "ps": "",
+   "steps": [
+    "More features の Apps で Open を選ぶ",
+    "Manage apps で Upload し .sppkg を選ぶ",
+    "必要なら Enable this app and add it to all sites を選ぶ",
+    "Enable app を選び、Properties で名前や説明を整える",
+    "追加のアクセス許可が要るなら API access で承認する"
+   ],
+   "notes": "広く配る前に検証することが推奨されている。アプリを削除すると既存のインスタンスも動かなくなる。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/use-app-catalog",
+   "msDate": "2026-04-03"
+  },
+  {
+   "id": "CNT-OPS-08",
+   "task": "API アクセス要求を承認",
+   "when": "随時",
+   "ui": "API access",
+   "ps": "Get-SPOTenantServicePrincipalPermissionRequests\nApprove-SPOTenantServicePrincipalPermissionRequest -RequestId <Guid>",
+   "steps": [
+    "管理センターの API access で保留中の要求を見る",
+    "要求を選び Approve で内容を確認する",
+    "Approve access パネルで Approve を選ぶ",
+    "不要な許可は Remove access で取り消す"
+   ],
+   "notes": "Microsoft Graph など Microsoft の API は全体管理者が必要。却下してもアプリは Apps サイトに残る。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/api-access",
+   "msDate": "2024-09-25"
+  },
+  {
+   "id": "CNT-OPS-09",
+   "task": "ユーザーのアプリ要求を処理",
+   "when": "週次",
+   "ui": "More features > Apps > Open > More features > Configure store settings",
+   "ps": "",
+   "steps": [
+    "Configure store settings を選ぶ",
+    "Click here to view app requests から Active requests を開く",
+    "要求を選びコメントを入れる",
+    "Approve and add this app か Decline request を選ぶ"
+   ],
+   "notes": "全サイトに追加しなかった場合は、ユーザーが自分でサイトにアプリを追加する。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-app-requests",
+   "msDate": "2025-01-21"
+  },
+  {
+   "id": "CNT-OPS-10",
+   "task": "カスタムスクリプトを一時許可",
+   "when": "随時",
+   "ui": "Sites > Active sites > Settings > Custom scripts",
+   "ps": "Set-SPOSite <SiteURL> -DenyAddAndCustomizePages 0",
+   "steps": [
+    "セキュリティ上の影響を確認する",
+    "Active sites で対象サイトを選ぶ",
+    "Settings の Custom scripts で許可する(または Set-SPOSite を実行)",
+    "作業を 24 時間以内に終える"
+   ],
+   "notes": "24 時間以内に Not allowed に戻る。OneDrive では許可できない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/allow-or-prevent-custom-script",
+   "msDate": "2026-02-03"
+  },
+  {
+   "id": "CNT-OPS-11",
+   "task": "コンテンツタイプを発行",
+   "when": "随時",
+   "ui": "Content type gallery",
+   "ps": "",
+   "steps": [
+    "管理センターの Content type gallery を開く",
+    "対象のサイトコンテンツタイプを選ぶ",
+    "メニューの Publish を選ぶ",
+    "Publish・Republish・Unpublish のいずれかを選び Save する"
+   ],
+   "notes": "Unpublish すると他サイトのコピーはローカルのコンテンツタイプになる。グローバル閲覧者では開けない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/publish-content-type",
+   "msDate": "2020-06-19"
+  },
+  {
+   "id": "CNT-OPS-12",
+   "task": "サイト・リストの再インデックス",
+   "when": "障害時",
+   "ui": "Site settings > Search and offline availability",
+   "ps": "",
+   "steps": [
+    "サイトの Site settings を開く",
+    "Search の Search and offline availability を選ぶ",
+    "Reindex site を選び確認のチェックを入れて再度選ぶ",
+    "リストだけなら Advanced settings の Reindex List/Reindex Document Library を使う"
+   ],
+   "notes": "検索システムに大きな負荷がかかる。処理は次回の定期クロールで行われる。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/crawl-site-content",
+   "msDate": "2025-04-15"
+  },
+  {
+   "id": "CNT-OPS-13",
+   "task": "検索結果から URL を一時削除",
+   "when": "障害時",
+   "ui": "More features > Search > Open > Remove Search Results",
+   "ps": "",
+   "steps": [
+    "More features の Search で Open を選ぶ",
+    "Remove Search Results を選ぶ",
+    "URLs to remove に 1 行 1 URL で入れる",
+    "Remove Now を選ぶ"
+   ],
+   "notes": "次回クロールで再び表示される。ワイルドカードは使えない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/remove-search-results",
+   "msDate": "2018-07-11"
+  },
+  {
+   "id": "CNT-OPS-14",
+   "task": "個人リストの作成を無効化",
+   "when": "初期設定",
+   "ui": "",
+   "ps": "Set-SPOTenant -DisablePersonalListCreation $true",
+   "steps": [
+    "管理シェルで接続する",
+    "Set-SPOTenant -DisablePersonalListCreation $true を実行する",
+    "不要な組み込みテンプレートは -DisableModernListTemplateIds で止める",
+    "戻すときは $false や EnableModernListTemplateIds を使う"
+   ],
+   "notes": "無効にするとリスト作成時に保存先のサイトを必ず選ぶ。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-lists",
+   "msDate": "2025-04-22"
+  },
+  {
+   "id": "CNT-OPS-15",
+   "task": "Copilot in SharePoint の範囲設定",
+   "when": "初期設定",
+   "ui": "Copilot > Cost management",
+   "ps": "Set-SPOTenant -KnowledgeAgentScope IncludeSelectedSites",
+   "steps": [
+    "Management Shell 16.0.26615.12013 以降で接続する",
+    "KnowledgeAgentScope で範囲を選ぶ",
+    "KnowledgeAgentSelectedSitesList で対象サイト(100 件まで)を指定する",
+    "高度な作業を使うなら管理センターで支出ポリシーを作る"
+   ],
+   "notes": "PowerShell 設定は 2026 年 11 月 1 日まで有効。以後は Site AI 設定と Restricted Content Discovery で管理。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-get-started",
+   "msDate": "2026-09-25"
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/version-overview",
+   "title": "About version history - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/document-library-version-history-limits",
+   "title": "Version history limits for document library and OneDrive overview - SharePoint in Microsoft 365",
+   "msDate": "2024-10-03"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/plan-version-storage",
+   "title": "Plan version storage for document libraries - SharePoint in Microsoft 365",
+   "msDate": "2025-05-29"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/file-type-version-limits",
+   "title": "File Type Version Limits - SharePoint in Microsoft 365",
+   "msDate": "2025-12-12"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-default-org-version-limits",
+   "title": "Set default organization version limits - SharePoint in Microsoft 365",
+   "msDate": "2024-10-03"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-version-limits",
+   "title": "Change version history limits for a Site - SharePoint in Microsoft 365",
+   "msDate": "2024-10-03"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/version-storage-report-site",
+   "title": "Generate version storage usage report for a site - SharePoint in Microsoft 365",
+   "msDate": "2024-04-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/library-version-limits",
+   "title": "Set version limits for a document library - SharePoint in Microsoft 365",
+   "msDate": "2024-10-03"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/version-limits-onedrive-ps",
+   "title": "Set version limits on OneDrive using PowerShell - SharePoint in Microsoft 365",
+   "msDate": "2024-10-03"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/trim-versions",
+   "title": "Trim existing versions - SharePoint in Microsoft 365",
+   "msDate": "2026-07-27"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/faqs-for-versions",
+   "title": "FAQs for versions history limits - SharePoint in Microsoft 365",
+   "msDate": "2024-04-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/control-lists",
+   "title": "Control Microsoft Lists - SharePoint in Microsoft 365",
+   "msDate": "2025-04-22"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/lists-custom-template",
+   "title": "Custom list templates - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/lists-sync-policies",
+   "title": "Lists sync policies - SharePoint in Microsoft 365",
+   "msDate": "2021-07-02"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-default-list-and-library-experience",
+   "title": "Change the default list and library experience - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/managed-metadata",
+   "title": "Introduction to managed metadata - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/open-term-store-management-tool",
+   "title": "Open the Term Store Management Tool - SharePoint in Microsoft 365",
+   "msDate": "2024-05-28"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/assign-roles-and-permissions-to-manage-term-sets",
+   "title": "Assign roles and permissions to manage term sets - SharePoint in Microsoft 365",
+   "msDate": "2018-07-11"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-customize-content-type",
+   "title": "Create or customize a content type - SharePoint in Microsoft 365",
+   "msDate": "2025-01-13"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/publish-content-type",
+   "title": "Publish a content type - SharePoint in Microsoft 365",
+   "msDate": "2020-06-19"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/overview-of-search",
+   "title": "Overview of search in SharePoint - SharePoint in Microsoft 365",
+   "msDate": "2024-04-24"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-search-the-admin-center",
+   "title": "SharePoint classic search administration overview - SharePoint in Microsoft 365",
+   "msDate": "2018-07-11"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-search-schema",
+   "title": "Manage the search schema in SharePoint - SharePoint in Microsoft 365",
+   "msDate": "2025-05-29"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-result-sources",
+   "title": "Manage result sources - SharePoint in Microsoft 365",
+   "msDate": "2018-07-11"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-query-rules",
+   "title": "Manage query rules - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/crawl-site-content",
+   "title": "Manually request crawling and reindexing of a site, a library or a list - SharePoint in Microsoft 365",
+   "msDate": "2025-04-15"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/remove-search-results",
+   "title": "Remove search results - SharePoint in Microsoft 365",
+   "msDate": "2018-07-11"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-user-profiles",
+   "title": "Manage user profiles in the SharePoint admin center - SharePoint in Microsoft 365",
+   "msDate": "2025-04-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/user-profile-sync",
+   "title": "About user profile synchronization - SharePoint in Microsoft 365",
+   "msDate": "2025-01-15"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/request-app-installation-permissions",
+   "title": "Overview of apps in SharePoint in Microsoft 365 - SharePoint in Microsoft 365",
+   "msDate": "2018-05-22"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/use-app-catalog",
+   "title": "Manage apps using the Apps site - SharePoint - SharePoint in Microsoft 365",
+   "msDate": "2026-04-03"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-app-requests",
+   "title": "Manage app requests - SharePoint in Microsoft 365",
+   "msDate": "2025-01-21"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/api-access",
+   "title": "Manage access to Microsoft Entra ID-secured APIs - SharePoint - SharePoint in Microsoft 365",
+   "msDate": "2024-09-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/allow-or-prevent-custom-script",
+   "title": "Allow or prevent custom scripts in SharePoint sites - SharePoint in Microsoft 365",
+   "msDate": "2026-02-03"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/security-considerations-of-allowing-custom-script",
+   "title": "Security considerations of allowing custom script - SharePoint in Microsoft 365",
+   "msDate": "2024-09-23"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/configure-sharepoint-store-settings",
+   "title": "Configure settings for the SharePoint Store - SharePoint in Microsoft 365",
+   "msDate": "2018-07-11"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/business-connectivity-services-retirement",
+   "title": "Business Connectivity Services (BCS) retirement in Microsoft 365 - SharePoint in Microsoft 365",
+   "msDate": "2023-10-04"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/secure-store-service-retirement-in-microsoft-365",
+   "title": "Secure Store Service (SSS) retirement in Microsoft 365 - SharePoint in Microsoft 365",
+   "msDate": "2025-04-08"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/configure-infopath-forms-services",
+   "title": "Configure InfoPath Forms Services - SharePoint in Microsoft 365",
+   "msDate": "2018-07-11"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/extend-and-develop",
+   "title": "Plan customizations, solutions, and apps for SharePoint - SharePoint in Microsoft 365",
+   "msDate": "2026-06-24"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-get-started",
+   "title": "Get started with Copilot in SharePoint - SharePoint in Microsoft 365",
+   "msDate": "2026-09-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/get-started-sharepoint-agents",
+   "title": "Get started with agents in SharePoint - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-access-agents-in-sharepoint",
+   "title": "Manage access to agents in SharePoint - SharePoint in Microsoft 365",
+   "msDate": "2026-09-24"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-agents-azure-billing",
+   "title": "Set up SharePoint agents for pay-as-you-go billing - SharePoint in Microsoft 365",
+   "msDate": "2026-04-03"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/copilot-skills-sharepoint-admin-centers",
+   "title": "Copilot skills in the SharePoint admin center - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-authoritative-sites",
+   "title": "SharePoint Authoritative Sites in Copilot Search - SharePoint in Microsoft 365",
+   "msDate": "2026-08-26"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/retirement-announcement-for-add-ins",
+   "title": "SharePoint Add-In retirement in Microsoft 365",
+   "msDate": "2023-07-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/retirement-announcement-for-azure-acs",
+   "title": "Azure ACS retirement in Microsoft 365",
+   "msDate": "2023-11-13"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/transform/modernize-workflows",
+   "title": "Modernize SharePoint 2013 workflows",
+   "msDate": "2022-05-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/business-apps/power-automate/guidance/migrate-from-classic-workflows-to-power-automate-flows",
+   "title": "Guidance - Migrate from classic workflows to Power Automate flows in SharePoint",
+   "msDate": "2023-05-12"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "title": "Set-SPOTenant (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-09-23"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+   "title": "Set-SPOSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-10-06"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/new-spositefileversionexpirationreportjob",
+   "title": "New-SPOSiteFileVersionExpirationReportJob (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/new-spositefileversionbatchdeletejob",
+   "title": "New-SPOSiteFileVersionBatchDeleteJob (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-07-10"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/add-spositecollectionappcatalog",
+   "title": "Add-SPOSiteCollectionAppCatalog (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/approve-spotenantserviceprincipalpermissionrequest",
+   "title": "Approve-SPOTenantServicePrincipalPermissionRequest (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spotenantserviceprincipalpermissionrequests",
+   "title": "Get-SPOTenantServicePrincipalPermissionRequests (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spolistversionpolicy",
+   "title": "Set-SPOListVersionPolicy (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spositefileversionexpirationreportjobprogress",
+   "title": "Get-SPOSiteFileVersionExpirationReportJobProgress (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/remove-spositecollectionappcatalog",
+   "title": "Remove-SPOSiteCollectionAppCatalog (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  }
+ ],
+ "unverified": [
+  "SharePoint 2013 ワークフロー廃止の専用告知ページは aka.ms/sp-workflows-2013support(Learn 外)へのリンクのみで、Learn 上の専用ページは見つからなかった。日付は modernize-workflows と migrate-from-classic-workflows ページの記載で確認した。",
+  "InfoPath の廃止日は Learn の管理ページに書かれていない(configure-infopath-forms-services は SharePoint Server 2016 のライフサイクルに合わせるとだけ記載、extend-and-develop は deprecation 発表とのみ記載)。",
+  "テナントアプリカタログの新規作成手順は今回のページ(use-app-catalog など)に記載がなく、確認できなかった。",
+  "管理メタデータ(用語ストア)の数値上限は取得したページに記載がなかった。",
+  "Request-SPOReindexWeb / Request-SPOReindexList などの再インデックス用 SPO コマンドレットのリファレンスページは 404 で、再インデックスは UI 手順のみ記載した。Set-SPOSiteVersionPolicy 等の推測名も 404。",
+  "document-library-version-history-limits・add-ins 退役ページなどは ms.date と本文末尾の Last updated on の日付が異なる(例 ms.date 2024-10-03 / 本文 2025-04-10)。msDate には ms.date を入れた。",
+  "PowerShell コマンドレットのリファレンスページには ms.date が無く、msDate には updated_at の日付を入れた。",
+  "Set-SPOTenant の DisableCustomAppAuthentication の説明は既定値を true とし、ACS は 2018 年 11 月 7 日に廃止と書いているが、azure-acs 退役ページは 2026 年 4 月 2 日に完全廃止としており、記述が食い違う(別ホスト名の話とされている)。",
+  "site-version-limits ページと version-limits-onedrive-ps ページで Remove-SPOSiteVersionPolicyJob の用途が違う(前者はジョブの取り消し、後者は上限の解除)。cmdlet ページで未確認。",
+  "use-app-catalog は「2026 年 4 月 2 日からアドインは廃止」と未来形で書いており、今日(2026-10-12)時点で廃止済みかを示す Learn の更新記述は確認していない。"
+ ]
+}

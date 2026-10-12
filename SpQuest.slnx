@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SpQuest.App/SpQuest.App.csproj" />
+    <Project Path="src/SpQuest.Core/SpQuest.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SpQuest.Tests/SpQuest.Tests.csproj" />
+  </Folder>
+</Solution>

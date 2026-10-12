@@ -1,0 +1,1635 @@
+{
+ "facts": [
+  {
+   "id": "SHR-001",
+   "area": "共有レベル",
+   "topic": "組織の外部共有の4段階",
+   "value": "外部共有は Anyone・New and existing guests・Existing guests・Only people in your organization の4段階。",
+   "detail": "Only people in your organization を選ぶと外部共有はオフになる。",
+   "tokens": [
+    "New and existing guests",
+    "Existing guests"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "msDate": "2026-06-30",
+   "evidence": "Only people in your organization | Turn off external sharing."
+  },
+  {
+   "id": "SHR-002",
+   "area": "共有レベル",
+   "topic": "外部共有は既定でオン",
+   "value": "SharePoint と OneDrive 全体の外部共有は既定でオンになっている。",
+   "detail": "サイトの利用開始前や使い方が決まるまで全体でオフにすることも検討できるとページは記載。",
+   "tokens": [
+    "turned on by default"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview",
+   "msDate": "2026-05-07",
+   "evidence": "External sharing is turned on by default for your entire"
+  },
+  {
+   "id": "SHR-003",
+   "area": "共有レベル",
+   "topic": "サイト設定は組織以下",
+   "value": "サイトの共有設定は組織レベルと同じか、より制限的な設定にしかできない。",
+   "detail": "サイトと組織の設定が一致しない場合は常に最も制限的な値が適用される。",
+   "tokens": [
+    "more restrictive",
+    "most restrictive"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview",
+   "msDate": "2026-05-07",
+   "evidence": "the most restrictive value always applies"
+  },
+  {
+   "id": "SHR-004",
+   "area": "共有レベル",
+   "topic": "OneDrive は SP 以下",
+   "value": "OneDrive の共有設定は SharePoint の設定より制限的にできるが、より緩くはできない。",
+   "detail": "",
+   "tokens": [
+    "OneDrive setting"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "msDate": "2026-06-30",
+   "evidence": "can be more restrictive than the SharePoint setting, but not more permissive"
+  },
+  {
+   "id": "SHR-005",
+   "area": "共有レベル",
+   "topic": "Anyone の意味",
+   "value": "Anyone は認証不要のリンクでファイル/フォルダーを共有でき、サイトは認証するゲストと共有できる。",
+   "detail": "Anyone リンクは期限を必須にしたり View のみに制限したりできる。",
+   "tokens": [
+    "Anyone",
+    "without authenticating"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "msDate": "2026-06-30",
+   "evidence": "access the files or folders without authenticating"
+  },
+  {
+   "id": "SHR-006",
+   "area": "共有レベル",
+   "topic": "新規と既存のゲスト",
+   "value": "招待された人は職場/学校アカウント・Microsoft アカウントでサインインするか確認コードで本人確認が必要。",
+   "detail": "ディレクトリに既にいるゲストとも共有でき、新規の人はサインインするとディレクトリに追加される。",
+   "tokens": [
+    "verification code",
+    "New and existing guests"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "msDate": "2026-06-30",
+   "evidence": "provide a code to verify their identity"
+  },
+  {
+   "id": "SHR-007",
+   "area": "共有レベル",
+   "topic": "Existing guests",
+   "value": "ディレクトリに既に存在するゲストとだけ共有できる。",
+   "detail": "招待を受け入れた人や手動追加 (Azure B2B collaboration) された人が対象。UPN に #EXT# が付く。",
+   "tokens": [
+    "Existing guests",
+    "#EXT#"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-external-sharing-site",
+   "msDate": "2026-05-07",
+   "evidence": "These users have #EXT# in their user principal name."
+  },
+  {
+   "id": "SHR-008",
+   "area": "共有レベル",
+   "topic": "外部共有を止めた時の影響",
+   "value": "外部共有を制限またはオフにすると、ゲストは通常1時間以内にアクセスを失う。",
+   "detail": "組織でオフ後に再度オンにするとゲストはアクセスを取り戻す。戻したくないサイトは先にサイト側をオフにする。",
+   "tokens": [
+    "within one hour"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "msDate": "2026-06-30",
+   "evidence": "guests typically lose access within one hour of the change"
+  },
+  {
+   "id": "SHR-009",
+   "area": "共有レベル",
+   "topic": "組織オフ→再オン時のサイト",
+   "value": "組織でオフにするとサイトの外部共有も使えずリンクも停止し、再オンで以前のサイト設定とリンクが戻る。",
+   "detail": "",
+   "tokens": [
+    "shared links resume working"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-external-sharing-site",
+   "msDate": "2026-05-07",
+   "evidence": "the shared links resume working"
+  },
+  {
+   "id": "SHR-010",
+   "area": "共有レベル",
+   "topic": "サイト種別ごとの既定値",
+   "value": "Classic・Communication・グループなしモダンは組織内のみ、OneDrive は Anyone が既定。",
+   "detail": "ルートのコミュニケーションサイト (tenant-name.sharepoint.com) の既定は Anyone。",
+   "tokens": [
+    "Classic",
+    "Communication",
+    "#STS3"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-external-sharing-site",
+   "msDate": "2026-05-07",
+   "evidence": "The root communication site (tenant-name.sharepoint.com) has a default sharing setting of Anyone"
+  },
+  {
+   "id": "SHR-011",
+   "area": "共有レベル",
+   "topic": "グループ接続サイトの既定",
+   "value": "グループ接続サイトは外部追加設定が On なら New and existing guests、他は Existing guests。",
+   "detail": "Microsoft 365 Groups の Let group owners add people outside the organization to groups 設定に依存。",
+   "tokens": [
+    "Group-connected sites",
+    "Let group owners add people outside the organization"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-external-sharing-site",
+   "msDate": "2026-05-07",
+   "evidence": "Group-connected sites (including Teams)"
+  },
+  {
+   "id": "SHR-012",
+   "area": "共有レベル",
+   "topic": "サイト共有設定の変更権限",
+   "value": "サイトの共有設定を変えるには少なくとも SharePoint Administrator が必要で、サイト所有者は変更できない。",
+   "detail": "対象はチームサイト・コミュニケーションサイト・クラシックサイト。",
+   "tokens": [
+    "SharePoint Administrator",
+    "Site owners"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-external-sharing-site",
+   "msDate": "2026-05-07",
+   "evidence": "Site owners can't change these settings."
+  },
+  {
+   "id": "SHR-013",
+   "area": "共有レベル",
+   "topic": "OneDrive 個別の外部共有",
+   "value": "特定ユーザーの OneDrive は Microsoft 365 管理センターの Active users > OneDrive タブで更に制限できる。",
+   "detail": "PowerShell では Set-SPOSite の -SharingCapability を使う。",
+   "tokens": [
+    "Manage external sharing",
+    "SharingCapability"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/user-external-sharing-settings",
+   "msDate": "2026-05-07",
+   "evidence": "Use the Set-SPOSite cmdlet with the -SharingCapability parameter."
+  },
+  {
+   "id": "SHR-014",
+   "area": "共有リンク",
+   "topic": "主要な3種類のリンク",
+   "value": "共有リンクは Anyone、People in your organization、Specific people の3種類が主要。",
+   "detail": "",
+   "tokens": [
+    "three primary link types"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/shareable-links-anyone-specific-people-organization",
+   "msDate": "2026-08-12",
+   "evidence": "There are three primary link types"
+  },
+  {
+   "id": "SHR-015",
+   "area": "共有リンク",
+   "topic": "既定リンク種別の選択肢",
+   "value": "リンク種別は Anyone・組織内・People with existing access・Specific people の4つ。",
+   "detail": "既定リンク設定は新しいエクスペリエンスのライブラリにだけ適用され、Outlook Web App や Office 2016 より前の Office には影響しない。",
+   "tokens": [
+    "People with existing access",
+    "Specific people"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-default-sharing-link",
+   "msDate": "2026-06-30",
+   "evidence": "People with existing access"
+  },
+  {
+   "id": "SHR-016",
+   "area": "共有リンク",
+   "topic": "Anyone リンクの性質",
+   "value": "Anyone リンクは認証不要で、アクセスを監査できない、転送可能で取り消し可能な秘密鍵。",
+   "detail": "Teams の共有チャネルサイトのファイルでは使えない。",
+   "tokens": [
+    "transferable, revocable secret key"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/shareable-links-anyone-specific-people-organization",
+   "msDate": "2026-08-12",
+   "evidence": "their access can't be audited"
+  },
+  {
+   "id": "SHR-017",
+   "area": "共有リンク",
+   "topic": "リンク作成だけでは検索されない",
+   "value": "Anyone/組織リンクは作成しただけでは検索結果や Copilot に出ず、クリック(引き換え)で初めて有効になる。",
+   "detail": "",
+   "tokens": [
+    "redemption",
+    "Copilot"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/shareable-links-anyone-specific-people-organization",
+   "msDate": "2026-08-12",
+   "evidence": "must be activated by clicking the link (redemption)"
+  },
+  {
+   "id": "SHR-018",
+   "area": "共有リンク",
+   "topic": "組織リンクはメンバーのみ",
+   "value": "People in your organization リンクは組織のメンバーだけが使え、ディレクトリ内のゲストには使えない。",
+   "detail": "開くとディレクトリのメンバーとしての認証が必要。",
+   "tokens": [
+    "only members"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/shareable-links-anyone-specific-people-organization",
+   "msDate": "2026-08-12",
+   "evidence": "They don't work for guests in the directory, only members."
+  },
+  {
+   "id": "SHR-019",
+   "area": "共有リンク",
+   "topic": "組織リンクの自動引き換え",
+   "value": "Web UI・Outlook メール・Teams チャットで送ると個別受信者は最大100人まで自動で引き換えられる。",
+   "detail": "グループ宛てや Teams チャネル投稿には非対応。",
+   "tokens": [
+    "up to a limit of 100"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/shareable-links-anyone-specific-people-organization",
+   "msDate": "2026-08-12",
+   "evidence": "up to a limit of 100"
+  },
+  {
+   "id": "SHR-020",
+   "area": "共有リンク",
+   "topic": "組織リンクの有効期限ポリシー",
+   "value": "組織リンクの有効期限ポリシーを有効にすると新規リンクに期限が付き、既存リンクも作成日で評価される。",
+   "detail": "期限切れでもファイルは削除されず、他の権限を持つ人はアクセスを続けられる。",
+   "tokens": [
+    "original creation date"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/shareable-links-anyone-specific-people-organization",
+   "msDate": "2026-08-12",
+   "evidence": "evaluated against the configured expiration limit using its original creation date"
+  },
+  {
+   "id": "SHR-021",
+   "area": "共有リンク",
+   "topic": "Specific people リンク",
+   "value": "Specific people リンクは指定した人だけが使える転送不可のリンクで、受信者は指定ユーザーとして認証が必要。",
+   "detail": "リンクに追加されたユーザー/セキュリティグループには検索結果と Copilot で対象が見えるようになる。",
+   "tokens": [
+    "nontransferable"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/shareable-links-anyone-specific-people-organization",
+   "msDate": "2026-08-12",
+   "evidence": "A Specific people link is a nontransferable, revocable secret key."
+  },
+  {
+   "id": "SHR-022",
+   "area": "共有リンク",
+   "topic": "既定リンクのフォールバック",
+   "value": "既定が Anyone with the link でもサイトがサインイン必須なら既定は組織内リンクになる。",
+   "detail": "外部共有するにはユーザーがリンク種別を Specific people に変える必要がある。",
+   "tokens": [
+    "Anyone with the link"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "msDate": "2026-06-30",
+   "evidence": "the default link is Only people in your organization"
+  },
+  {
+   "id": "SHR-023",
+   "area": "共有リンク",
+   "topic": "Anyone リンクの期限変更",
+   "value": "Anyone リンク期限を変更すると、新設定が長ければ既存リンクは現状維持、短ければ新設定に更新される。",
+   "detail": "Anyone リンクは View のみに制限することもできる。",
+   "tokens": [
+    "Link expiration",
+    "Link permissions"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "msDate": "2026-06-30",
+   "evidence": "existing links keep their current expiration time"
+  },
+  {
+   "id": "SHR-024",
+   "area": "共有リンク",
+   "topic": "Anyone リンク期限の範囲",
+   "value": "テナントの RequireAnonymousLinksExpireInDays は 0〜730 日で、0 で期限要件を解除する。",
+   "detail": "設定後に作成されたリンクがその日数以内に失効する。",
+   "tokens": [
+    "RequireAnonymousLinksExpireInDays",
+    "730 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "msDate": "2026-09-23",
+   "evidence": "The value can be from 0 to 730 days."
+  },
+  {
+   "id": "SHR-025",
+   "area": "共有リンク",
+   "topic": "サイト単位の Anyone 期限",
+   "value": "サイトの AnonymousLinkExpirationInDays は 1〜730 (0 で解除)。上書きポリシー true の時だけ有効。",
+   "detail": "OverrideTenantAnonymousLinkExpirationPolicy を true にすると組織より緩くも厳しくもできる。",
+   "tokens": [
+    "AnonymousLinkExpirationInDays",
+    "OverrideTenantAnonymousLinkExpirationPolicy"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+   "msDate": "2026-10-06",
+   "evidence": "The valid number should be between 1 and 730."
+  },
+  {
+   "id": "SHR-026",
+   "area": "共有リンク",
+   "topic": "Anyone リンクの権限種別",
+   "value": "Anyone リンク権限はファイル View/Edit、フォルダー View/ViewUpload/Edit。",
+   "detail": "ファイルとフォルダーで別々に設定できる。",
+   "tokens": [
+    "FileAnonymousLinkType",
+    "FolderAnonymousLinkType",
+    "ViewUpload"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "msDate": "2026-09-23",
+   "evidence": "The value can be set separately for folders and files."
+  },
+  {
+   "id": "SHR-027",
+   "area": "共有リンク",
+   "topic": "テナント既定リンク種別の値",
+   "value": "Set-SPOTenant の DefaultSharingLinkType は None/Direct/Internal/AnonymousAccess。",
+   "detail": "None は他の設定が許す最も広い範囲 (Anyone 有効なら Anyone) を既定にする。",
+   "tokens": [
+    "DefaultSharingLinkType",
+    "AnonymousAccess"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "msDate": "2026-09-23",
+   "evidence": "Direct - Sets the default sharing link for this site"
+  },
+  {
+   "id": "SHR-028",
+   "area": "共有リンク",
+   "topic": "既定リンク権限の値",
+   "value": "Set-SPOTenant の DefaultLinkPermission は View と Edit で、既定は Edit。",
+   "detail": "Anyone・組織・Specific people リンクに適用される。",
+   "tokens": [
+    "DefaultLinkPermission"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "msDate": "2026-09-23",
+   "evidence": "The valid values are View and Edit (default)."
+  },
+  {
+   "id": "SHR-029",
+   "area": "共有リンク",
+   "topic": "サイト既定リンクの値",
+   "value": "サイトの DefaultSharingLinkType は None/AnonymousAccess/Internal/Direct で None は組織に従う。",
+   "detail": "DefaultShareLinkScope に置き換え予定と記載。DefaultLinkPermission は None/View/Edit。",
+   "tokens": [
+    "DefaultShareLinkScope",
+    "DefaultSharingLinkType"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+   "msDate": "2026-10-06",
+   "evidence": "None - Respect the organization default sharing link type"
+  },
+  {
+   "id": "SHR-030",
+   "area": "共有リンク",
+   "topic": "既存アクセス者リンクを既定に",
+   "value": "DefaultLinkToExistingAccess を TRUE にすると既定は People with Existing Access リンク。",
+   "detail": "既定値は FALSE で、その場合 DefaultSharingLinkType が既定リンクを決める。",
+   "tokens": [
+    "DefaultLinkToExistingAccess"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+   "msDate": "2026-10-06",
+   "evidence": "When set to FALSE (the default)"
+  },
+  {
+   "id": "SHR-031",
+   "area": "共有リンク",
+   "topic": "チャネルサイトの既定リンク",
+   "value": "Teams のプライベート/共有チャネルサイトの既定リンク種別は Set-SPOSite でしか変更できない。",
+   "detail": "",
+   "tokens": [
+    "private or shared channel site"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-default-sharing-link",
+   "msDate": "2026-06-30",
+   "evidence": "you must use the Set-SPOSite PowerShell cmdlet"
+  },
+  {
+   "id": "SHR-032",
+   "area": "共有リンク",
+   "topic": "ファイル要求の条件",
+   "value": "ファイル要求には Anyone リンク有効と、フォルダーの Anyone リンク権限 View, edit, and upload が必要。",
+   "detail": "特定セキュリティグループ制限が有効だと使えない。21Vianet・個人用 OneDrive・Germany では使えない。",
+   "tokens": [
+    "File request",
+    "View, edit, and upload"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/enable-file-requests",
+   "msDate": "2026-05-07",
+   "evidence": "The admin enabled Anyone links ."
+  },
+  {
+   "id": "SHR-033",
+   "area": "共有リンク",
+   "topic": "ファイル要求のリンク期限",
+   "value": "CoreRequestFilesLinkExpirationInDays は 0〜730 日で、0 で期限要件を解除する。",
+   "detail": "SharePoint サイト (OneDrive を除く) 全体の設定。サイト単位は Set-SPOSite -RequestFilesLinkExpirationInDays (0〜730)。",
+   "tokens": [
+    "CoreRequestFilesLinkExpirationInDays"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "msDate": "2026-09-23",
+   "evidence": "The value can be from 0 to 730 days."
+  },
+  {
+   "id": "SHR-034",
+   "area": "ゲストと有効期限",
+   "topic": "ゲストアクセスの有効期限",
+   "value": "サイトや OneDrive へのゲストアクセスを指定日数で自動失効させる設定がある。",
+   "detail": "サイト単位はアクティブサイトの設定で Same as organization-level setting を外して個別値を設定する。",
+   "tokens": [
+    "expire automatically"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "msDate": "2026-06-30",
+   "evidence": "Guest access to a site or OneDrive will expire automatically"
+  },
+  {
+   "id": "SHR-035",
+   "area": "ゲストと有効期限",
+   "topic": "ゲスト期限の日数範囲",
+   "value": "ExternalUserExpireInDays は 30〜730 日、ExternalUserExpirationRequired の既定は False。",
+   "detail": "有効化後に参加したゲストに期限値が設定され、無効化しても既存の期限値は自動で消えない。",
+   "tokens": [
+    "ExternalUserExpireInDays",
+    "ExternalUserExpirationRequired"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "msDate": "2026-09-23",
+   "evidence": "Value can be from 30 to 730 days."
+  },
+  {
+   "id": "SHR-036",
+   "area": "ゲストと有効期限",
+   "topic": "サイト単位のゲスト期限",
+   "value": "Set-SPOSite の ExternalUserExpirationInDays は最大730、0 で解除。OverrideTenantExternalUserExpirationPolicy が true の時だけ有効。",
+   "detail": "",
+   "tokens": [
+    "ExternalUserExpirationInDays",
+    "OverrideTenantExternalUserExpirationPolicy"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+   "msDate": "2026-10-06",
+   "evidence": "The maximum value is 730."
+  },
+  {
+   "id": "SHR-037",
+   "area": "ゲストと有効期限",
+   "topic": "確認コードの再認証日数",
+   "value": "確認コード利用者が stay signed in を選ぶと、指定日数後に再度コードで本人確認が必要。",
+   "detail": "Azure B2B collaboration が有効なら Microsoft Entra の設定がこの設定の代わりに使われる。",
+   "tokens": [
+    "reauthenticate",
+    "stay signed in"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "msDate": "2026-06-30",
+   "evidence": "If Azure B2B collaboration is enabled, the Microsoft Entra setting is used"
+  },
+  {
+   "id": "SHR-038",
+   "area": "ゲストと有効期限",
+   "topic": "再認証日数の範囲",
+   "value": "Set-SPOTenant の EmailAttestationReAuthDays は 1〜365 日で、EmailAttestationRequired で必須化する。",
+   "detail": "アドホックな外部受信者だけに影響する。",
+   "tokens": [
+    "EmailAttestationReAuthDays",
+    "EmailAttestationRequired"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "msDate": "2026-09-23",
+   "evidence": "Value can be from 1 to 365 days."
+  },
+  {
+   "id": "SHR-039",
+   "area": "ゲストと有効期限",
+   "topic": "ゲストの再共有",
+   "value": "既定ではゲストが外部共有するにはフルコントロール権限が必要。所有しない項目の共有を許可する設定がある。",
+   "detail": "PowerShell では PreventExternalUsersFromResharing (True/False) で所有しない項目の再共有を禁止できる。",
+   "tokens": [
+    "Allow guests to share items they don't own",
+    "full control"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "msDate": "2026-06-30",
+   "evidence": "By default, guests must have full control permission to share items externally."
+  },
+  {
+   "id": "SHR-040",
+   "area": "ゲストと有効期限",
+   "topic": "ゲスト同士の名前表示",
+   "value": "複数ゲストとフォルダーを共有すると、ゲストは Manage Access パネルで互いの名前を見られる。",
+   "detail": "",
+   "tokens": [
+    "Manage Access"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview",
+   "msDate": "2026-05-07",
+   "evidence": "the guests can see each other's names in the Manage Access panel"
+  },
+  {
+   "id": "SHR-041",
+   "area": "ゲストと有効期限",
+   "topic": "ゲストの削除場所",
+   "value": "ゲストは Microsoft 365 管理センターの Users > Guest users で選択して Delete a user で削除する。",
+   "detail": "Microsoft Graph PowerShell の Remove-MgUser でも削除でき、Entra ID から完全に削除される。",
+   "tokens": [
+    "Guest users",
+    "Remove-MgUser"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/remove-users",
+   "msDate": "2025-05-29",
+   "evidence": "In the left pane, select Users > Guest users ."
+  },
+  {
+   "id": "SHR-042",
+   "area": "ゲストと有効期限",
+   "topic": "UserInfo リストからの削除",
+   "value": "ユーザー削除後も UserInfo リストに残るため、サイトごとに people.aspx か Remove-SPOUser で削除する。",
+   "detail": "people.aspx 方式はそのサイトを閲覧したことがある人だけ表示される。ブラウザーのキャッシュ削除も必要な場合がある。",
+   "tokens": [
+    "UserInfo",
+    "Remove-SPOUser"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/remove-users",
+   "msDate": "2025-05-29",
+   "evidence": "you must remove them from the UserInfo list"
+  },
+  {
+   "id": "SHR-043",
+   "area": "ゲストと有効期限",
+   "topic": "新規ファイルを既定で機密扱い",
+   "value": "BlockExternalSharing を設定すると DLP スキャン完了まで新規ファイルへのゲストアクセスを止める。",
+   "detail": "AllowExternalSharing で無効化。反映に最大60分。既存ファイルの変更には適用されない。",
+   "tokens": [
+    "MarkNewFilesSensitiveByDefault",
+    "BlockExternalSharing",
+    "60 minutes"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sensitive-by-default",
+   "msDate": "2025-02-24",
+   "evidence": "It might take up to 60 minutes for this new setting"
+  },
+  {
+   "id": "SHR-044",
+   "area": "ゲストと有効期限",
+   "topic": "機密既定時は DLP 対象外も遮断",
+   "value": "この機能を有効にすると DLP ポリシーで確認されない場所のコンテンツは外部からアクセスできない。",
+   "detail": "DLP 対象外の場所も共有させたい場合は、何もしない content contains ルールを最上位に置く方法が記載されている。",
+   "tokens": [
+    "content contains"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sensitive-by-default",
+   "msDate": "2025-02-24",
+   "evidence": "any content that isn't explicitly checked in a DLP policy"
+  },
+  {
+   "id": "SHR-045",
+   "area": "ドメイン・グループ制限",
+   "topic": "組織のドメイン制限の上限",
+   "value": "組織の許可/ブロックドメインは最大5,000件、domain.com 形式でワイルドカード不可。",
+   "detail": "Allow only specific domains (許可リスト) か Block specific domains (ブロックリスト) を選ぶ。",
+   "tokens": [
+    "5,000",
+    "Wildcards"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-domains-sharing",
+   "msDate": "2026-05-07",
+   "evidence": "List the domains (maximum of 5,000)"
+  },
+  {
+   "id": "SHR-046",
+   "area": "ドメイン・グループ制限",
+   "topic": "サイトのドメイン制限の上限",
+   "value": "サイトレベルの許可/ブロックドメインは最大500件で、ワイルドカードは使えない。",
+   "detail": "組織に許可リストがある場合、サイトの許可リストはその部分集合でなければならず、Block specific domains は使えない。",
+   "tokens": [
+    "maximum of 500",
+    "subset"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-domains-sharing",
+   "msDate": "2026-05-07",
+   "evidence": "List the domains (maximum of 500)"
+  },
+  {
+   "id": "SHR-047",
+   "area": "ドメイン・グループ制限",
+   "topic": "ドメイン制限の優先",
+   "value": "組織とサイトのドメイン制限が衝突した場合は組織全体の構成が優先される。",
+   "detail": "組織がブロックリストならサイトは許可リスト・ブロックリストのどちらも設定できる。",
+   "tokens": [
+    "takes precedence"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-domains-sharing",
+   "msDate": "2026-05-07",
+   "evidence": "the organization-wide configuration takes precedence over the site configuration"
+  },
+  {
+   "id": "SHR-048",
+   "area": "ドメイン・グループ制限",
+   "topic": "OneDrive 等のドメイン制限",
+   "value": "個別の OneDrive やグループ接続サイトのドメイン制限は Set-SPOSite でしか設定できない。",
+   "detail": "",
+   "tokens": [
+    "Set-SPOSite"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-domains-sharing",
+   "msDate": "2026-05-07",
+   "evidence": "you must use the Set-SPOSite PowerShell cmdlet"
+  },
+  {
+   "id": "SHR-049",
+   "area": "ドメイン・グループ制限",
+   "topic": "ドメイン制限モードの値",
+   "value": "SharingDomainRestrictionMode はテナント AllowList/BlockList、サイト None/AllowList/BlockList。",
+   "detail": "リストは SharingAllowedDomainList/SharingBlockedDomainList に空白区切りで指定する。",
+   "tokens": [
+    "SharingDomainRestrictionMode",
+    "AllowList",
+    "BlockList"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+   "msDate": "2026-10-06",
+   "evidence": "None - Do not restrict sharing by domain"
+  },
+  {
+   "id": "SHR-050",
+   "area": "ドメイン・グループ制限",
+   "topic": "Entra のドメイン制限も適用",
+   "value": "Entra の許可/ブロックドメインはサイト共有に常に、ファイル共有には B2B 統合時に影響する。",
+   "detail": "",
+   "tokens": [
+    "collaboration restrictions"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "msDate": "2026-06-30",
+   "evidence": "Allowed or blocked domains in Microsoft Entra ID also affect SharePoint"
+  },
+  {
+   "id": "SHR-051",
+   "area": "ドメイン・グループ制限",
+   "topic": "外部共有できるグループ",
+   "value": "外部共有を特定セキュリティグループのメンバーだけに制限でき、指定できるグループは最大12個。",
+   "detail": "各グループの Can share with は Authenticated guests only (既定) か Anyone を選ぶ。メンバーは Entra のゲスト招待設定で招待が許可されている必要がある。",
+   "tokens": [
+    "up to 12",
+    "Authenticated guests only"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-security-groups",
+   "msDate": "2026-05-07",
+   "evidence": "select the security groups you want to use (up to 12)"
+  },
+  {
+   "id": "SHR-052",
+   "area": "Entra B2B 統合",
+   "topic": "2つの外部共有モデル",
+   "value": "外部共有には SharePoint external authentication と Microsoft Entra B2B 統合の2モデルがある。",
+   "detail": "B2B 統合なしのファイル/フォルダー共有ではゲストアカウントは作成されず、サイト共有は常に B2B を使う。",
+   "tokens": [
+    "SharePoint external authentication"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "msDate": "2026-06-30",
+   "evidence": "Microsoft Entra B2B always used"
+  },
+  {
+   "id": "SHR-053",
+   "area": "Entra B2B 統合",
+   "topic": "B2B 統合の強制有効化",
+   "value": "2026年5〜7月に商用テナントで新規外部共有の Entra B2B 統合が有効化され無効化不可。",
+   "detail": "EnableAzureADB2BIntegration 設定はこれらのテナントの共有動作を制御しなくなった。",
+   "tokens": [
+    "EnableAzureADB2BIntegration",
+    "May and July 2026"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-azureb2b-integration",
+   "msDate": "2026-09-18",
+   "evidence": "the integration can't be disabled"
+  },
+  {
+   "id": "SHR-054",
+   "area": "Entra B2B 統合",
+   "topic": "SharePoint OTP の廃止",
+   "value": "2026年10月に商用テナントの SharePoint Online ワンタイムパスコード認証が廃止される。",
+   "detail": "Microsoft Entra B2B のメール ワンタイムパスコードは引き続きサポートされる。オプトアウトや時期選択、サイト単位の適用はできない。",
+   "tokens": [
+    "October 2026",
+    "one-time passcode"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/faqs-odspintegrationwithentrab2b",
+   "msDate": "2026-09-18",
+   "evidence": "will be retired for commercial tenants during October 2026"
+  },
+  {
+   "id": "SHR-055",
+   "area": "Entra B2B 統合",
+   "topic": "OTP 廃止後の既存リンク",
+   "value": "廃止後、一致する Entra B2B ゲストアカウントがない外部ユーザーは既存の Specific people リンクでアクセス拒否になる。",
+   "detail": "管理者がゲストを作成するか、1件以上のファイル/フォルダー/サイトを共有し直せば復旧する。全項目の再共有は不要。",
+   "tokens": [
+    "access denied",
+    "Specific people"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/faqs-odspintegrationwithentrab2b",
+   "msDate": "2026-09-18",
+   "evidence": "receive access denied on previously shared Specific people links"
+  },
+  {
+   "id": "SHR-056",
+   "area": "Entra B2B 統合",
+   "topic": "OTP 廃止と Anyone リンク",
+   "value": "SharePoint OTP の廃止と B2B 利用は Anyone リンクには影響しない。",
+   "detail": "",
+   "tokens": [
+    "Anyone/Anonymous"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/faqs-odspintegrationwithentrab2b",
+   "msDate": "2026-09-18",
+   "evidence": "does not impact Anyone/Anonymous links"
+  },
+  {
+   "id": "SHR-057",
+   "area": "Entra B2B 統合",
+   "topic": "影響ゲストの洗い出し",
+   "value": "サイトの外部共有レポートの User E-mail 列で B2B ゲストアカウント未作成のゲストを確認できる。",
+   "detail": "監査ログや Microsoft Graph Data Connect のサイト共有レポートでも影響を評価できる。",
+   "tokens": [
+    "User E-mail"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/faqs-odspintegrationwithentrab2b",
+   "msDate": "2026-09-18",
+   "evidence": "Refer to the \"User E-mail\" column."
+  },
+  {
+   "id": "SHR-058",
+   "area": "Entra B2B 統合",
+   "topic": "Entra 設定が優先",
+   "value": "Entra の組織関係の設定が SharePoint/OneDrive より制限的な場合は Entra の設定が優先される。",
+   "detail": "Members can invite や Guests can invite などの設定が対象。",
+   "tokens": [
+    "Members can invite",
+    "Guests can invite"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-azureb2b-integration",
+   "msDate": "2026-09-18",
+   "evidence": "the Microsoft Entra setting prevails"
+  },
+  {
+   "id": "SHR-059",
+   "area": "Entra B2B 統合",
+   "topic": "統合で共有設定は変わらない",
+   "value": "B2B 統合を有効にしても共有設定は変わらず、外部共有オフのサイトはオフのまま。",
+   "detail": "新規テナントでは B2B のワンタイムパスコード統合が既定で有効。",
+   "tokens": [
+    "doesn't change your sharing settings"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-azureb2b-integration",
+   "msDate": "2026-09-18",
+   "evidence": "Enabling this integration doesn't change your sharing settings."
+  },
+  {
+   "id": "SHR-060",
+   "area": "Entra B2B 統合",
+   "topic": "レガシー招待の無効化",
+   "value": "2024年6月以降、レガシーの SharePoint Invitation Manager の招待ではアクセスが付与されない。",
+   "detail": "ユーザーは文書を共有し直して有効な招待を生成する必要がある。",
+   "tokens": [
+    "June 2024",
+    "Invitation Manager"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview",
+   "msDate": "2026-05-07",
+   "evidence": "As of June 2024, invitations sent through the legacy SharePoint Invitation Manager"
+  },
+  {
+   "id": "SHR-061",
+   "area": "Entra B2B 統合",
+   "topic": "共有チャネルは B2B 直接接続",
+   "value": "Teams の共有チャネルはゲストアカウントでなく Azure B2B direct connect を使う。",
+   "detail": "共有チャネルに外部の人を招待するには外部共有の有効化が必要。",
+   "tokens": [
+    "direct connect"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions",
+   "msDate": "2024-10-09",
+   "evidence": "Azure B2B direct connect"
+  },
+  {
+   "id": "SHR-062",
+   "area": "権限レベル",
+   "topic": "既定の権限レベル",
+   "value": "既定の権限レベルは Full Control、Design、Edit、Contribute、Read、Limited Access、Approve、Manage Hierarchy、Restricted Read、View Only など。",
+   "detail": "Web-Only Limited Access は Limited Access の変形で web オブジェクトだけにアクセスを許す。",
+   "tokens": [
+    "Manage Hierarchy",
+    "Restricted Read",
+    "View Only"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/understanding-permission-levels",
+   "msDate": "2025-04-30",
+   "evidence": "Web-Only Limited Access is a variant of the Limited Access"
+  },
+  {
+   "id": "SHR-063",
+   "area": "権限レベル",
+   "topic": "変更できない権限レベル",
+   "value": "Full Control と Limited Access は変更も削除もできず、その他の既定レベルは変更できる。",
+   "detail": "既定の権限レベルを変更・削除しないことが推奨されている。",
+   "tokens": [
+    "Full Control",
+    "Limited Access"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/how-to-create-and-edit-permission-levels",
+   "msDate": "2026-05-07",
+   "evidence": "You can't change the Full Control and Limited Access default permission levels."
+  },
+  {
+   "id": "SHR-064",
+   "area": "権限レベル",
+   "topic": "Edit と Contribute の差",
+   "value": "Edit はリストの追加・編集・削除ができ、Contribute はリストアイテムと文書の閲覧・追加・更新・削除まで。",
+   "detail": "既定で Members グループが Edit を持つ。",
+   "tokens": [
+    "Contribute",
+    "Edit"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/understanding-permission-levels",
+   "msDate": "2025-04-30",
+   "evidence": "Add, edit, and delete lists; view, add, update, and delete list items"
+  },
+  {
+   "id": "SHR-065",
+   "area": "権限レベル",
+   "topic": "Limited Access の仕組み",
+   "value": "Limited Access は直接割り当てできず、単一項目へ権限を付けると親の場所に自動付与される。",
+   "detail": "UI を正しく表示するためのもので、他のコンテンツへの追加権限は与えない。",
+   "tokens": [
+    "Limited Access"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/understanding-permission-levels",
+   "msDate": "2025-04-30",
+   "evidence": "You can't assign Limited Access permissions directly to a user or group."
+  },
+  {
+   "id": "SHR-066",
+   "area": "権限レベル",
+   "topic": "View Only の動作",
+   "value": "View Only はサーバー側ハンドラーのある文書をブラウザーで表示できるがダウンロードはできない。",
+   "detail": "ハンドラーのない動画や .png などのファイルはダウンロードできる。",
+   "tokens": [
+    "View Only",
+    "server-side file handler"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/understanding-permission-levels",
+   "msDate": "2025-04-30",
+   "evidence": "can be viewed in the browser but not downloaded"
+  },
+  {
+   "id": "SHR-067",
+   "area": "権限レベル",
+   "topic": "権限レベル作成に必要な権限",
+   "value": "権限レベルの作成・変更には Manage Permissions を含むグループに属する必要がある。",
+   "detail": "既定では Owners グループのメンバーとサイトコレクション管理者が持つ。",
+   "tokens": [
+    "Manage Permissions"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/how-to-create-and-edit-permission-levels",
+   "msDate": "2026-05-07",
+   "evidence": "includes the permission to Manage Permissions"
+  },
+  {
+   "id": "SHR-068",
+   "area": "権限レベル",
+   "topic": "Remote Interfaces 必須",
+   "value": "Use Remote Interfaces を外した権限レベルではモダンページが Access Denied になる。",
+   "detail": "モダン UX はクライアント側レンダリングのため全ユーザーにこの権限が必要。",
+   "tokens": [
+    "Use Remote Interfaces",
+    "Access Denied"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/how-to-create-and-edit-permission-levels",
+   "msDate": "2026-05-07",
+   "evidence": "requires that all users have the \"Use Remote Interfaces\" permission"
+  },
+  {
+   "id": "SHR-069",
+   "area": "権限レベル",
+   "topic": "複数レベル割当は和集合",
+   "value": "グループに複数の権限レベルを割り当てると、各レベルの権限の和集合になる。",
+   "detail": "",
+   "tokens": [
+    "union"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/customize-sharepoint-site-permissions",
+   "msDate": "2026-05-07",
+   "evidence": "the union of the individual permissions in the different levels"
+  },
+  {
+   "id": "SHR-070",
+   "area": "SharePoint グループ",
+   "topic": "チームサイトの既定グループ",
+   "value": "チームサイトでは Owners (Full Control)、Members (Edit)、Visitors (Read) が作られる。",
+   "detail": "Approvers・Designers・Hierarchy Managers などはチームサイトには適用されない。",
+   "tokens": [
+    "Owners",
+    "Members",
+    "Visitors"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/default-sharepoint-groups",
+   "msDate": "2026-05-07",
+   "evidence": "<site name> Owners"
+  },
+  {
+   "id": "SHR-071",
+   "area": "SharePoint グループ",
+   "topic": "グループ接続サイトの権限",
+   "value": "Microsoft 365 グループ接続チームサイトの Owners/Members/Visitors の権限は変更できない。",
+   "detail": "",
+   "tokens": [
+    "connected to a Microsoft 365 group"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/customize-sharepoint-site-permissions",
+   "msDate": "2026-05-07",
+   "evidence": "You can't modify permissions for the default SharePoint groups"
+  },
+  {
+   "id": "SHR-072",
+   "area": "SharePoint グループ",
+   "topic": "既定グループを削除しない",
+   "value": "既定の SharePoint グループを削除するとシステムが不安定になる可能性がある。",
+   "detail": "作成して不要になったグループだけを削除する。",
+   "tokens": [
+    "unstable"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/customize-sharepoint-site-permissions",
+   "msDate": "2026-05-07",
+   "evidence": "Deleting default SharePoint groups can make the system unstable."
+  },
+  {
+   "id": "SHR-073",
+   "area": "SharePoint グループ",
+   "topic": "外部以外の全員グループ",
+   "value": "組織に追加された全ユーザーは自動で Everyone except external users のメンバーになる。",
+   "detail": "パブリックのグループ接続チームサイトでは既定で Edit。プライベートでは手動追加できる。",
+   "tokens": [
+    "Everyone except external users"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/default-sharepoint-groups",
+   "msDate": "2026-05-07",
+   "evidence": "has a default permission level of \"Edit.\""
+  },
+  {
+   "id": "SHR-074",
+   "area": "SharePoint グループ",
+   "topic": "会社管理者グループ",
+   "value": "Company Administrator はグローバル管理者全員を含み、ルートサイトはこれを主管理者として作成される。",
+   "detail": "",
+   "tokens": [
+    "Company Administrator"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/default-sharepoint-groups",
+   "msDate": "2026-05-07",
+   "evidence": "The root site for your organization is created with \"Company Administrator\""
+  },
+  {
+   "id": "SHR-075",
+   "area": "SharePoint グループ",
+   "topic": "サイト管理者",
+   "value": "サイトは複数のサイト管理者を持てるが主管理者は1人必要で、サイト全体をフルコントロールし監査できる。",
+   "detail": "Site Collection Administrators リンクは SharePoint Administrator 以上にだけ表示される。",
+   "tokens": [
+    "primary administrator"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/default-sharepoint-groups",
+   "msDate": "2026-05-07",
+   "evidence": "it must have one primary administrator"
+  },
+  {
+   "id": "SHR-076",
+   "area": "SharePoint グループ",
+   "topic": "M365 グループに閲覧専用なし",
+   "value": "Microsoft 365 グループには閲覧専用アクセスがないため、閲覧者はサイトの Visitors グループに直接追加する。",
+   "detail": "チャネルサイトの権限は Teams で管理し SharePoint 側は読み取り専用表示になる。",
+   "tokens": [
+    "view-only access"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions",
+   "msDate": "2024-10-09",
+   "evidence": "Microsoft 365 groups don't have view-only access"
+  },
+  {
+   "id": "SHR-077",
+   "area": "継承と権限スコープ",
+   "topic": "継承の基本",
+   "value": "既定では下位サイト・リスト・ライブラリ・フォルダー・項目は親から権限を継承する。",
+   "detail": "継承を切ると子は親の権限のコピーから始まり、いつでも継承を再開できる。",
+   "tokens": [
+    "inheritance"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/what-is-permissions-inheritance",
+   "msDate": "2026-05-07",
+   "evidence": "the child starts with a copy of the parent's permissions"
+  },
+  {
+   "id": "SHR-078",
+   "area": "継承と権限スコープ",
+   "topic": "共有で継承が切れる",
+   "value": "アクセス権のない人へ文書を共有すると、SharePoint は自動的にその文書の継承を止める。",
+   "detail": "",
+   "tokens": [
+    "automatically stops inheritance"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/understanding-permission-levels",
+   "msDate": "2025-04-30",
+   "evidence": "SharePoint automatically stops inheritance on the document"
+  },
+  {
+   "id": "SHR-079",
+   "area": "継承と権限スコープ",
+   "topic": "共有の一回限り押し下げ",
+   "value": "継承が切れた子を含む項目で共有/共有停止すると、その追加/削除は子にも1回だけ反映される。",
+   "detail": "直接権限と共有リンクの両方に適用される。",
+   "tokens": [
+    "one-time push down"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/what-is-permissions-inheritance",
+   "msDate": "2026-05-07",
+   "evidence": "a one-time push down of that permission addition or removal"
+  },
+  {
+   "id": "SHR-080",
+   "area": "継承と権限スコープ",
+   "topic": "一意の ACL の上限",
+   "value": "ドキュメントライブラリ内の一意な ACL は最大50,000で、性能のため5,000未満が推奨。",
+   "detail": "ACE が10未満なら5,000を超えても問題ない場合がある。",
+   "tokens": [
+    "50,000",
+    "5,000"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-permission-scope",
+   "msDate": "2025-02-11",
+   "evidence": "You can have up to 50,000 unique ACLs within a document library"
+  },
+  {
+   "id": "SHR-081",
+   "area": "継承と権限スコープ",
+   "topic": "継承を切れるフォルダー",
+   "value": "フォルダーは項目数が100,000以下の場合だけ継承を切れる。",
+   "detail": "超えてから一意に共有することはできないため、大きくなる前に共有する。",
+   "tokens": [
+    "100,000"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-permission-scope",
+   "msDate": "2025-02-11",
+   "evidence": "break its inheritance if it has 100,000 or fewer items"
+  },
+  {
+   "id": "SHR-082",
+   "area": "継承と権限スコープ",
+   "topic": "個別共有はスコープを消費",
+   "value": "ファイルを個別に共有するたびにスコープが増え、後で同じフォルダーへ移動しても自動では整理されない。",
+   "detail": "フォルダーを共有してからファイルを移すと追加スコープは1つで済む。",
+   "tokens": [
+    "scope count"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-permission-scope",
+   "msDate": "2025-02-11",
+   "evidence": "the system doesn't \"clean up\" these permissions on your behalf"
+  },
+  {
+   "id": "SHR-083",
+   "area": "通知・レポート・エラー",
+   "topic": "共有レポートの内容",
+   "value": "サイトや OneDrive の全ファイル・ユーザー・権限・リンクを CSV で出力でき、実行はサイト管理者が行う。",
+   "detail": "完了時にリンク付きメールが届く。Anyone リンクとクリックされていないリンクは含まれない。",
+   "tokens": [
+    "CSV",
+    "Run report"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharing-reports",
+   "msDate": "2026-05-07",
+   "evidence": "You must be a site admin to run the report"
+  },
+  {
+   "id": "SHR-084",
+   "area": "通知・レポート・エラー",
+   "topic": "共有レポートの列",
+   "value": "CSV 列は Resource Path・Item Type・Permission・User Name・User E-mail・Link Type など。",
+   "detail": "Link Type は Anonymous、Organization、Specific People。",
+   "tokens": [
+    "Resource Path",
+    "AccessViaLinkID"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharing-reports",
+   "msDate": "2026-05-07",
+   "evidence": "The type of link (Anonymous, Organization, Specific People)"
+  },
+  {
+   "id": "SHR-085",
+   "area": "通知・レポート・エラー",
+   "topic": "OneDrive 通知",
+   "value": "OneDrive/SharePoint のファイル活動通知は既定でオンで、管理者は全ユーザー分をオフにできる。",
+   "detail": "Set-SPOTenant -NotificationsInOneDriveForBusinessEnabled で制御できる。",
+   "tokens": [
+    "NotificationsInOneDriveForBusinessEnabled"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-on-external-sharing-notifications",
+   "msDate": "2026-04-07",
+   "evidence": "By default, users receive notifications about file activity"
+  },
+  {
+   "id": "SHR-086",
+   "area": "通知・レポート・エラー",
+   "topic": "所有者へのメール通知",
+   "value": "再共有時と Anyone リンク作成/変更時に OneDrive 所有者へメール通知する設定がある。",
+   "detail": "NotifyOwnersWhenItemsReshared と OwnerAnonymousNotification で制御。招待受諾通知は新しい共有体験では機能しない。",
+   "tokens": [
+    "NotifyOwnersWhenItemsReshared",
+    "OwnerAnonymousNotification"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-on-external-sharing-notifications",
+   "msDate": "2026-04-07",
+   "evidence": "This setting no longer works for the new sharing experience"
+  },
+  {
+   "id": "SHR-087",
+   "area": "通知・レポート・エラー",
+   "topic": "OSE201/OSE207 エラー",
+   "value": "OSE201 は全サイトで外部共有がオフ、OSE207 は OneDrive の外部共有がオフを示す。",
+   "detail": "組織の Sharing で Anyone か New and existing guests を選ぶ。",
+   "tokens": [
+    "OSE201",
+    "OSE207"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-onedrive-error-message",
+   "msDate": "2026-05-07",
+   "evidence": "Error OSE201 indicates that external sharing is turned off"
+  },
+  {
+   "id": "SHR-088",
+   "area": "通知・レポート・エラー",
+   "topic": "OSE202/204/205/208",
+   "value": "OSE202/205/208 は既存ゲストのみ共有可、OSE204 はサイトの共有がオフを示す。",
+   "detail": "",
+   "tokens": [
+    "OSE202",
+    "OSE204",
+    "OSE205",
+    "OSE208"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-onedrive-error-message",
+   "msDate": "2026-05-07",
+   "evidence": "Error OSE204 indicates sharing is turned off for the site"
+  },
+  {
+   "id": "SHR-089",
+   "area": "通知・レポート・エラー",
+   "topic": "OSE303/OSE304",
+   "value": "OSE303/304 は共有者が外部共有を許可されたセキュリティグループのメンバーでないことを示す。",
+   "detail": "OSE303 は Anyone リンクを含む、OSE304 は認証ゲストとの共有の場合。",
+   "tokens": [
+    "OSE303",
+    "OSE304"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-onedrive-error-message",
+   "msDate": "2026-05-07",
+   "evidence": "isn't a member of the security groups that are allowed"
+  },
+  {
+   "id": "SHR-090",
+   "area": "通知・レポート・エラー",
+   "topic": "OSE401〜404",
+   "value": "OSE401/402 は組織、OSE403/404 はサイトのドメイン許可/ブロックで拒否されたことを示す。",
+   "detail": "",
+   "tokens": [
+    "OSE401",
+    "OSE402",
+    "OSE403",
+    "OSE404"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-onedrive-error-message",
+   "msDate": "2026-05-07",
+   "evidence": "Error OSE402 indicates your organization-level setting blocks sharing"
+  }
+ ],
+ "ops": [
+  {
+   "id": "SHR-OPS-01",
+   "task": "組織の外部共有レベル変更",
+   "when": "初期設定",
+   "ui": "Policies > Sharing",
+   "ps": "Set-SPOTenant -SharingCapability ExternalUserSharingOnly -OneDriveSharingCapability ExternalUserSharingOnly",
+   "steps": [
+    "SharePoint 管理センターで Policies を展開し Sharing を選ぶ",
+    "External sharing で SharePoint と OneDrive の共有レベルを選ぶ (OneDrive は SharePoint 以下)",
+    "More external sharing settings を展開し必要な項目を選ぶ",
+    "Save を選ぶ"
+   ],
+   "notes": "値は Disabled/ExistingExternalUserSharingOnly/ExternalUserSharingOnly/ExternalUserAndGuestSharing(既定)。制限後ゲストは通常1時間以内にアクセス喪失。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "msDate": "2026-06-30"
+  },
+  {
+   "id": "SHR-OPS-02",
+   "task": "サイトの外部共有変更",
+   "when": "随時",
+   "ui": "Active sites > Settings > More sharing settings",
+   "ps": "Set-SPOSite -Identity https://contoso.sharepoint.com/sites/site1 -SharingCapability ExternalUserSharingOnly",
+   "steps": [
+    "SharePoint 管理センターの Active sites を開く",
+    "サイトを選び Settings タブで More sharing settings を選ぶ",
+    "外部共有の選択肢を選ぶ (組織の設定以下のみ)",
+    "必要ならドメイン制限・ゲスト期限・既定リンクの Same as organization-level setting を外して設定",
+    "Save を選ぶ"
+   ],
+   "notes": "少なくとも SharePoint Administrator が必要でサイト所有者は変更できない。チャネルサイトは Channel sites 列のリンクから選ぶ。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-external-sharing-site",
+   "msDate": "2026-05-07"
+  },
+  {
+   "id": "SHR-OPS-03",
+   "task": "既定の共有リンク設定",
+   "when": "初期設定",
+   "ui": "Active sites > Sharing > Default sharing link type",
+   "ps": "Set-SPOSite -Identity https://contoso.sharepoint.com/sites/site1 -DefaultSharingLinkType Direct -DefaultLinkPermission View",
+   "steps": [
+    "Active sites でサイトを選ぶ",
+    "コマンドバーの Sharing を選ぶ",
+    "Default sharing link type の Same as organization-level setting を外す",
+    "リンク種別を選び Save",
+    "Default link permission も同様に外して View/Edit を選び Save"
+   ],
+   "notes": "組織既定は Set-SPOTenant -DefaultSharingLinkType (None/Direct/Internal/AnonymousAccess)。チャネルサイトは Set-SPOSite でしか変えられない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-default-sharing-link",
+   "msDate": "2026-06-30"
+  },
+  {
+   "id": "SHR-OPS-04",
+   "task": "Anyone リンク期限と権限",
+   "when": "初期設定",
+   "ui": "Policies > Sharing > Advanced settings for \"Anyone\" links",
+   "ps": "Set-SPOTenant -RequireAnonymousLinksExpireInDays 30 -FileAnonymousLinkType View -FolderAnonymousLinkType View",
+   "steps": [
+    "Policies > Sharing を開く",
+    "External sharing が Anyone であることを確認する",
+    "Advanced settings for \"Anyone\" links でリンクの期限必須と最大日数を設定する",
+    "Link permissions で View のみなどに制限する",
+    "Save を選ぶ"
+   ],
+   "notes": "期限は 0〜730 日 (0 で解除)。期限を短くすると既存リンクも短縮される。ファイル要求には View, edit, and upload が必要。",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "msDate": "2026-09-23"
+  },
+  {
+   "id": "SHR-OPS-05",
+   "task": "ゲストアクセスの有効期限設定",
+   "when": "初期設定",
+   "ui": "Policies > Sharing > More external sharing settings",
+   "ps": "Set-SPOTenant -ExternalUserExpirationRequired $true -ExternalUserExpireInDays 90",
+   "steps": [
+    "Policies > Sharing を開く",
+    "More external sharing settings を展開する",
+    "Guest access to a site or OneDrive will expire automatically after this many days をオンにし日数を入れる",
+    "Save を選ぶ",
+    "サイト単位で変える場合は Active sites の共有設定で上書きする"
+   ],
+   "notes": "日数は 30〜730。サイトの上書きは Set-SPOSite -OverrideTenantExternalUserExpirationPolicy $true -ExternalUserExpirationInDays。",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "msDate": "2026-09-23"
+  },
+  {
+   "id": "SHR-OPS-06",
+   "task": "確認コード再認証日数設定",
+   "when": "初期設定",
+   "ui": "Policies > Sharing > More external sharing settings",
+   "ps": "Set-SPOTenant -EmailAttestationRequired $true -EmailAttestationReAuthDays 30",
+   "steps": [
+    "Policies > Sharing を開く",
+    "More external sharing settings を展開する",
+    "People who use a verification code must reauthenticate after this many days をオンにし日数を入れる",
+    "Save を選ぶ"
+   ],
+   "notes": "日数は 1〜365。Azure B2B collaboration が有効な場合は Entra の設定が代わりに使われる。",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "msDate": "2026-09-23"
+  },
+  {
+   "id": "SHR-OPS-07",
+   "task": "ドメインで外部共有を制限",
+   "when": "初期設定",
+   "ui": "Policies > Sharing > More external sharing settings > Limit external sharing by domain",
+   "ps": "Set-SPOTenant -SharingDomainRestrictionMode \"AllowList\" -SharingAllowedDomainList \"contoso.com fabrikam.com\"",
+   "steps": [
+    "Sharing ページで Limit external sharing by domain をオンにし Add domains を選ぶ",
+    "Allow only specific domains か Block specific domains を選ぶ",
+    "domain.com 形式で1行1ドメイン入力する (組織最大5,000・ワイルドカード不可)",
+    "Save を選ぶ",
+    "サイト単位は Active sites の More sharing settings で設定 (最大500)"
+   ],
+   "notes": "組織とサイトが衝突すると組織が優先。OneDrive・グループ接続サイトは Set-SPOSite で設定する。Entra の許可/拒否リストも影響する。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-domains-sharing",
+   "msDate": "2026-05-07"
+  },
+  {
+   "id": "SHR-OPS-08",
+   "task": "外部共有をグループで限定",
+   "when": "初期設定",
+   "ui": "Policies > Sharing > More external sharing settings",
+   "ps": "",
+   "steps": [
+    "Sharing ページで More external sharing settings を展開する",
+    "Allow only users in specific security groups to share externally を選び Manage security groups を選ぶ",
+    "セキュリティグループを検索して追加する (最大12)",
+    "Can share with で Authenticated guests only か Anyone を選ぶ",
+    "Save を選ぶ"
+   ],
+   "notes": "メンバーは Entra のゲスト招待設定で招待が許可されている必要がある。有効にするとファイル要求は使えない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-security-groups",
+   "msDate": "2026-05-07"
+  },
+  {
+   "id": "SHR-OPS-09",
+   "task": "サイトの共有レポート確認",
+   "when": "月次",
+   "ui": "Site usage > Shared with external users > Run report",
+   "ps": "",
+   "steps": [
+    "対象サイトを開く",
+    "Settings メニューで Site usage を選ぶ",
+    "Shared with external users の Run report を選ぶ",
+    "保存場所を選んで Save し、完了メールのリンクから CSV を開く"
+   ],
+   "notes": "サイト管理者が実行する。Anyone リンクとクリックされていないリンクは含まれない。メンバーに見せたくない場合は所有者限定フォルダーに保存する。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharing-reports",
+   "msDate": "2026-05-07"
+  },
+  {
+   "id": "SHR-OPS-10",
+   "task": "SharePoint OTP 廃止への対応",
+   "when": "随時",
+   "ui": "Site usage > Shared with external users > Run report",
+   "ps": "",
+   "steps": [
+    "サイトの外部共有レポートを実行する",
+    "User E-mail 列で B2B ゲストアカウント未作成のゲストを確認する",
+    "該当ゲストを Entra B2B で事前作成するか、1件以上を共有し直す",
+    "監査ログでも影響を確認する"
+   ],
+   "notes": "2026年10月に商用テナントで SharePoint OTP が廃止。オプトアウト・時期選択・サイト単位適用は不可。Anyone リンクは影響なし。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/faqs-odspintegrationwithentrab2b",
+   "msDate": "2026-09-18"
+  },
+  {
+   "id": "SHR-OPS-11",
+   "task": "ゲストの削除",
+   "when": "随時",
+   "ui": "Users > Guest users",
+   "ps": "Remove-SPOUser -Site https://fabrikam.sharepoint.com/sites/sc1 -LoginName jondoe@fabrikam.com",
+   "steps": [
+    "Microsoft 365 管理センターで Users > Guest users を開く",
+    "ユーザーを選び Delete a user を選ぶ",
+    "訪問したサイトごとに UserInfo リストから削除する (people.aspx か Remove-SPOUser)",
+    "必要ならブラウザー履歴・Cookie を消去する"
+   ],
+   "notes": "削除しても UserInfo リストには残る。people.aspx 方式はサイトを閲覧した人だけ表示される。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/remove-users",
+   "msDate": "2025-05-29"
+  },
+  {
+   "id": "SHR-OPS-12",
+   "task": "権限レベルの作成",
+   "when": "随時",
+   "ui": "Site permissions > Advanced permissions settings > Permission Levels",
+   "ps": "",
+   "steps": [
+    "サイトコレクションのトップレベルサイトで Settings > Site permissions > Advanced permissions settings を開く",
+    "Permissions タブの Permission Levels を選ぶ",
+    "Add a Permission Level か既存レベルの Copy Permission Level を選ぶ",
+    "名前・説明と含める権限を選び Create",
+    "作成したレベルを SharePoint グループに割り当てる"
+   ],
+   "notes": "Manage Permissions が必要。Use Remote Interfaces を外すとモダンページが Access Denied になる。Full Control と Limited Access は変更不可。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/how-to-create-and-edit-permission-levels",
+   "msDate": "2026-05-07"
+  },
+  {
+   "id": "SHR-OPS-13",
+   "task": "継承の中断と権限付与",
+   "when": "随時",
+   "ui": "Site permissions > Advanced Permissions Settings",
+   "ps": "",
+   "steps": [
+    "対象の親で継承を止める (子は親の権限のコピーで始まる)",
+    "不要なグループや権限を削除し、必要なグループを Grant Permissions で付与する",
+    "機密情報は1か所にまとめ継承中断を最小限にする",
+    "不要になったらいつでも継承を再開できる"
+   ],
+   "notes": "ページは継承を切らずに組み込みグループと共有リンクを使うよう推奨。ライブラリの一意 ACL は最大50,000・推奨5,000未満。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/what-is-permissions-inheritance",
+   "msDate": "2026-05-07"
+  },
+  {
+   "id": "SHR-OPS-14",
+   "task": "新規ファイルを機密既定に",
+   "when": "初期設定",
+   "ui": "",
+   "ps": "Set-SPOTenant -MarkNewFilesSensitiveByDefault BlockExternalSharing",
+   "steps": [
+    "最新の SharePoint Online Management Shell を入れる",
+    "SharePoint Administrator 以上で接続する",
+    "Set-SPOTenant -MarkNewFilesSensitiveByDefault BlockExternalSharing を実行する",
+    "無効化は AllowExternalSharing を指定する"
+   ],
+   "notes": "反映に最大60分。DLP ポリシーで確認されない場所のコンテンツは外部アクセスできなくなる。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sensitive-by-default",
+   "msDate": "2025-02-24"
+  },
+  {
+   "id": "SHR-OPS-15",
+   "task": "共有エラーの解消",
+   "when": "障害時",
+   "ui": "Policies > Sharing / Active sites > Sharing",
+   "ps": "",
+   "steps": [
+    "エラーコード (OSE201 など) を確認する",
+    "OSE2xx は組織とサイト/OneDrive の共有レベルを Anyone か New and existing guests にする",
+    "OSE3xx は共有者を許可セキュリティグループに追加するか制限を外す",
+    "OSE4xx は許可/ブロックドメインの一覧を修正する",
+    "再度共有を試す"
+   ],
+   "notes": "設定変更は組織で許可する外部共有の種類を変えるため、業務上の理由で設定されていないか確認する。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-onedrive-error-message",
+   "msDate": "2026-05-07"
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview",
+   "title": "Overview of external sharing in SharePoint and OneDrive in Microsoft 365",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off",
+   "title": "Manage sharing settings for SharePoint and OneDrive in Microsoft 365",
+   "msDate": "2026-06-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-external-sharing-site",
+   "title": "Change the sharing settings for a site",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/user-external-sharing-settings",
+   "title": "Change the external sharing setting for a user's OneDrive",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/shareable-links-anyone-specific-people-organization",
+   "title": "How shareable links work in OneDrive and SharePoint in Microsoft 365",
+   "msDate": "2026-08-12"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-default-sharing-link",
+   "title": "Change the default sharing link for a site",
+   "msDate": "2026-06-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/turn-on-external-sharing-notifications",
+   "title": "Turn on OneDrive file activity notifications",
+   "msDate": "2026-04-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/enable-file-requests",
+   "title": "Enable File Requests in SharePoint or OneDrive",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/deploy-file-collaboration",
+   "title": "Plan and deploy a file collaboration environment - SharePoint",
+   "msDate": "2025-01-22"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-azureb2b-integration",
+   "title": "Microsoft Entra B2B integration for SharePoint & OneDrive",
+   "msDate": "2026-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/faqs-odspintegrationwithentrab2b",
+   "title": "Frequently Asked Questions: Improvements to external sharing in OneDrive and SharePoint",
+   "msDate": "2026-09-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-domains-sharing",
+   "title": "Domain restrictions when sharing SharePoint & OneDrive content",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-security-groups",
+   "title": "Allow only members in specific security groups to share SharePoint and OneDrive files and folders externally",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharing-reports",
+   "title": "Report on file and folder sharing in a SharePoint site",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-b2b-extranet",
+   "title": "Use SharePoint as a business-to-business (B2B) extranet solution",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/customize-sharepoint-site-permissions",
+   "title": "Customize SharePoint site permissions",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/what-is-permissions-inheritance",
+   "title": "What is permissions inheritance?",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/understanding-permission-levels",
+   "title": "Understanding permission levels in SharePoint",
+   "msDate": "2025-04-30"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/how-to-create-and-edit-permission-levels",
+   "title": "How to create and edit permission levels",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/default-sharepoint-groups",
+   "title": "Default SharePoint groups",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions",
+   "title": "Sharing & permissions in the SharePoint modern experience",
+   "msDate": "2024-10-09"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-permission-scope",
+   "title": "Manage Permission Scopes in SharePoint",
+   "msDate": "2025-02-11"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sensitive-by-default",
+   "title": "Prevent guest access to files while DLP rules are applied",
+   "msDate": "2025-02-24"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/remove-users",
+   "title": "Remove users from SharePoint",
+   "msDate": "2025-05-29"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-onedrive-error-message",
+   "title": "Sharing errors in SharePoint and OneDrive",
+   "msDate": "2026-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "title": "Set-SPOTenant (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-09-23"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+   "title": "Set-SPOSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-10-06"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/remove-spouser",
+   "title": "Remove-SPOUser (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2025-09-18"
+  }
+ ],
+ "unverified": [
+  "Set-SPOSite のリファレンスページは ms.date が空だったため、msDate には UPDATED_AT (2026-10-06) を入れた。Remove-SPOUser も同様 (UPDATED_AT 2025-09-18)。",
+  "管理センターの Sharing ページ (turn-external-sharing-on-or-off) にはゲスト期限・確認コード再認証・Anyone リンク期限の日数上限が書かれておらず、日数範囲は Set-SPOTenant/Set-SPOSite のパラメーター説明だけで確認した。UI 側の上限が同じかは未確認。",
+  "UI の4段階 (Anyone 等) と SharingCapability の値 (ExternalUserAndGuestSharing 等) の対応表を明記したページは無く、各値の説明文からの対応付けになる。",
+  "Anyone リンクについて shareable-links ページは「アクセスを監査できない」、deploy-file-collaboration ページ (2025-01-22) は「利用状況を追跡し取り消せる」と書いており表現が食い違う。",
+  "Set-SPOTenant の SharingCapability 説明は既定値を ExternalUserAndGuestSharing とするが、サイト種別ごとの既定 (クラシック・コミュニケーション=Only people in your organization) は change-external-sharing-site ページによる。",
+  "Set-SPOTenant の SharingDomainRestrictionMode は AllowList/BlockList のみ記載 (None の記載なし)。Set-SPOSite には None がある。",
+  "People in your organization リンクの有効期限ポリシーの設定場所・日数・パラメーター名は shareable-links ページに記載がなく未確認。",
+  "SharePoint OTP 廃止はテナントごとに 2026年10月中に自動展開とされ、各テナントの具体的な日付は確認できない。"
+ ]
+}

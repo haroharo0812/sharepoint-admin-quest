@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- 事前に Microsoft Learn で確かめた仕様 (tools/build_spec.py が data/research から作る) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Data\spec.json" LogicalName="SpQuest.spec.json" />
+  </ItemGroup>
+
+</Project>

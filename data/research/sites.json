@@ -1,0 +1,1994 @@
+{
+ "facts": [
+  {
+   "id": "SITE-001",
+   "area": "管理者ロール",
+   "topic": "SharePoint 管理者の権限",
+   "value": "SharePoint Administrator は管理センターでサイト作成・管理、サイト管理者の指定、共有設定、Microsoft 365 グループ管理ができる。",
+   "detail": "グループの作成・削除・復元、グループ所有者の変更も含む。Global Administrator はこのロールの全権限を持つ。",
+   "tokens": [
+    "SharePoint Administrator",
+    "admin center"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-admin-role",
+   "msDate": "2025-05-29",
+   "evidence": "can create and manage sites, designate site admins"
+  },
+  {
+   "id": "SITE-002",
+   "area": "管理者ロール",
+   "topic": "ロール変更の反映時間",
+   "value": "管理センターへのアクセス権が変わるロール変更は、反映までに約 1 時間かかる。",
+   "detail": "",
+   "tokens": [
+    "about an hour"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-admin-role",
+   "msDate": "2025-05-29",
+   "evidence": "it takes about an hour for the change to take effect"
+  },
+  {
+   "id": "SITE-003",
+   "area": "管理者ロール",
+   "topic": "全サイトへの自動アクセスはない",
+   "value": "Global/SharePoint 管理者は全サイトと各 OneDrive に自動アクセスできないが、自分にアクセス権を付与できる。",
+   "detail": "PowerShell で SharePoint と OneDrive を管理することもできる。",
+   "tokens": [
+    "automatic access"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-admin-role",
+   "msDate": "2025-05-29",
+   "evidence": "don't have automatic access to all sites and each user's OneDrive"
+  },
+  {
+   "id": "SITE-004",
+   "area": "管理者ロール",
+   "topic": "サイト管理者は管理ロール不要",
+   "value": "サイト管理者 (site admin) は Microsoft 365 の管理ロールを必要とせず、SharePoint 管理センターにはアクセスできない。",
+   "detail": "",
+   "tokens": [
+    "Site admins"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-admin-role",
+   "msDate": "2025-05-29",
+   "evidence": "don't have access to the SharePoint admin center"
+  },
+  {
+   "id": "SITE-005",
+   "area": "管理者ロール",
+   "topic": "API アクセスの管理に必要なロール",
+   "value": "管理センターで API access を管理するには、少なくとも Application Administrator ロールが必要。",
+   "detail": "",
+   "tokens": [
+    "API access",
+    "application administrator"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-admin-role",
+   "msDate": "2025-05-29",
+   "evidence": "you need at least a application administrator role"
+  },
+  {
+   "id": "SITE-006",
+   "area": "管理者ロール",
+   "topic": "用語ストア管理者は別ロール",
+   "value": "Term Store administrator は SharePoint 内の別ロールで、用語ストアの用語を追加・変更できる。",
+   "detail": "",
+   "tokens": [
+    "Term Store administrator"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-admin-role",
+   "msDate": "2025-05-29",
+   "evidence": "There's a separate role within SharePoint called the Term Store administrator"
+  },
+  {
+   "id": "SITE-007",
+   "area": "サイトの種類",
+   "topic": "管理センターで作れるサイト",
+   "value": "Active sites の Create から Team site (Microsoft 365 グループ接続)、Communication site、Browse more sites を選んで作成する。",
+   "detail": "Microsoft 365 管理センターの Resources > Sites > Add a site からも同じ作成パネルが開く。",
+   "tokens": [
+    "Communication site",
+    "Browse more sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-site-collection",
+   "msDate": "2026-06-24",
+   "evidence": "Select Team site (to create a Microsoft 365 group-connected team site)"
+  },
+  {
+   "id": "SITE-008",
+   "area": "サイトの種類",
+   "topic": "同名サイトがある場合の URL",
+   "value": "既定アドレスに既存サイトがあると URL は自動で変わる (例 /sites/marketing → /sites/marketing2)。",
+   "detail": "同じ URL を再利用するには既存サイトを完全削除するか、そのアドレスのリダイレクトを削除する。",
+   "tokens": [
+    "marketing2"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-site-collection",
+   "msDate": "2026-06-24",
+   "evidence": "will be offered a new URL automatically at /sites/marketing2"
+  },
+  {
+   "id": "SITE-009",
+   "area": "サイトの種類",
+   "topic": "サイトの言語は後から変更不可",
+   "value": "クラシックテンプレートでの作成時に選ぶサイトの言語は、一度設定すると変更できない。",
+   "detail": "作成後はロケールと地域の設定が正しいか確認する。Server Resource Quota は現在サイトのリソース量に影響しない。",
+   "tokens": [
+    "can't be changed",
+    "Server Resource Quota"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-site-collection",
+   "msDate": "2026-06-24",
+   "evidence": "once it's set, it can't be changed"
+  },
+  {
+   "id": "SITE-010",
+   "area": "サイトの種類",
+   "topic": "新規作成の URL パス",
+   "value": "クラシックサイト作成では URL パスとして /sites/ または /teams/ を選ぶ。",
+   "detail": "",
+   "tokens": [
+    "Web Site Address"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-site-collection",
+   "msDate": "2026-06-24",
+   "evidence": "select a domain name and a URL path"
+  },
+  {
+   "id": "SITE-011",
+   "area": "サイトの種類",
+   "topic": "サイト用テンプレート ID",
+   "value": "サイトテンプレートの WebTemplate は 64=チームサイト、1=グループ作成無効のチームサイト、68=コミュニケーションサイト、69=チャネルサイト。",
+   "detail": "Add-SPOSiteDesign の -WebTemplate に指定する値。",
+   "tokens": [
+    "WebTemplate",
+    "Channel site template"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/declarative-customization/site-design-overview",
+   "msDate": "2025-01-22",
+   "evidence": "Team site (with group creation disabled)"
+  },
+  {
+   "id": "SITE-012",
+   "area": "サイトの種類",
+   "topic": "3 つの構成要素",
+   "value": "イントラネットの構成要素はチームサイト (共同作業)、コミュニケーションサイト (発信)、ハブサイト (接続) の 3 種類。",
+   "detail": "チームサイトは既定で Microsoft 365 グループに接続し、Teams や Planner も使える。",
+   "tokens": [
+    "Team sites (collaboration)",
+    "Hub sites (connection)"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/planning-hub-sites",
+   "msDate": "2026-06-25",
+   "evidence": "Communication sites (communication)"
+  },
+  {
+   "id": "SITE-013",
+   "area": "サイトの種類",
+   "topic": "グループはチームサイトのみ",
+   "value": "Microsoft 365 グループは SharePoint のチームサイトでのみ使える。",
+   "detail": "",
+   "tokens": [
+    "Microsoft 365 groups can only be used"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/information-architecture-modern-experience",
+   "msDate": "2026-06-25",
+   "evidence": "Microsoft 365 groups can only be used on SharePoint team sites"
+  },
+  {
+   "id": "SITE-014",
+   "area": "サイトの種類",
+   "topic": "モダンではサブサイト非推奨",
+   "value": "モダン SharePoint ではサブサイトは推奨されず、話題・作業単位ごとに 1 サイトを作るフラットな構成にする。",
+   "detail": "",
+   "tokens": [
+    "subsites aren't recommended"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/information-architecture-modern-experience",
+   "msDate": "2026-06-25",
+   "evidence": "In the modern SharePoint experience, subsites aren't recommended"
+  },
+  {
+   "id": "SITE-015",
+   "area": "サイトの種類",
+   "topic": "ナビゲーションのリンク上限",
+   "value": "サイト・ハブ・グローバル・フッターの全ナビゲーションは各レベル 500 個の子リンクまでで、超えるとエラー。",
+   "detail": "",
+   "tokens": [
+    "500 child links"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/information-architecture-modern-experience",
+   "msDate": "2026-06-25",
+   "evidence": "limited to 500 child links at each level"
+  },
+  {
+   "id": "SITE-016",
+   "area": "サイトの種類",
+   "topic": "メニューは 3 階層まで",
+   "value": "カスケードメニューとメガメニューはどちらも 3 階層までのナビゲーションをサポートする。",
+   "detail": "メガメニューはオンプレミスのサイトでは使えない。",
+   "tokens": [
+    "three levels",
+    "mega menu"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/plan-navigation-modern-experience",
+   "msDate": "2026-06-25",
+   "evidence": "support up to three levels of navigation"
+  },
+  {
+   "id": "SITE-017",
+   "area": "サイト作成の制御",
+   "topic": "ユーザーの既定の作成権",
+   "value": "既定では、ユーザーはコミュニケーションサイトと Microsoft 365 グループ接続チームサイトを作成できる。",
+   "detail": "",
+   "tokens": [
+    "By default, users can create"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-creation",
+   "msDate": "2025-05-29",
+   "evidence": "By default, users can create communication sites"
+  },
+  {
+   "id": "SITE-018",
+   "area": "サイト作成の制御",
+   "topic": "作成設定とグループ作成",
+   "value": "Settings > Site creation の設定はチームや Microsoft 365 グループ (と接続サイト) の作成可否には影響しない。",
+   "detail": "グループ作成を制限するには Microsoft 365 グループの作成者管理を行う。各グループには必ずチームサイトが付く。",
+   "tokens": [
+    "Site creation",
+    "Users can create SharePoint sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-creation",
+   "msDate": "2025-05-29",
+   "evidence": "doesn't affect whether users can create teams or Microsoft 365 groups"
+  },
+  {
+   "id": "SITE-019",
+   "area": "サイト作成の制御",
+   "topic": "作成設定の対象経路",
+   "value": "Users can create SharePoint sites は SharePoint、OneDrive、PnP PowerShell、REST API からのサイト作成を制御する。",
+   "detail": "既定のタイムゾーンと新規サイトのストレージ上限もこのページで選ぶ。",
+   "tokens": [
+    "REST API",
+    "PnP PowerShell"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-creation",
+   "msDate": "2025-05-29",
+   "evidence": "the PnP PowerShell cmdlet, and the REST API"
+  },
+  {
+   "id": "SITE-020",
+   "area": "サイト作成の制御",
+   "topic": "サブサイト作成の 3 択",
+   "value": "classic settings page でサブサイト作成を「全サイトで無効」「クラシックのみ有効」「全サイトで有効」から選ぶ。",
+   "detail": "無効にするとコマンドが隠れるだけでなく URL や API からも作成できない。OneDrive でのサブサイト作成は非対応。",
+   "tokens": [
+    "Disable subsite creation for all sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-creation",
+   "msDate": "2025-05-29",
+   "evidence": "Enable subsite creation for classic sites only"
+  },
+  {
+   "id": "SITE-021",
+   "area": "サイト作成の制御",
+   "topic": "制限付きサイト作成の要件",
+   "value": "セキュリティグループ単位の制限付きサイト作成には SharePoint Advanced Management Plan 1 が必要。",
+   "detail": "GCC・GCC-High・DoD・21Vianet では利用できない。",
+   "tokens": [
+    "SharePoint Advanced Management Plan 1"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-site-creation",
+   "msDate": "2026-09-02",
+   "evidence": "Your organization needs SharePoint Advanced Management Plan 1"
+  },
+  {
+   "id": "SITE-022",
+   "area": "サイト作成の制御",
+   "topic": "拒否モードと許可モード",
+   "value": "制限付きサイト作成は deny (指定グループは作成不可) と allow (指定グループのみ作成可) の 2 モードで、有効化時の既定は deny。",
+   "detail": "モードは全サイト種別で共通。モードを切り替えると既存のサイト種別構成はすべて削除される。",
+   "tokens": [
+    "deny mode",
+    "allow mode"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-site-creation",
+   "msDate": "2026-09-02",
+   "evidence": "restricted site creation defaults to deny mode"
+  },
+  {
+   "id": "SITE-023",
+   "area": "サイト作成の制御",
+   "topic": "制限付き作成のグループ上限",
+   "value": "サイト種別 (All/SharePoint/OneDrive/Team/Communication) ごとに Entra セキュリティグループを最大 10 個指定できる。",
+   "detail": "グループは Entra 管理センターの Object ID で指定する。Team はクラシックのチームサイトのみが対象。",
+   "tokens": [
+    "up to 10",
+    "Object ID"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-site-creation",
+   "msDate": "2026-09-02",
+   "evidence": "You can configure up to 10 security groups per site type"
+  },
+  {
+   "id": "SITE-024",
+   "area": "サイト作成の制御",
+   "topic": "制限付き作成の必要バージョン",
+   "value": "Set/Get-SPORestrictedSiteCreation には SharePoint Online Management Shell 16.0.25513.12000 (2024 年 11 月) 以降が必要。",
+   "detail": "",
+   "tokens": [
+    "16.0.25513.12000"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-site-creation",
+   "msDate": "2026-09-02",
+   "evidence": "You must use version 16.0.25513.12000 (published November 2024) or later"
+  },
+  {
+   "id": "SITE-025",
+   "area": "サイト作成の制御",
+   "topic": "アプリによるサイト作成の制限",
+   "value": "Restricted Site Creation by Apps はサードパーティアプリのサイト作成を App ID で許可/拒否する (プレビュー)。",
+   "detail": "SharePoint Advanced Management Plan 1 が必要。既定は deny。ファーストパーティアプリは対象外。App ID リストは指定のたびに置き換わる。",
+   "tokens": [
+    "RestrictedSiteCreationApps",
+    "App IDs"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-site-creation-by-apps",
+   "msDate": "2026-05-14",
+   "evidence": "site creation by apps feature is currently in preview"
+  },
+  {
+   "id": "SITE-026",
+   "area": "サイト作成の制御",
+   "topic": "モダンページ作成の許可",
+   "value": "Settings > Pages の Allow users to create new modern pages で、組織全体のモダンページ作成可否を切り替える。",
+   "detail": "許可した場合は PowerShell でサイト単位に無効化できる。ページのコメント可否も同じ画面で設定する。",
+   "tokens": [
+    "Allow users to create new modern pages"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/let-users-create-modern-site-pages",
+   "msDate": "2026-06-25",
+   "evidence": "Select or clear Allow users to create new modern pages"
+  },
+  {
+   "id": "SITE-027",
+   "area": "サイト作成の制御",
+   "topic": "サイトテンプレート数の上限",
+   "value": "サイトスクリプトとサイトテンプレートはテナントあたりそれぞれ 100 個まで。",
+   "detail": "",
+   "tokens": [
+    "100 site scripts"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/declarative-customization/site-design-overview",
+   "msDate": "2025-01-22",
+   "evidence": "a limit of 100 site scripts and 100 site templates"
+  },
+  {
+   "id": "SITE-028",
+   "area": "サイト作成の制御",
+   "topic": "サイトスクリプトのアクション数",
+   "value": "同期適用 (Invoke-SPOSiteDesign) は 30 アクションまで、非同期適用 (UI や Add-SPOSiteDesignTask) は 300 アクション (100,000 文字) まで。",
+   "detail": "",
+   "tokens": [
+    "300 actions",
+    "100,000 characters"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/declarative-customization/site-design-overview",
+   "msDate": "2025-01-22",
+   "evidence": "we have bumped this limit to 300 actions"
+  },
+  {
+   "id": "SITE-029",
+   "area": "サイト作成の制御",
+   "topic": "サイトテンプレートの公開範囲",
+   "value": "サイトテンプレートは作成時は全員が閲覧でき、Grant-SPOSiteDesignRights でユーザーやメール有効セキュリティグループに範囲を絞れる。",
+   "detail": "新しいサイトテンプレートの体験は現時点で無効化できない。",
+   "tokens": [
+    "Grant-SPOSiteDesignRights"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/declarative-customization/site-design-overview",
+   "msDate": "2025-01-22",
+   "evidence": "By default, a site template can be viewed by everyone"
+  },
+  {
+   "id": "SITE-030",
+   "area": "削除と復元",
+   "topic": "削除サイトの保持期間",
+   "value": "削除したサイトは 93 日間保持され、その後リスト・ライブラリ・ページ・サブサイトを含めて完全に削除される。",
+   "detail": "",
+   "tokens": [
+    "93 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-site-collection",
+   "msDate": "2025-05-29",
+   "evidence": "Deleted SharePoint sites are retained for 93 days"
+  },
+  {
+   "id": "SITE-031",
+   "area": "削除と復元",
+   "topic": "グループの保持期間",
+   "value": "削除された Microsoft 365 グループの保持は 30 日間のみ (サイトは 93 日)。",
+   "detail": "グループ接続サイトを復元するとグループと全リソースも復元される。他のリソースが消えていれば Remove-SPODeletedSite でサイトを完全削除できる。",
+   "tokens": [
+    "30 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-site-collection",
+   "msDate": "2025-05-29",
+   "evidence": "The other group resources are retained for only 30 days"
+  },
+  {
+   "id": "SITE-032",
+   "area": "削除と復元",
+   "topic": "グループ接続サイトの削除",
+   "value": "管理センターでグループ接続サイトを削除すると、グループと Outlook メールボックス・予定表・Teams チャネルなど全リソースも削除される。",
+   "detail": "",
+   "tokens": [
+    "Outlook mailbox"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/delete-site-collection",
+   "msDate": "2024-05-28",
+   "evidence": "Deleting these sites will delete the group and all its resources"
+  },
+  {
+   "id": "SITE-033",
+   "area": "削除と復元",
+   "topic": "ごみ箱内はストレージ対象外",
+   "value": "ごみ箱内の削除済みサイトは組織のストレージ使用量に含まれず、使用量の更新には最大 48 時間かかる。",
+   "detail": "",
+   "tokens": [
+    "48 hours"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/delete-site-collection",
+   "msDate": "2024-05-28",
+   "evidence": "up to 48 hours for the storage usage to update"
+  },
+  {
+   "id": "SITE-034",
+   "area": "削除と復元",
+   "topic": "完全削除後の URL 再利用",
+   "value": "サイトを完全削除してから URL が再び使えるようになるまで最大 24 時間かかる。",
+   "detail": "",
+   "tokens": [
+    "24 hours",
+    "Permanently delete"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/delete-site-collection",
+   "msDate": "2024-05-28",
+   "evidence": "up to 24 hours for the URL to become available"
+  },
+  {
+   "id": "SITE-035",
+   "area": "削除と復元",
+   "topic": "グループ接続サイトの完全削除",
+   "value": "Deleted sites ページではグループ接続サイト以外を完全削除でき、グループ接続チームサイトの完全削除は PowerShell のみ。",
+   "detail": "",
+   "tokens": [
+    "From PowerShell only"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/delete-site-collection",
+   "msDate": "2024-05-28",
+   "evidence": "From PowerShell only"
+  },
+  {
+   "id": "SITE-036",
+   "area": "削除と復元",
+   "topic": "ハブサイトの削除手順",
+   "value": "ハブサイトを削除するには、先にハブサイトの登録を解除する必要がある。",
+   "detail": "ハブに関連付けられたサイトは通常どおりテンプレートに応じて削除できる。",
+   "tokens": [
+    "unregister it as a hub site"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/delete-site-collection",
+   "msDate": "2024-05-28",
+   "evidence": "you first need to unregister it as a hub site"
+  },
+  {
+   "id": "SITE-037",
+   "area": "削除と復元",
+   "topic": "ルートサイトは削除しない",
+   "value": "ルートサイトを削除すると全 SharePoint サイトにアクセスできなくなるため、削除せず置き換え (Replace site) を行う。",
+   "detail": "",
+   "tokens": [
+    "root site"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/delete-site-collection",
+   "msDate": "2024-05-28",
+   "evidence": "We do not recommend deleting the root site for your organization"
+  },
+  {
+   "id": "SITE-038",
+   "area": "削除と復元",
+   "topic": "同 URL の削除済みサイト",
+   "value": "ごみ箱に同じ URL の削除済みサイトがあると New-SPOSite でのサイト作成は失敗する。",
+   "detail": "",
+   "tokens": [
+    "Recycle Bin"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/new-sposite",
+   "msDate": "",
+   "evidence": "a deleted site with the same URL exists in the Recycle Bin"
+  },
+  {
+   "id": "SITE-039",
+   "area": "削除と復元",
+   "topic": "Remove-SPOSite の動作",
+   "value": "Remove-SPOSite は完全削除せずごみ箱へ移し、完全削除は続けて Remove-SPODeletedSite を実行する。",
+   "detail": "実行には SharePoint Online 管理者かつサイトコレクション管理者である必要がある。",
+   "tokens": [
+    "Remove-SPODeletedSite"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/remove-sposite",
+   "msDate": "",
+   "evidence": "the removed site collection is moved to the Recycle Bin"
+  },
+  {
+   "id": "SITE-040",
+   "area": "削除と復元",
+   "topic": "復元ボタンの表示条件",
+   "value": "Deleted sites で複数サイトを選ぶと Restore ボタンは表示されず、1 サイトずつ復元する。",
+   "detail": "",
+   "tokens": [
+    "Restore",
+    "Time deleted"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-site-collection",
+   "msDate": "2025-05-29",
+   "evidence": "The button won't appear if multiple sites are selected"
+  },
+  {
+   "id": "SITE-041",
+   "area": "削除と復元",
+   "topic": "削除済みサイトの一覧取得",
+   "value": "Get-SPODeletedSite は既定で個人用サイト (OneDrive) を除いた削除済みサイトを返す。",
+   "detail": "個人用サイトを含めるには -IncludePersonalSite を使う。",
+   "tokens": [
+    "IncludePersonalSite"
+   ],
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spodeletedsite",
+   "msDate": "",
+   "evidence": "only returns site and site collections that are not Personal Sites"
+  },
+  {
+   "id": "SITE-042",
+   "area": "サイトアドレス変更",
+   "topic": "アドレス変更の対象サイト",
+   "value": "グループ接続チームサイト、グループなしモダンチームサイト、コミュニケーションサイト、クラシックチームサイトの URL を変更できる。",
+   "detail": "",
+   "tokens": [
+    "Classic team sites",
+    "Communication sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-site-address",
+   "msDate": "2025-12-22",
+   "evidence": "Modern team sites that don't belong to a Microsoft 365 group"
+  },
+  {
+   "id": "SITE-043",
+   "area": "サイトアドレス変更",
+   "topic": "変更できない条件",
+   "value": "発行機能を有効化したことがあるサイトや 1,500 万超のドキュメントを含むサイトはアドレスを変更できない。",
+   "detail": "ハブサイト、ロック中・保留中のサイト、PWA サイト、BCS 接続のあるサイトも変更不可。",
+   "tokens": [
+    "15 million documents"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-site-address",
+   "msDate": "2025-12-22",
+   "evidence": "The site contains more than 15 million documents"
+  },
+  {
+   "id": "SITE-044",
+   "area": "サイトアドレス変更",
+   "topic": "/sites と /teams の移動不可",
+   "value": "変更できるのは URL のサイト名部分のみで、/sites から /teams へは移動できない。",
+   "detail": "",
+   "tokens": [
+    "/teams"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-site-address",
+   "msDate": "2025-12-22",
+   "evidence": "You can't move the site from \"/sites\" to \"/teams.\""
+  },
+  {
+   "id": "SITE-045",
+   "area": "サイトアドレス変更",
+   "topic": "変更中は読み取り専用",
+   "value": "アドレス変更には約 10 分 (サイトの規模による) かかり、その間サイトは読み取り専用になる。",
+   "detail": "",
+   "tokens": [
+    "about 10 minutes"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-site-address",
+   "msDate": "2025-12-22",
+   "evidence": "the site is read-only during this time"
+  },
+  {
+   "id": "SITE-046",
+   "area": "サイトアドレス変更",
+   "topic": "同時変更数の上限",
+   "value": "サイトアドレスは一度に最大 100 サイトまで変更できる。",
+   "detail": "",
+   "tokens": [
+    "up to 100 sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-site-address",
+   "msDate": "2025-12-22",
+   "evidence": "change the address of up to 100 sites at a time"
+  },
+  {
+   "id": "SITE-047",
+   "area": "サイトアドレス変更",
+   "topic": "旧アドレスのリダイレクト",
+   "value": "アドレス変更時は旧アドレスにリダイレクト (テンプレート REDIRECTSITE#0) が作られ、旧 URL を再利用するには削除する。",
+   "detail": "リダイレクト削除後は旧 URL のブックマークやリンクは転送されない。一覧は Get-SPOSite -Template REDIRECTSITE で取得する。",
+   "tokens": [
+    "REDIRECTSITE#0"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-redirects",
+   "msDate": "2025-12-22",
+   "evidence": "we place a redirect (Template type REDIRECTSITE#0) at the old URL"
+  },
+  {
+   "id": "SITE-048",
+   "area": "サイトアドレス変更",
+   "topic": "変更後のハブ関連付け",
+   "value": "ハブに関連付けられたサイトは、アドレス変更後に再関連付けが必要。",
+   "detail": "Power Apps のカスタムフォームは再作成、SharePoint workflow 2013 は再発行が必要。",
+   "tokens": [
+    "reassociate"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-site-address",
+   "msDate": "2025-12-22",
+   "evidence": "you must reassociate it after the site address is changed"
+  },
+  {
+   "id": "SITE-049",
+   "area": "サイトアドレス変更",
+   "topic": "BCS 廃止による既知の問題",
+   "value": "BCS 廃止に起因するアドレス変更の既知の問題があり、PowerShell の -SuppressBcsCheck 付き実行が案内されている。",
+   "detail": "Microsoft 365 Sovereign Cloud (GCC Low を除く) ではこの機能はサポートされない。",
+   "tokens": [
+    "SuppressBcsCheck"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-site-address",
+   "msDate": "2025-12-22",
+   "evidence": "There is currently a known issue caused by the retirement of BCS"
+  },
+  {
+   "id": "SITE-050",
+   "area": "サイトアドレス変更",
+   "topic": "アドレス変更の取り消し",
+   "value": "再変更ではなく、リダイレクト削除→元アドレスへの再変更→リダイレクト削除の手順で元に戻すことが推奨される。",
+   "detail": "",
+   "tokens": [
+    "Revert a site address change"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-site-address",
+   "msDate": "2025-12-22",
+   "evidence": "we recommend that you return the site to its original address"
+  },
+  {
+   "id": "SITE-051",
+   "area": "サイトアドレス変更",
+   "topic": "Microsoft 365 グループのメール",
+   "value": "アドレス変更でグループのメールアドレスは変わらず、グループ名は変更時にサイト名を変えた場合のみ更新される。",
+   "detail": "",
+   "tokens": [
+    "email address of the group"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-site-address",
+   "msDate": "2025-12-22",
+   "evidence": "The email address of the group won't be renamed"
+  },
+  {
+   "id": "SITE-052",
+   "area": "ロック状態",
+   "topic": "ロック状態の 3 値",
+   "value": "Set-SPOSite -LockState の値は Unlock、ReadOnly、NoAccess の 3 つで、PowerShell で変更する。",
+   "detail": "ReadOnly はサイトにメンテナンス中・読み取り専用のメッセージが表示される。",
+   "tokens": [
+    "LockState",
+    "NoAccess"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-lock-status",
+   "msDate": "2026-06-17",
+   "evidence": "Use Microsoft PowerShell to change the lock state of the site"
+  },
+  {
+   "id": "SITE-053",
+   "area": "ロック状態",
+   "topic": "NoAccess 時の転送先",
+   "value": "NoAccess のサイトへのアクセスは、Set-SPOTenant の NoAccessRedirectUrl が設定されていればその URL へ転送、未設定なら 403 エラー。",
+   "detail": "",
+   "tokens": [
+    "NoAccessRedirectUrl",
+    "403"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-lock-status",
+   "msDate": "2026-06-17",
+   "evidence": "If you didn't set this URL, a 403 error is displayed"
+  },
+  {
+   "id": "SITE-054",
+   "area": "ロック状態",
+   "topic": "ルートサイトはロック不可",
+   "value": "ルートサイトにはロック状態を設定できない。",
+   "detail": "",
+   "tokens": [
+    "root site"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-lock-status",
+   "msDate": "2026-06-17",
+   "evidence": "You can't set the lock state on the root site"
+  },
+  {
+   "id": "SITE-055",
+   "area": "ロック状態",
+   "topic": "サイト閉鎖ポリシーとの関係",
+   "value": "サイト閉鎖ポリシーで閉じられ読み取り専用になったサイトは、PowerShell のロック解除コマンドで解除できない。",
+   "detail": "",
+   "tokens": [
+    "site closure policy"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-lock-status",
+   "msDate": "2026-06-17",
+   "evidence": "the PowerShell command to unlock the site doesn't work"
+  },
+  {
+   "id": "SITE-056",
+   "area": "ロック状態",
+   "topic": "ロック中サイトとドメイン変更",
+   "value": "ドメイン変更時、ロック中の OneDrive/サイトは新ドメインに変わるが、Teams チャネルやグループ接続のロック中サイトは変わらない。",
+   "detail": "",
+   "tokens": [
+    "locked state"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-lock-status",
+   "msDate": "2026-06-17",
+   "evidence": "sites in a locked state (excluding sites connected to Microsoft Teams channels"
+  },
+  {
+   "id": "SITE-057",
+   "area": "ルートサイトとホームサイト",
+   "topic": "ルートサイトの既定",
+   "value": "2019 年 4 月以降の新規組織ではルートサイトはコミュニケーションサイトとして作られる (以前はクラシックチームサイト)。",
+   "detail": "ルートサイトは Microsoft 365 グループに接続できず、削除もできない。",
+   "tokens": [
+    "April 2019"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/modern-root-site",
+   "msDate": "2026-06-25",
+   "evidence": "Before April 2019, the site was created as a classic team site"
+  },
+  {
+   "id": "SITE-058",
+   "area": "ルートサイトとホームサイト",
+   "topic": "ルート置換の対象サイト",
+   "value": "新しいルートサイトはコミュニケーションサイト (SITEPAGEPUBLISHING#0) か、グループ非接続で発行機能未使用のモダンチームサイト (STS#3)。",
+   "detail": "現ルートと同じドメイン内であること。保留中のサイトは不可。管理者は置換対象サイトのメンバーである必要がある。",
+   "tokens": [
+    "SITEPAGEPUBLISHING#0",
+    "STS#3"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/modern-root-site",
+   "msDate": "2026-06-25",
+   "evidence": "must be a communication site (SITEPAGEPUBLISHING#0) or a modern team site"
+  },
+  {
+   "id": "SITE-059",
+   "area": "ルートサイトとホームサイト",
+   "topic": "ルート置換とハブ",
+   "value": "ルート置換時は現サイト・新サイトともハブサイトでもハブ関連付けでもあってはならない。",
+   "detail": "現ルートのサブサイトはアーカイブされる。置換中は数分間 HTTP 404 が返る場合がある。",
+   "tokens": [
+    "unregister it as a hub site"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/modern-root-site",
+   "msDate": "2026-06-25",
+   "evidence": "both the current site and the new site can't be hub sites"
+  },
+  {
+   "id": "SITE-060",
+   "area": "ルートサイトとホームサイト",
+   "topic": "旧ルートのアーカイブ URL",
+   "value": "ルートでなくなったサイトの URL は /sites/archive-datetime になり、通常どおり削除できる。",
+   "detail": "",
+   "tokens": [
+    "archive-"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/delete-site-collection",
+   "msDate": "2024-05-28",
+   "evidence": "its URL will be /sites/archive- datetime"
+  },
+  {
+   "id": "SITE-061",
+   "area": "ルートサイトとホームサイト",
+   "topic": "ホームサイトは 1 つ",
+   "value": "SharePoint ホームサイトに設定できるコミュニケーションサイトは 1 つだけ。",
+   "detail": "初回設定の反映には数分かかる場合がある。設定には SharePoint 管理者の資格情報が必要。",
+   "tokens": [
+    "Only one communication site"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-app-bar",
+   "msDate": "2026-10-06",
+   "evidence": "Only one communication site can be set as the SharePoint home site"
+  },
+  {
+   "id": "SITE-062",
+   "area": "ルートサイトとホームサイト",
+   "topic": "ホームサイトの特別機能",
+   "value": "ホームサイトは組織のニュースソースとして既定で設定され、検索範囲がイントラネット全体になる。",
+   "detail": "",
+   "tokens": [
+    "organizational news source"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/home-site-plan",
+   "msDate": "2026-07-13",
+   "evidence": "a SharePoint home site is set as the organizational news source"
+  },
+  {
+   "id": "SITE-063",
+   "area": "ルートサイトとホームサイト",
+   "topic": "ホームサイト設定場所の変更",
+   "value": "2026 年 7 月から、SharePoint app in Teams 体験のためのホームサイト設定は SharePoint 管理センターで行う。",
+   "detail": "",
+   "tokens": [
+    "July 2026"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/home-site-plan",
+   "msDate": "2026-07-13",
+   "evidence": "Starting in July 2026, use the SharePoint admin center"
+  },
+  {
+   "id": "SITE-064",
+   "area": "ルートサイトとホームサイト",
+   "topic": "複数体験のライセンス",
+   "value": "E/F/A ライセンスでは体験は 1 つまで。2 つ以上 (最大 50) には全ユーザーに Viva Suite か Viva Communications and Communities ライセンスが必要。",
+   "detail": "",
+   "tokens": [
+    "up to 50",
+    "Viva Suite"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/homesites/sharepoint-app-in-teams-overview",
+   "msDate": "2026-06-23",
+   "evidence": "create or use two or more experiences (up to 50)"
+  },
+  {
+   "id": "SITE-065",
+   "area": "ルートサイトとホームサイト",
+   "topic": "ルート置換の後にホームサイト",
+   "value": "ベストプラクティスとして、ホームサイトに設定する前にコミュニケーションサイトをルートサイトと置換する。",
+   "detail": "後から置換するとホームサイトの設定が失われ再適用が必要になる場合がある。",
+   "tokens": [
+    "swap the root site"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/home-site-plan",
+   "msDate": "2026-07-13",
+   "evidence": "you might lose SharePoint home site settings and need to reapply them"
+  },
+  {
+   "id": "SITE-066",
+   "area": "ルートサイトとホームサイト",
+   "topic": "組織ニュースサイトの上限",
+   "value": "SharePoint 管理者は組織ニュースサイトを最大 100 個指定できる。",
+   "detail": "Multi-Geo テナントでは地域ごとに設定が必要。ホームサイトは自動で組織ニュースサイトになる。",
+   "tokens": [
+    "up to 100 organization news sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/organization-news-site",
+   "msDate": "2019-05-22",
+   "evidence": "can create and specify up to 100 organization news sites"
+  },
+  {
+   "id": "SITE-067",
+   "area": "ルートサイトとホームサイト",
+   "topic": "グローバルナビの前提",
+   "value": "SharePoint app bar のグローバルナビゲーションを有効化するにはホームサイトが必要で、ホームサイトの所有者以上の権限が要る。",
+   "detail": "利用者はホームサイトの読み取り権以上が必要。反映には最大 24 時間かかる。",
+   "tokens": [
+    "Global navigation",
+    "up to 24 hours"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-app-bar",
+   "msDate": "2026-10-06",
+   "evidence": "Site owner permissions (or higher) to the SharePoint home site are required"
+  },
+  {
+   "id": "SITE-068",
+   "area": "ルートサイトとホームサイト",
+   "topic": "アプリバーの制約",
+   "value": "SharePoint app bar は特定サイトで無効化できず、クラシックサイトでは表示されず、組織外のゲストにも表示されない。",
+   "detail": "カスタマイズできるのはグローバルナビゲーションのタブのみ。ロゴは 20x20 ピクセルの PNG。",
+   "tokens": [
+    "app bar can't be disabled"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-app-bar",
+   "msDate": "2026-10-06",
+   "evidence": "The SharePoint app bar can't be disabled on specific sites"
+  },
+  {
+   "id": "SITE-069",
+   "area": "ドメイン名変更",
+   "topic": "標準ドメイン変更の対象規模",
+   "value": "標準のドメイン名変更はサイト・OneDrive・SharePoint Embedded コンテナーの合計が 10,000 以下の組織で使える。",
+   "detail": "それを超える場合は SharePoint Advanced Management の Advanced Tenant Rename を使う。",
+   "tokens": [
+    "10,000 total sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name",
+   "msDate": "2026-07-29",
+   "evidence": "no more than 10,000 total sites"
+  },
+  {
+   "id": "SITE-070",
+   "area": "ドメイン名変更",
+   "topic": "ドメイン変更の回数制限",
+   "value": "SharePoint ドメインの変更はテナントの存続期間中 2 回まで、前回完了から 30 日以内は次の変更を予約できない。",
+   "detail": "元の名前に戻すことはサポートされない。",
+   "tokens": [
+    "two times",
+    "30 days"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name",
+   "msDate": "2026-07-29",
+   "evidence": "You can only rename your SharePoint domain up to two times"
+  },
+  {
+   "id": "SITE-071",
+   "area": "ドメイン名変更",
+   "topic": "旧ドメインのリダイレクト期限",
+   "value": "ドメイン変更後に旧アドレスに作られるリダイレクトは、変更から 1 年後に期限切れになる。",
+   "detail": "",
+   "tokens": [
+    "one year after the rename"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name",
+   "msDate": "2026-07-29",
+   "evidence": "which expires one year after the rename"
+  },
+  {
+   "id": "SITE-072",
+   "area": "ドメイン名変更",
+   "topic": "変更できない環境",
+   "value": "Multi-Geo (過去を含む)、GCC/GCC High/DoD などの特別クラウド、.de ドメイン、バニティドメインのテナントは変更できない。",
+   "detail": "代替 URL・BPOS サイト・旧パブリックサイトが残っている場合も予約できない。",
+   "tokens": [
+    "multigeo",
+    "vanity"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name",
+   "msDate": "2026-07-29",
+   "evidence": "isn't available for organizations who have set up multigeo"
+  },
+  {
+   "id": "SITE-073",
+   "area": "ドメイン名変更",
+   "topic": "失敗率による中断",
+   "value": "新ドメインへの変更に失敗したサイトが 10% を超えると、テナントの変更処理は中断状態になる。",
+   "detail": "再開には Restore Tenant Rename Suspension でサポート要求を出す。",
+   "tokens": [
+    "10%"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name",
+   "msDate": "2026-07-29",
+   "evidence": "If more than 10% of sites fail to rename"
+  },
+  {
+   "id": "SITE-074",
+   "area": "ドメイン名変更",
+   "topic": "必要な空きストレージ",
+   "value": "サイトごとに作られるリダイレクトは 0.15 MB を使うため、0.15 MB × サイト数以上の空きが必要。",
+   "detail": "",
+   "tokens": [
+    "0.15 MB"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name",
+   "msDate": "2026-07-29",
+   "evidence": "each redirect takes 0.15 MB"
+  },
+  {
+   "id": "SITE-075",
+   "area": "ドメイン名変更",
+   "topic": "予約日時の範囲",
+   "value": "Start-SPOTenantRename の ScheduledDateTime は 24 時間以上先、30 日以内で指定する。",
+   "detail": "開始前なら Stop-SPOTenantRename で取り消せる。状況は Get-SPOTenantRenameStatus で確認する。",
+   "tokens": [
+    "ScheduledDateTime",
+    "Stop-SPOTenantRename"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name",
+   "msDate": "2026-07-29",
+   "evidence": "24 hours in the future, but not more than 30 days"
+  },
+  {
+   "id": "SITE-076",
+   "area": "ドメイン名変更",
+   "topic": "優先処理できるサイト数",
+   "value": "Advanced Tenant Rename では最大 4,000 サイトを優先処理でき、開始予定の 2 時間前まで変更できる。",
+   "detail": "ルートサイト (contoso-admin 等) は優先対象外。優先しても先に完了する保証はない。",
+   "tokens": [
+    "4,000 sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name",
+   "msDate": "2026-07-29",
+   "evidence": "prioritize up to 4,000 sites"
+  },
+  {
+   "id": "SITE-077",
+   "area": "ドメイン名変更",
+   "topic": "削除済みサイトの扱い",
+   "value": "ドメイン変更後は、変更前に削除したサイトを復元できない。",
+   "detail": "変更前に Deleted sites を確認し必要なサイトを復元しておく。ポイントインタイム復元も変更前の時点にはできない。",
+   "tokens": [
+    "Deleted sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name",
+   "msDate": "2026-07-29",
+   "evidence": "You can't restore any sites that you deleted after the change"
+  },
+  {
+   "id": "SITE-078",
+   "area": "ドメイン名変更",
+   "topic": "ハブサイトへの影響",
+   "value": "ドメイン変更後、ハブとして登録されたサイトは機能しなくなるため、登録解除して再登録する。",
+   "detail": "",
+   "tokens": [
+    "Unregister and register"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name",
+   "msDate": "2026-07-29",
+   "evidence": "Sites registered as hub sites don't work"
+  },
+  {
+   "id": "SITE-079",
+   "area": "ドメイン名変更",
+   "topic": "変更中のルート置換禁止",
+   "value": "ドメイン変更を予約してから完了するまで、ルートサイトの置換 (Invoke-SPOSiteSwap 含む) はできない。",
+   "detail": "",
+   "tokens": [
+    "Invoke-SPOSiteSwap"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name",
+   "msDate": "2026-07-29",
+   "evidence": "You can't replace your root site"
+  },
+  {
+   "id": "SITE-080",
+   "area": "ハブサイト",
+   "topic": "ハブサイトの上限",
+   "value": "組織あたりハブサイトは最大 2,000 個 (ハブ間関連付けも含む)。ハブに関連付けるサイト数には上限がない。",
+   "detail": "",
+   "tokens": [
+    "2,000 hub sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-hub-site",
+   "msDate": "2026-06-24",
+   "evidence": "You can create up to 2,000 hub sites for an organization"
+  },
+  {
+   "id": "SITE-081",
+   "area": "ハブサイト",
+   "topic": "ハブ化できないサイト",
+   "value": "既に別のハブに関連付けられているサイトはハブサイトに変換できない。",
+   "detail": "コミュニケーションサイトか新テンプレートのチームサイトが推奨。クラシックではハブナビはモダンページにのみ表示。",
+   "tokens": [
+    "can't be converted"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-hub-site",
+   "msDate": "2026-06-24",
+   "evidence": "Sites that are already associated with another hub can't be converted"
+  },
+  {
+   "id": "SITE-082",
+   "area": "ハブサイト",
+   "topic": "関連付けできる人",
+   "value": "Register as hub site で関連付けを許可する人を空欄にすると、誰でも自分のサイトをハブに関連付けられる。",
+   "detail": "後から表示名や許可者を変えるには PowerShell かハブサイト設定を使う。",
+   "tokens": [
+    "Register as hub site"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-hub-site",
+   "msDate": "2026-06-24",
+   "evidence": "People who can associate sites with this hub box empty"
+  },
+  {
+   "id": "SITE-083",
+   "area": "ハブサイト",
+   "topic": "関連付けと権限",
+   "value": "ハブへの関連付けはハブサイトにも関連サイトにも権限の変更を与えない。",
+   "detail": "ハブに表示される内容はセキュリティトリミングされる。",
+   "tokens": [
+    "permissions"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-hub-site",
+   "msDate": "2026-06-24",
+   "evidence": "it doesn't impact the permissions of either the hub site"
+  },
+  {
+   "id": "SITE-084",
+   "area": "ハブサイト",
+   "topic": "登録解除時の関連サイト",
+   "value": "ハブの登録を解除しても関連サイトの関連付けは自動解除されず、継承した外観は残る。",
+   "detail": "",
+   "tokens": [
+    "Unregister as hub site"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/remove-hub-site",
+   "msDate": "2018-07-11",
+   "evidence": "the associated sites won't automatically disassociate from the hub site"
+  },
+  {
+   "id": "SITE-085",
+   "area": "ハブサイト",
+   "topic": "ナビゲーション表示の目安",
+   "value": "ハブ内の全サイトをナビに表示する場合、技術上は 500、実用・性能上は 100 以下が推奨。",
+   "detail": "Sites Web パーツの「ハブ内の全サイト」は最大 99 サイト。共有検索範囲は約 2,000 サイトが目安。",
+   "tokens": [
+    "no more than 100",
+    "99"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/planning-hub-sites",
+   "msDate": "2026-06-25",
+   "evidence": "the recommended maximum number of sites per hub is 100"
+  },
+  {
+   "id": "SITE-086",
+   "area": "ハブサイト",
+   "topic": "ハブ間関連付けの深さ",
+   "value": "ハブ同士を関連付けると、3 階層までの関連付けで内容を検索・表示できる。",
+   "detail": "1 サイトが関連付けられるハブは 1 つだけ。",
+   "tokens": [
+    "three levels of association"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/planning-hub-sites",
+   "msDate": "2026-06-25",
+   "evidence": "up to three levels of association"
+  },
+  {
+   "id": "SITE-087",
+   "area": "ハブサイト",
+   "topic": "ハブのサイトテンプレート",
+   "value": "サイトがハブに関連付けられたとき実行されるサイトテンプレートを Set-SPOHubSite -SiteDesignId で設定できる。",
+   "detail": "Multi-Geo ではハブと同じ地域のサイトでのみ動作する。",
+   "tokens": [
+    "SiteDesignId"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-up-site-design-hub-site",
+   "msDate": "2026-06-25",
+   "evidence": "work only when sites are in the same geo location"
+  },
+  {
+   "id": "SITE-088",
+   "area": "ブランドとテンプレート",
+   "topic": "ブランドセンターは 1 つ",
+   "value": "SharePoint ブランドセンターは組織に 1 つだけで、Global Administrator が設定し、Public CDN が必要。",
+   "detail": "Microsoft 365 管理センターの Settings > Org settings > Brand center から作成・有効化する。",
+   "tokens": [
+    "Public CDN",
+    "Brand center"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/brand-center-overview",
+   "msDate": "2025-04-18",
+   "evidence": "currently only allows one brand center for your organization"
+  },
+  {
+   "id": "SITE-089",
+   "area": "ブランドとテンプレート",
+   "topic": "組織アセットライブラリの上限",
+   "value": "組織アセットライブラリは最大 30 個で、すべて同じサイト上に置き、フォルダーではなくライブラリ単位で指定する。",
+   "detail": "21Vianet と US Government プランでは利用できない。",
+   "tokens": [
+    "up to 30 organization asset libraries"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/organization-assets-library",
+   "msDate": "2026-04-03",
+   "evidence": "You can specify up to 30 organization asset libraries"
+  },
+  {
+   "id": "SITE-090",
+   "area": "ブランドとテンプレート",
+   "topic": "アセットライブラリの既定",
+   "value": "Add-SPOOrgAssetsLibrary で OrgAssetType を省略すると画像ライブラリ、CdnType を省略するとプライベート CDN になる。",
+   "detail": "サイトには Everyone except external users を閲覧者として追加する必要がある。デスクトップアプリへの表示は最大 24 時間。",
+   "tokens": [
+    "OrgAssetType",
+    "CdnType"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/organization-assets-library",
+   "msDate": "2026-04-03",
+   "evidence": "it enables a private CDN by default"
+  },
+  {
+   "id": "SITE-091",
+   "area": "ブランドとテンプレート",
+   "topic": "テーマの色の組",
+   "value": "テーマは最大 16 組の色の組み合わせ (アクセント色と背景色) をサポートする。",
+   "detail": "",
+   "tokens": [
+    "16 color pairs"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-theme",
+   "msDate": "2026-06-25",
+   "evidence": "Each theme supports up to 16 color pairs"
+  },
+  {
+   "id": "SITE-092",
+   "area": "Teams 連携サイト",
+   "topic": "チャネルサイトの作成",
+   "value": "Teams でプライベート/共有チャネルを作ると、それぞれ専用の SharePoint サイト (チャネルサイト) が作られる。",
+   "detail": "標準チャネルは親サイトを共有し、チャネルごとのフォルダーになる。",
+   "tokens": [
+    "private or shared channel"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/teams-connected-sites",
+   "msDate": "2026-06-25",
+   "evidence": "create a new private or shared channel, a new SharePoint site"
+  },
+  {
+   "id": "SITE-093",
+   "area": "Teams 連携サイト",
+   "topic": "チャネルサイトの権限",
+   "value": "チャネルサイトの権限はチャネルから継承され、SharePoint では読み取り専用で表示されるのみで管理できない。",
+   "detail": "秘密度ラベルは親サイトから継承。サイトのクォータと既定の共有リンクの種類は管理センターで設定できる。",
+   "tokens": [
+    "read-only mode"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/teams-connected-sites",
+   "msDate": "2026-06-25",
+   "evidence": "Site permissions can't be managed in SharePoint"
+  },
+  {
+   "id": "SITE-094",
+   "area": "Teams 連携サイト",
+   "topic": "チャネルサイトの管理者変更",
+   "value": "Active sites の Membership では、チャネルサイト以外の全サイト種別でサイト管理者の追加・削除ができる。",
+   "detail": "グループ接続チームサイトではグループ所有者も追加・削除できる。",
+   "tokens": [
+    "Membership"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-sites-in-new-admin-center",
+   "msDate": "2025-04-17",
+   "evidence": "For all site types except channel sites"
+  },
+  {
+   "id": "SITE-095",
+   "area": "Teams 連携サイト",
+   "topic": "チャネルサイトのハブ関連付け",
+   "value": "親チームサイトをハブに関連付けると、プライベート/共有のチャネルサイトもすべて関連付けられる。",
+   "detail": "",
+   "tokens": [
+    "hub associations"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-teams-sharepoint-experiences",
+   "msDate": "2024-05-07",
+   "evidence": "all channel sites (private and shared) are also associated to the hub"
+  },
+  {
+   "id": "SITE-096",
+   "area": "管理センターの画面",
+   "topic": "Active sites から除外されるサイト",
+   "value": "Active sites には /search、/personal/ (OneDrive)、/sites/contentTypeHub などの URL と TEAMCHANNEL#0 等のテンプレートは表示されない。",
+   "detail": "そのためサイト使用状況レポートの件数と差が出ることがある。",
+   "tokens": [
+    "TEAMCHANNEL#0",
+    "contentTypeHub"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-sites-in-new-admin-center",
+   "msDate": "2025-04-17",
+   "evidence": "Sites with these URLs aren't included for the Active sites page"
+  },
+  {
+   "id": "SITE-097",
+   "area": "管理センターの画面",
+   "topic": "主管理者の削除",
+   "value": "主管理者 (primary admin) から外した人は、追加の管理者として引き続き表示される。",
+   "detail": "",
+   "tokens": [
+    "primary admin"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-collection-administrators",
+   "msDate": "2024-11-14",
+   "evidence": "they will still be listed as an additional admin"
+  },
+  {
+   "id": "SITE-098",
+   "area": "管理センターの画面",
+   "topic": "標準ビュー",
+   "value": "Active sites の標準ビューは All sites、Sites connected to Teams、Classic sites、Largest sites、Least active sites など。",
+   "detail": "カスタムビューを保存し既定にできる。検索で絞り込んだビューは保存できない。",
+   "tokens": [
+    "Largest sites",
+    "Least active sites"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/customize-admin-center-site-list",
+   "msDate": "2018-07-11",
+   "evidence": "Sites connected to Teams"
+  },
+  {
+   "id": "SITE-099",
+   "area": "管理センターの画面",
+   "topic": "CSV エクスポート",
+   "value": "Active sites の Export で表示中の一覧を .csv で出力でき、ハブは GUID、テンプレートは ID (例 STS#0) で出る。",
+   "detail": "",
+   "tokens": [
+    "Export",
+    "STS#0"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/customize-admin-center-site-list",
+   "msDate": "2018-07-11",
+   "evidence": "The .csv file lists the hub as a GUID"
+  },
+  {
+   "id": "SITE-100",
+   "area": "管理センターの画面",
+   "topic": "アプリ起動ツールの非表示",
+   "value": "classic settings page の Show or Hide App Tiles で OneDrive/SharePoint のタイルを隠せるが、サービス自体は削除されない。",
+   "detail": "OneDrive タイルを隠すと Word、Excel、PowerPoint、OneNote、Visio のタイルも隠れる。",
+   "tokens": [
+    "Show or Hide App Tiles"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/hide-app-tiles-on-app-launcher",
+   "msDate": "2018-07-11",
+   "evidence": "Hiding these services doesn't remove them for users"
+  },
+  {
+   "id": "SITE-101",
+   "area": "クラシック廃止とモダン化",
+   "topic": "クラシック発行サイトの作成停止",
+   "value": "2027 年 3 月 1 日から全テナントでクラシック発行サイトの作成と発行機能の有効化ができなくなる。",
+   "detail": "AllowClassicPublishingSiteCreation は False 固定。同日以降の新規テナントはクラシックページを作れない。",
+   "tokens": [
+    "March 1, 2027",
+    "AllowClassicPublishingSiteCreation"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/classic-user-created-page-deprecation",
+   "msDate": "2026-08-24",
+   "evidence": "Creation of new classic publishing sites will be disabled"
+  },
+  {
+   "id": "SITE-102",
+   "area": "クラシック廃止とモダン化",
+   "topic": "クラシックページの読み取り専用化",
+   "value": "2028 年 10 月 1 日から既存テナントのクラシックのユーザー作成ページは読み取り専用になり、作成・編集できなくなる。",
+   "detail": "Wiki、Web パーツページ、ブログ、発行ページ、カスタム ASPX が対象。DenyAddAndCustomizePages は True 固定。",
+   "tokens": [
+    "October 1, 2028",
+    "DenyAddAndCustomizePages"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/classic-user-created-page-deprecation",
+   "msDate": "2026-08-24",
+   "evidence": "Classic user-created pages become read-only"
+  },
+  {
+   "id": "SITE-103",
+   "area": "クラシック廃止とモダン化",
+   "topic": "コミュニケーションサイト化",
+   "value": "Enable-SPOCommSite でグループなしのクラシックチームサイト (STS#0) の最上位サイトにコミュニケーションサイト機能を有効化できる。",
+   "detail": "元に戻せない。発行機能が有効なサイトは不可。管理シェル 20122.1200 以降が必要。テンプレートは STS#0 のまま。",
+   "tokens": [
+    "Enable-SPOCommSite",
+    "STS"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/modernize-classic-team-site",
+   "msDate": "2026-06-25",
+   "evidence": "you can't undo the change"
+  },
+  {
+   "id": "SITE-104",
+   "area": "クラシック廃止とモダン化",
+   "topic": "新しい SharePoint 体験",
+   "value": "新しい SharePoint 体験ではホームページが Discover 体験に置き換わり、アプリバーに Publish と Build が加わる。",
+   "detail": "",
+   "tokens": [
+    "Discover",
+    "Publish and Build"
+   ],
+   "url": "https://learn.microsoft.com/en-us/sharepoint/enable-new-sharepoint-experience",
+   "msDate": "2026-07-27",
+   "evidence": "The SharePoint home page is replaced with a Discover experience"
+  },
+  {
+   "id": "SITE-105",
+   "area": "Multi-Geo",
+   "topic": "Multi-Geo の最低購入数",
+   "value": "Multi-Geo ライセンスは対象ユーザー総数の 5% 以上を購入する必要がある。",
+   "detail": "サテライト地域に置くユーザーごとにライセンスが必要。SharePoint サイト等の共有リソース専用ライセンスはない。",
+   "tokens": [
+    "5%"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo",
+   "msDate": "2026-10-08",
+   "evidence": "greater than 5% of their total eligible Microsoft 365 users"
+  },
+  {
+   "id": "SITE-106",
+   "area": "Multi-Geo",
+   "topic": "Multi-Geo と EU Data Boundary",
+   "value": "Multi-Geo を購入・使用した顧客は EU Data Boundary の対象外になる。",
+   "detail": "",
+   "tokens": [
+    "EU Data Boundary"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo",
+   "msDate": "2026-10-08",
+   "evidence": "are not in scope for the EU Data Boundary"
+  },
+  {
+   "id": "SITE-107",
+   "area": "Multi-Geo",
+   "topic": "テナント構成にかかる時間",
+   "value": "Multi-Geo 対応のテナント構成は、ライセンス受領後ほとんどのテナントで 1 か月以内に完了する。",
+   "detail": "",
+   "tokens": [
+    "within a month"
+   ],
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo",
+   "msDate": "2026-10-08",
+   "evidence": "most Tenants finish within a month after receipt of the feature licenses"
+  }
+ ],
+ "ops": [
+  {
+   "id": "SITE-OPS-01",
+   "task": "サイトを作成する",
+   "when": "随時",
+   "ui": "Sites > Active sites > Create",
+   "ps": "New-SPOSite -Url https://contoso.sharepoint.com/sites/mynewsite -Owner joe.healy@contoso.com -StorageQuota 1000 -Title \"My new site collection\"",
+   "steps": [
+    "SharePoint 管理センターの Active sites を開く",
+    "Create を選ぶ",
+    "Team site・Communication site・Browse more sites から選びテンプレートを選択する",
+    "サイト名・所有者・言語などを入力し Create site を選ぶ"
+   ],
+   "notes": "同名の既存サイトやリダイレクトがあると URL は自動で変わる。ごみ箱に同 URL の削除済みサイトがあると New-SPOSite は失敗する。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-site-collection",
+   "msDate": "2026-06-24"
+  },
+  {
+   "id": "SITE-OPS-02",
+   "task": "サイトを削除する",
+   "when": "随時",
+   "ui": "Sites > Active sites > Delete",
+   "ps": "Remove-SPOSite -Identity https://contoso.sharepoint.com/sites/site1 -NoWait",
+   "steps": [
+    "事前にサイト管理者・サブサイト所有者に通知する",
+    "Active sites でサイトを選ぶ",
+    "Delete を選び確認で Delete を選ぶ",
+    "ハブサイトの場合は先に登録を解除する"
+   ],
+   "notes": "グループ接続サイトの削除はグループと全リソース (メールボックス、Teams チャネル等) も削除する。削除サイトは 93 日保持。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/delete-site-collection",
+   "msDate": "2024-05-28"
+  },
+  {
+   "id": "SITE-OPS-03",
+   "task": "削除したサイトを復元する",
+   "when": "障害時",
+   "ui": "Sites > Deleted sites > Restore",
+   "ps": "Restore-SPODeletedSite -Identity https://contoso.sharepoint.com/sites/arecycledsite",
+   "steps": [
+    "Deleted sites を開く",
+    "Time deleted などで並べ替え・絞り込みして対象を探す",
+    "サイトを 1 つだけ選ぶ",
+    "Restore を選ぶ"
+   ],
+   "notes": "保持期間は 93 日。グループの他リソースは 30 日しか保持されない。ドメイン変更後は変更前に削除したサイトを復元できない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-site-collection",
+   "msDate": "2025-05-29"
+  },
+  {
+   "id": "SITE-OPS-04",
+   "task": "削除サイトを完全削除する",
+   "when": "随時",
+   "ui": "Sites > Deleted sites > Delete",
+   "ps": "Remove-SPODeletedSite -Identity https://contoso.sharepoint.com/sites/sitetoremove",
+   "steps": [
+    "Deleted sites を開く",
+    "サイトを選ぶ",
+    "Delete を選び確認で Delete を選ぶ",
+    "グループ接続チームサイトは PowerShell で実行する"
+   ],
+   "notes": "URL の再利用は完全削除後、最大 24 時間かかる。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/delete-site-collection",
+   "msDate": "2024-05-28"
+  },
+  {
+   "id": "SITE-OPS-05",
+   "task": "サイト管理者を追加する",
+   "when": "随時",
+   "ui": "Sites > Active sites > Membership",
+   "ps": "Set-SPOUser -Site https://contoso.sharepoint.com/sites/marketing -LoginName melissa.kerr@contoso.com -IsSiteCollectionAdmin $true",
+   "steps": [
+    "Active sites でサイトを選ぶ",
+    "コマンドバーの Membership を選ぶ",
+    "サイト管理者や (グループ接続なら) グループ所有者を追加・削除する",
+    "Save を選ぶ"
+   ],
+   "notes": "チャネルサイトは対象外。主管理者から外した人は追加の管理者として残る。Set-SPOUser は GDAP では使えない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-sites-in-new-admin-center",
+   "msDate": "2025-04-17"
+  },
+  {
+   "id": "SITE-OPS-06",
+   "task": "サイトアドレスを変更する",
+   "when": "随時",
+   "ui": "Sites > Active sites > General > Site address > Edit",
+   "ps": "Start-SPOSiteRename -Identity https://contoso.sharepoint.com/sites/project-x -NewSiteUrl https://contoso.sharepoint.com/sites/project-y -ValidationOnly",
+   "steps": [
+    "利用者に変更日・新 URL・編集停止を周知する",
+    "-ValidationOnly で変更可否を確認する",
+    "サイト詳細の General タブで Site address の Edit を選ぶ",
+    "新アドレスを入力し Save を選ぶ",
+    "ハブ関連付けやアプリの URL を見直す"
+   ],
+   "notes": "変更中 (約 10 分) は読み取り専用。同時に最大 100 サイト。ハブサイト、ロック中・保留中サイトは変更不可。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-site-address",
+   "msDate": "2025-12-22"
+  },
+  {
+   "id": "SITE-OPS-07",
+   "task": "旧アドレスのリダイレクト削除",
+   "when": "随時",
+   "ui": "",
+   "ps": "Remove-SPOSite -Identity https://contoso.sharepoint.com/sites/OldSiteName",
+   "steps": [
+    "Get-SPOSite -Template REDIRECTSITE で一覧を取得する",
+    "Remove-SPOSite で旧 URL のリダイレクトを削除する",
+    "確認で削除を承認する",
+    "旧 URL が 404 を返すことを確認する"
+   ],
+   "notes": "削除後は旧 URL のブックマークやリンクは転送されない。保持ポリシーがあるとエラーになる場合がある。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-redirects",
+   "msDate": "2025-12-22"
+  },
+  {
+   "id": "SITE-OPS-08",
+   "task": "サイトをロックする",
+   "when": "障害時",
+   "ui": "",
+   "ps": "Set-SPOSite -Identity https://contoso.sharepoint.com/sites/site1 -LockState ReadOnly",
+   "steps": [
+    "SharePoint Online Management Shell で接続する",
+    "Set-SPOSite -LockState に ReadOnly または NoAccess を指定する",
+    "必要なら Set-SPOTenant -NoAccessRedirectUrl で転送先を設定する",
+    "解除は -LockState Unlock を指定する"
+   ],
+   "notes": "ルートサイトは不可。サイト閉鎖ポリシーで読み取り専用になったサイトは Unlock で解除できない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-lock-status",
+   "msDate": "2026-06-17"
+  },
+  {
+   "id": "SITE-OPS-09",
+   "task": "ハブサイトを登録する",
+   "when": "初期設定",
+   "ui": "Sites > Active sites > Hub > Register as hub site",
+   "ps": "Register-SPOHubSite https://contoso.sharepoint.com/sites/Marketing -Principals $null",
+   "steps": [
+    "Active sites でサイトを選ぶ",
+    "Hub から Register as hub site を選ぶ",
+    "表示名と関連付けを許可するユーザー・グループを入力する",
+    "Save を選ぶ"
+   ],
+   "notes": "組織あたり最大 2,000。他ハブに関連付け済みのサイトは不可。許可者を空欄にすると誰でも関連付けできる。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-hub-site",
+   "msDate": "2026-06-24"
+  },
+  {
+   "id": "SITE-OPS-10",
+   "task": "サイトをハブに関連付ける",
+   "when": "随時",
+   "ui": "Sites > Active sites > Hub",
+   "ps": "Add-SPOHubSiteAssociation https://contoso.sharepoint.com/sites/Research -HubSite https://contoso.sharepoint.com/sites/Marketing",
+   "steps": [
+    "Active sites でサイトを選ぶ",
+    "Hub メニューで関連付け先のハブを選ぶ",
+    "変更・解除も同じメニューで行う"
+   ],
+   "notes": "1 サイトが関連付けられるハブは 1 つ。関連付けで権限は変わらない。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-sites-in-new-admin-center",
+   "msDate": "2025-04-17"
+  },
+  {
+   "id": "SITE-OPS-11",
+   "task": "ハブサイトの登録を解除する",
+   "when": "随時",
+   "ui": "Sites > Active sites > Hub > Unregister as hub site",
+   "ps": "Unregister-SPOHubSite -Identity https://contoso.sharepoint.com/sites/Marketing",
+   "steps": [
+    "Active sites でハブサイトを選ぶ",
+    "Hub から Unregister as hub site を選ぶ",
+    "OK を選ぶ"
+   ],
+   "notes": "関連サイトの関連付けは自動解除されない。ハブサイトを削除する前に必ず解除する。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/remove-hub-site",
+   "msDate": "2018-07-11"
+  },
+  {
+   "id": "SITE-OPS-12",
+   "task": "ホームサイトを設定する",
+   "when": "初期設定",
+   "ui": "",
+   "ps": "Set-SPOHomeSite -HomeSiteUrl \"https://contoso.sharepoint.com/sites/homesite\"",
+   "steps": [
+    "コミュニケーションサイトを作成・構築する",
+    "必要ならルートサイトと置換しておく",
+    "ホームサイトに設定する",
+    "全員に共有しグローバルナビゲーションを有効化する"
+   ],
+   "notes": "ホームサイトは 1 つのみ。2026 年 7 月から SharePoint 管理センターで設定する。解除は Remove-SPOHomeSite。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/home-site-plan",
+   "msDate": "2026-07-13"
+  },
+  {
+   "id": "SITE-OPS-13",
+   "task": "ルートサイトを置き換える",
+   "when": "随時",
+   "ui": "Sites > Active sites > Replace site",
+   "ps": "Invoke-SPOSiteSwap -SourceUrl https://contoso.sharepoint.com/sites/CommunicationSite -TargetUrl https://contoso.sharepoint.com -ArchiveUrl https://contoso.sharepoint.com/sites/Archive",
+   "steps": [
+    "start ページの Featured links を控える",
+    "新サイトの権限・共有設定を現ルートと揃える",
+    "Active sites でルートサイトを選び Replace site を選ぶ",
+    "新ルートにするサイトの URL を入力し Save を選ぶ"
+   ],
+   "notes": "対象はコミュニケーションサイトかグループなしモダンチームサイト。ハブ・ハブ関連は不可。置換後は検索の再クロールが必要。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/modern-root-site",
+   "msDate": "2026-06-25"
+  },
+  {
+   "id": "SITE-OPS-14",
+   "task": "ユーザーのサイト作成を制限",
+   "when": "初期設定",
+   "ui": "Settings > Site creation",
+   "ps": "Set-SPORestrictedSiteCreation -SiteType SharePoint -RestrictedSiteCreationGroups \"00aa00aa-bb11-cc22-dd33-44ee44ee44ee\"",
+   "steps": [
+    "Settings > Site creation で Users can create SharePoint sites を設定する",
+    "SAM がある場合 Set-SPORestrictedSiteCreation -Enabled $true で有効化する",
+    "-Mode で Deny か Allow を選ぶ",
+    "サイト種別ごとにセキュリティグループの Object ID を指定する",
+    "Get-SPORestrictedSiteCreation で確認する"
+   ],
+   "notes": "グループ作成は別途制限が必要。制限付き作成は SAM Plan 1 が必要で種別ごと最大 10 グループ。モード切替で既存構成は消える。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-site-creation",
+   "msDate": "2026-09-02"
+  },
+  {
+   "id": "SITE-OPS-15",
+   "task": "SharePoint ドメインを変更",
+   "when": "随時",
+   "ui": "",
+   "ps": "Start-SPOTenantRename -DomainName \"fabrikam\" -ScheduledDateTime \"2021-12-31T10:25:00\"",
+   "steps": [
+    "新しい .onmicrosoft.com ドメインを Domains ページで追加し Healthy を確認する",
+    "Deleted sites の復元やロック中サイトを見直す",
+    "Start-SPOTenantRename で 24 時間以上先・30 日以内に予約する",
+    "Get-SPOTenantRenameStatus で状況を監視する",
+    "ファイアウォールやアプリの URL を見直す"
+   ],
+   "notes": "生涯 2 回まで、元の名前には戻せない。Multi-Geo や特別クラウドでは不可。旧ドメインのリダイレクトは 1 年で失効。",
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name",
+   "msDate": "2026-07-29"
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-admin-role",
+   "title": "About the SharePoint Administrator role in Microsoft 365 - SharePoint in Microsoft 365",
+   "msDate": "2025-05-29"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-sites-in-new-admin-center",
+   "title": "Manage sites in the SharePoint admin center - SharePoint in Microsoft 365",
+   "msDate": "2025-04-17"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/customize-admin-center-site-list",
+   "title": "Customize the SharePoint admin center site list - SharePoint in Microsoft 365",
+   "msDate": "2018-07-11"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-site-collection",
+   "title": "Create a site - SharePoint in Microsoft 365",
+   "msDate": "2026-06-24"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/delete-site-collection",
+   "title": "Delete a site - SharePoint in Microsoft 365",
+   "msDate": "2024-05-28"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restore-deleted-site-collection",
+   "title": "Restore deleted sites - SharePoint in Microsoft 365",
+   "msDate": "2025-05-29"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-collection-administrators",
+   "title": "Manage site admins - SharePoint in Microsoft 365",
+   "msDate": "2024-11-14"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-creation",
+   "title": "Manage site creation in SharePoint - SharePoint in Microsoft 365",
+   "msDate": "2025-05-29"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-site-creation",
+   "title": "Restrict OneDrive and SharePoint site creation by users - SharePoint in Microsoft 365",
+   "msDate": "2026-09-02"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-site-creation-by-apps",
+   "title": "Restrict OneDrive and SharePoint site creation by apps - SharePoint in Microsoft 365",
+   "msDate": "2026-05-14"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-site-address",
+   "title": "Change a site address - SharePoint in Microsoft 365",
+   "msDate": "2025-12-22"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-site-redirects",
+   "title": "Manage site redirects - SharePoint in Microsoft 365",
+   "msDate": "2025-12-22"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-lock-status",
+   "title": "Lock and unlock sites - SharePoint in Microsoft 365",
+   "msDate": "2026-06-17"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/modern-root-site",
+   "title": "Modernize your root site - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/home-site-plan",
+   "title": "Plan, build, and launch a SharePoint home site for your organization - SharePoint in Microsoft 365",
+   "msDate": "2026-07-13"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name",
+   "title": "Change your SharePoint domain name - SharePoint in Microsoft 365",
+   "msDate": "2026-07-29"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-app-bar",
+   "title": "Set up global navigation in the SharePoint app bar - SharePoint in Microsoft 365",
+   "msDate": "2026-10-06"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/organization-news-site",
+   "title": "Create an organization news site - SharePoint in Microsoft 365",
+   "msDate": "2019-05-22"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/teams-connected-sites",
+   "title": "Teams and SharePoint integration - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/manage-teams-sharepoint-experiences",
+   "title": "Manage settings and permissions when SharePoint and Teams are integrated - SharePoint in Microsoft 365",
+   "msDate": "2024-05-07"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/guide-to-sharepoint-modern-experience",
+   "title": "Guide to the modern experience in SharePoint - SharePoint in Microsoft 365",
+   "msDate": "2026-06-24"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/planning-hub-sites",
+   "title": "Planning your SharePoint hub sites - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/create-hub-site",
+   "title": "Create a hub site in SharePoint - SharePoint in Microsoft 365",
+   "msDate": "2026-06-24"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/remove-hub-site",
+   "title": "Remove a hub site - SharePoint in Microsoft 365",
+   "msDate": "2018-07-11"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/set-up-site-design-hub-site",
+   "title": "Set up a site template for your hub site - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/brand-center-overview",
+   "title": "SharePoint Brand Center - SharePoint in Microsoft 365",
+   "msDate": "2025-04-18"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/organization-assets-library",
+   "title": "Create an organization assets library - SharePoint in Microsoft 365",
+   "msDate": "2026-04-03"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/site-theme",
+   "title": "Site theme - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/information-architecture-modern-experience",
+   "title": "Introduction to SharePoint information architecture - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/plan-navigation-modern-experience",
+   "title": "Plan and implement SharePoint site navigation - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/classic-user-created-page-deprecation",
+   "title": "Deprecation of Classic SharePoint Pages - SharePoint in Microsoft 365",
+   "msDate": "2026-08-24"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/modernize-classic-team-site",
+   "title": "Enable the communication site experience on classic team sites - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/enable-new-sharepoint-experience",
+   "title": "New SharePoint experience - SharePoint in Microsoft 365",
+   "msDate": "2026-07-27"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/homesites/sharepoint-app-in-teams-overview",
+   "title": "Overview: SharePoint app in Teams - SharePoint in Microsoft 365",
+   "msDate": "2026-06-23"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/let-users-create-modern-site-pages",
+   "title": "Allow users to create modern pages - SharePoint in Microsoft 365",
+   "msDate": "2026-06-25"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/hide-app-tiles-on-app-launcher",
+   "title": "Hide the OneDrive and SharePoint app tiles - SharePoint in Microsoft 365",
+   "msDate": "2018-07-11"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/sharepoint/dev/declarative-customization/site-design-overview",
+   "title": "SharePoint site template and site script overview",
+   "msDate": "2025-01-22"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo",
+   "title": "Microsoft 365 Multi-Geo: Overview and requirements - Microsoft 365 Enterprise",
+   "msDate": "2026-10-08"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/new-sposite",
+   "title": "New-SPOSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/remove-sposite",
+   "title": "Remove-SPOSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/restore-spodeletedsite",
+   "title": "Restore-SPODeletedSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+   "title": "Set-SPOSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/register-spohubsite",
+   "title": "Register-SPOHubSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/start-spositerename",
+   "title": "Start-SPOSiteRename (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite",
+   "title": "Set-SPOHomeSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/remove-spohomesite",
+   "title": "Remove-SPOHomeSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spodeletedsite",
+   "title": "Get-SPODeletedSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/remove-spodeletedsite",
+   "title": "Remove-SPODeletedSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/unregister-spohubsite",
+   "title": "Unregister-SPOHubSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/add-spohubsiteassociation",
+   "title": "Add-SPOHubSiteAssociation (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-sposite",
+   "title": "Get-SPOSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spouser",
+   "title": "Set-SPOUser (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/start-spotenantrename",
+   "title": "Start-SPOTenantRename (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/add-spoorgassetslibrary",
+   "title": "Add-SPOOrgAssetsLibrary (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spoorgnewssite",
+   "title": "Set-SPOOrgNewsSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/invoke-spositeswap",
+   "title": "Invoke-SPOSiteSwap (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/enable-spocommsite",
+   "title": "Enable-SPOCommSite (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sporestrictedsitecreation",
+   "title": "Set-SPORestrictedSiteCreation (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+   "title": "Set-SPOTenant (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": "2026-09-23"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spositerenamestate",
+   "title": "Get-SPOSiteRenameState (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/add-spositedesign",
+   "title": "Add-SPOSiteDesign (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/add-spotenantcdnorigin",
+   "title": "Add-SPOTenantCdnOrigin (Microsoft.Online.SharePoint.PowerShell)",
+   "msDate": ""
+  }
+ ],
+ "unverified": [
+  "PowerShell コマンドレットのリファレンスページには ms.date が無く、ops の msDate は手順の出典記事の日付を入れた。",
+  "Set-SPOSiteAdmin というコマンドレットのページは存在しなかった (404)。サイト管理者の追加は Set-SPOUser -IsSiteCollectionAdmin で記載。",
+  "manage-sites-in-new-admin-center と delete-site-collection は ms.date (2025-04-17 / 2024-05-28) とページ末尾の Last updated (2026-01-13 / 2024-07-19) が異なる。msDate には ms.date を採用。",
+  "restricted-site-creation では Team 種別を『クラシックのチームサイトのみ』、restricted-site-creation-by-apps では『グループ接続とクラシック』と説明しており、ページ間で対象範囲の書き方が異なる。",
+  "ホームサイトを SharePoint 管理センターで設定する具体的な画面名 (2026 年 7 月以降) は今回のページでは確認できず、ops の ui は空欄にした。",
+  "サイトアドレス変更の BCS 既知の問題がいつ解消されるかはページに記載がない。",
+  "Multi-Geo 時のサイトの地域移動 (Start-SPOSiteContentMove 等) は今回の対象ページに含めておらず未確認。",
+  "organization-news-site の ms.date は 2019-05-22 と古く、上限 100 個が現在も有効かは他ページで裏付けていない。"
+ ]
+}
