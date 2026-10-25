@@ -1,0 +1,3480 @@
+{
+ "system": "管理者クエスト SharePoint 編 ～仕様を確かめて運用する～",
+ "doc": "機能説明書",
+ "subtitle": "Microsoft Learn で確かめた SharePoint 管理の事実を、ドット絵の物語・仕様書庫・運用手順・工房で学び、Learn の更新に追いつく",
+ "out": "../機能説明書.pdf",
+ "cover": [
+  [
+   "版数",
+   "第 1.0 版"
+  ],
+  [
+   "発行日",
+   "2026-10-25"
+  ],
+  [
+   "対象",
+   "管理者クエスト SharePoint 編 1.0.0 (SpQuest.exe)"
+  ],
+  [
+   "動作環境",
+   "Windows 10/11・.NET 10 (net10.0-windows)"
+  ]
+ ],
+ "history": [
+  [
+   "第 1.0 版",
+   "2026-10-25",
+   "初版"
+  ]
+ ],
+ "chapters": [
+  {
+   "title": "はじめに",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "本書の目的",
+     "break": false,
+     "blocks": [
+      {
+       "p": "本書は「管理者クエスト SharePoint 編 ～仕様を確かめて運用する～」(以下、本アプリ) の全画面と機能を、画面イメージとともに説明する。全ステージの全場面・クイズ・用語・仕様書庫・運用手順・工房・Learn 更新センターの操作を網羅する。"
+      }
+     ]
+    },
+    {
+     "title": "システムの概要",
+     "break": false,
+     "blocks": [
+      {
+       "p": "Microsoft 365 の SharePoint 管理者が、SharePoint (サイト・リスト・ライブラリ・共有・権限・容量・バージョン・セキュリティ・検索・アプリ・PowerShell・運用) の仕様を確かめながら運用管理を進められるようにする、384×216 ドットのゲーム風アプリケーションである。"
+      },
+      {
+       "items": [
+        [
+         "ぼうけん",
+         "10 ステージ・60 場面の物語と各ステージ末のクイズ (計 30 問)。台詞ごとに根拠の事実 ID を表示"
+        ],
+        [
+         "仕様書庫 (S)",
+         "Learn で確かめた事実 607 件を 6 分野で読む。管理シェルの全コマンドレット 310 個と Set-SPOTenant 246・Set-SPOSite 97 のパラメーター"
+        ],
+        [
+         "運用手順 (O)",
+         "管理者の作業 87 個を時期別に。PowerShell の例 59 個 (クリップボードへ写せる)"
+        ],
+        [
+         "工房 (L)",
+         "Learn の決まりで動く模型: 共有・権限・容量・版・上限、運用キットの書き出し"
+        ],
+        [
+         "Learn 更新センター (U)",
+         "目次・コマンドレット一覧・最大 450 ページを取り直して控えと比べ、事実ごとに照合語を調べる。値は人が確かめて確認済み・書き換えを選ぶ"
+        ],
+        [
+         "用語ずかん (G)",
+         "クリアしたステージの用語 (全 50 語)"
+        ],
+        [
+         "コマンドライン",
+         "--refresh で Learn の確認とレポートの書き出し (定期実行用)、--shots で全画面の撮影"
+        ]
+       ],
+       "head": "機能"
+      },
+      {
+       "note": "仕様はすべて Microsoft Learn (英語版) で 2026-10-12 に確かめた事実で、1 件ずつ出典 URL・ms.date・照合語を持つ。PowerShell はコマンドレットのリファレンスで存在を確かめたものだけで、実際のテナントでは動かしていない。"
+      }
+     ]
+    },
+    {
+     "title": "動作環境",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "OS",
+          "Windows 10 / 11"
+         ],
+         [
+          "ランタイム",
+          ".NET 10 (net10.0-windows)。外部 NuGet パッケージなし"
+         ],
+         [
+          "画面",
+          "384×216 を整数倍で拡大 (初期 3 倍)"
+         ],
+         [
+          "通信",
+          "Learn 更新センター (U)・--refresh のときだけ learn.microsoft.com へ HTTPS。Enter で Learn のページを既定のブラウザーで開く"
+         ]
+        ],
+        "widths": [
+         "35mm",
+         "145mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "起動と終了",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "デスクトップの「管理者クエスト SharePoint 編」、または 起動.cmd で起動する (dist が無ければ発行してから起動)。インストーラー・初回設定は無い。",
+        "進み具合は %APPDATA%\\SpQuest\\progress.json、Learn の確認結果と管理者の確認は %APPDATA%\\SpQuest\\ に保存される。",
+        "終了はタイトルの「おわる」・タイトルで Esc・窓を閉じる。"
+       ]
+      },
+      {
+       "img": "img/w00_window.png",
+       "cap": "起動直後の窓",
+       "desc": "タイトル画面が窓いっぱいに表示される。下に事実・運用作業・見張るページの数と、最後の確認の状態が出る。",
+       "width": "70%"
+      }
+     ]
+    },
+    {
+     "title": "用語",
+     "break": false,
+     "blocks": [
+      {
+       "items": [
+        [
+         "事実 (SpecFact)",
+         "Learn で確かめた 1 つの仕様。ID (例 LIM-001)・値・補足・照合語・出典 URL・ms.date を持つ"
+        ],
+        [
+         "照合語",
+         "出典の本文にその綴りで出てくる語。取り直した本文にあるかで値の変化を疑う"
+        ],
+        [
+         "ms.date",
+         "Learn のページの更新日 (meta)。無いページは updated_at を使う"
+        ],
+        [
+         "控え",
+         "出荷時に埋め込んだ仕様 (spec.json)。書き換えず、確認結果と管理者の確認を重ねて見せる"
+        ],
+        [
+         "要確認",
+         "ページ更新あり・語が見当たらない・ページに問題 のいずれか"
+        ],
+        [
+         "運用キット",
+         "運用手順書 HTML・仕様一覧 CSV・PowerShell 2 本・コマンドレット一覧・確かめきれなかったことの 6 ファイル"
+        ]
+       ],
+       "head": "用語"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "画面構成",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "画面一覧",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ID",
+         "画面",
+         "クラス",
+         "入り方",
+         "内容"
+        ],
+        "rows": [
+         [
+          "SC-01",
+          "タイトル",
+          "TitleScene",
+          "起動時",
+          "メニュー 7 項目"
+         ],
+         [
+          "SC-02",
+          "マップ",
+          "MapScene",
+          "ぼうけん",
+          "10 ステージ"
+         ],
+         [
+          "SC-03",
+          "ステージ",
+          "StageScene",
+          "マップで Enter",
+          "物語 60 場面"
+         ],
+         [
+          "SC-04",
+          "クイズ",
+          "QuizScene",
+          "ステージの後",
+          "3 択 × 3 問"
+         ],
+         [
+          "SC-05",
+          "結果",
+          "ResultScene",
+          "クイズの後",
+          "得点・★"
+         ],
+         [
+          "SC-06",
+          "用語ずかん",
+          "GlossaryScene",
+          "G",
+          "用語"
+         ],
+         [
+          "SC-07",
+          "仕様書庫",
+          "LibraryScene",
+          "S・ステージで I",
+          "6 分野 + コマンド + 引数の 8 タブ"
+         ],
+         [
+          "SC-08",
+          "運用手順",
+          "OpsScene",
+          "O",
+          "時期 8 タブ"
+         ],
+         [
+          "SC-09",
+          "工房",
+          "LabScene",
+          "L",
+          "共有・権限・容量・版・上限・キット"
+         ],
+         [
+          "SC-10",
+          "Learn 更新センター",
+          "UpdateScene",
+          "U",
+          "概要・ページ・事実・目次の差分・コマンドの差分"
+         ],
+         [
+          "SC-11",
+          "入力ダイアログ",
+          "InputDialog",
+          "書庫・更新センターで E",
+          "値と理由の入力"
+         ],
+         [
+          "SC-12",
+          "操作説明",
+          "Ui.Help",
+          "F1",
+          "キー一覧"
+         ]
+        ],
+        "widths": [
+         "14mm",
+         "30mm",
+         "30mm",
+         "40mm",
+         "66mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "画面遷移",
+     "break": false,
+     "blocks": [
+      {
+       "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 430\" width=\"700\" height=\"430\" font-family=\"Yu Gothic UI, Meiryo, sans-serif\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#52606d\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"700\" height=\"430\" fill=\"#ffffff\"/><line x1=\"290\" y1=\"53\" x2=\"140\" y2=\"102\" stroke=\"#52606d\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><text x=\"215\" y=\"75\" font-size=\"10\" fill=\"#323f4b\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">Enter</text><line x1=\"370\" y1=\"54\" x2=\"410\" y2=\"110\" stroke=\"#52606d\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><text x=\"390\" y=\"79\" font-size=\"10\" fill=\"#323f4b\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">O</text><line x1=\"408\" y1=\"54\" x2=\"542\" y2=\"110\" stroke=\"#52606d\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><text x=\"475\" y=\"79\" font-size=\"10\" fill=\"#323f4b\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">L</text><line x1=\"363\" y1=\"54\" x2=\"427\" y2=\"230\" stroke=\"#52606d\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><text x=\"395\" y=\"139\" font-size=\"10\" fill=\"#323f4b\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">U</text><line x1=\"344\" y1=\"54\" x2=\"276\" y2=\"190\" stroke=\"#52606d\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><text x=\"310\" y=\"119\" font-size=\"10\" fill=\"#323f4b\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">S</text><line x1=\"80\" y1=\"144\" x2=\"80\" y2=\"190\" stroke=\"#52606d\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><text x=\"80\" y=\"164\" font-size=\"10\" fill=\"#323f4b\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">Enter</text><line x1=\"80\" y1=\"234\" x2=\"80\" y2=\"280\" stroke=\"#52606d\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><line x1=\"80\" y1=\"324\" x2=\"80\" y2=\"370\" stroke=\"#52606d\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><line x1=\"80\" y1=\"370\" x2=\"80\" y2=\"144\" stroke=\"#52606d\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><line x1=\"140\" y1=\"212\" x2=\"200\" y2=\"212\" stroke=\"#52606d\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><text x=\"170\" y=\"209\" font-size=\"10\" fill=\"#323f4b\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">I</text><line x1=\"100\" y1=\"144\" x2=\"245\" y2=\"300\" stroke=\"#52606d\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><text x=\"172\" y=\"219\" font-size=\"10\" fill=\"#323f4b\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">G</text><line x1=\"510\" y1=\"252\" x2=\"540\" y2=\"252\" stroke=\"#52606d\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><text x=\"525\" y=\"249\" font-size=\"10\" fill=\"#323f4b\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">E</text><line x1=\"445\" y1=\"274\" x2=\"470\" y2=\"330\" stroke=\"#52606d\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><text x=\"458\" y=\"299\" font-size=\"10\" fill=\"#323f4b\" text-anchor=\"middle\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">Enter / W</text><rect x=\"290\" y=\"10\" width=\"130\" height=\"44\" rx=\"6\" fill=\"#e6edf7\" stroke=\"#7b8794\"/><text x=\"355.0\" y=\"29.0\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2933\" text-anchor=\"middle\">タイトル</text><text x=\"355.0\" y=\"44.0\" font-size=\"9.5\" fill=\"#52606d\" text-anchor=\"middle\">TitleScene</text><rect x=\"20\" y=\"100\" width=\"120\" height=\"44\" rx=\"6\" fill=\"#e6edf7\" stroke=\"#7b8794\"/><text x=\"80.0\" y=\"119.0\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2933\" text-anchor=\"middle\">マップ</text><text x=\"80.0\" y=\"134.0\" font-size=\"9.5\" fill=\"#52606d\" text-anchor=\"middle\">MapScene</text><rect x=\"20\" y=\"190\" width=\"120\" height=\"44\" rx=\"6\" fill=\"#e6edf7\" stroke=\"#7b8794\"/><text x=\"80.0\" y=\"209.0\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2933\" text-anchor=\"middle\">ステージ</text><text x=\"80.0\" y=\"224.0\" font-size=\"9.5\" fill=\"#52606d\" text-anchor=\"middle\">StageScene</text><rect x=\"20\" y=\"280\" width=\"120\" height=\"44\" rx=\"6\" fill=\"#e6edf7\" stroke=\"#7b8794\"/><text x=\"80.0\" y=\"299.0\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2933\" text-anchor=\"middle\">クイズ</text><text x=\"80.0\" y=\"314.0\" font-size=\"9.5\" fill=\"#52606d\" text-anchor=\"middle\">QuizScene</text><rect x=\"20\" y=\"370\" width=\"120\" height=\"44\" rx=\"6\" fill=\"#e6edf7\" stroke=\"#7b8794\"/><text x=\"80.0\" y=\"389.0\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2933\" text-anchor=\"middle\">結果</text><text x=\"80.0\" y=\"404.0\" font-size=\"9.5\" fill=\"#52606d\" text-anchor=\"middle\">ResultScene</text><rect x=\"200\" y=\"190\" width=\"130\" height=\"44\" rx=\"6\" fill=\"#e6edf7\" stroke=\"#7b8794\"/><text x=\"265.0\" y=\"209.0\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2933\" text-anchor=\"middle\">仕様書庫</text><text x=\"265.0\" y=\"224.0\" font-size=\"9.5\" fill=\"#52606d\" text-anchor=\"middle\">LibraryScene (S)</text><rect x=\"360\" y=\"110\" width=\"130\" height=\"44\" rx=\"6\" fill=\"#e6edf7\" stroke=\"#7b8794\"/><text x=\"425.0\" y=\"129.0\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2933\" text-anchor=\"middle\">運用手順</text><text x=\"425.0\" y=\"144.0\" font-size=\"9.5\" fill=\"#52606d\" text-anchor=\"middle\">OpsScene (O)</text><rect x=\"520\" y=\"110\" width=\"150\" height=\"44\" rx=\"6\" fill=\"#e6edf7\" stroke=\"#7b8794\"/><text x=\"595.0\" y=\"129.0\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2933\" text-anchor=\"middle\">工房</text><text x=\"595.0\" y=\"144.0\" font-size=\"9.5\" fill=\"#52606d\" text-anchor=\"middle\">LabScene (L)</text><rect x=\"360\" y=\"230\" width=\"150\" height=\"44\" rx=\"6\" fill=\"#e6edf7\" stroke=\"#7b8794\"/><text x=\"435.0\" y=\"249.0\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2933\" text-anchor=\"middle\">Learn 更新センター</text><text x=\"435.0\" y=\"264.0\" font-size=\"9.5\" fill=\"#52606d\" text-anchor=\"middle\">UpdateScene (U)</text><rect x=\"200\" y=\"300\" width=\"130\" height=\"44\" rx=\"6\" fill=\"#e6edf7\" stroke=\"#7b8794\"/><text x=\"265.0\" y=\"319.0\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2933\" text-anchor=\"middle\">用語ずかん</text><text x=\"265.0\" y=\"334.0\" font-size=\"9.5\" fill=\"#52606d\" text-anchor=\"middle\">GlossaryScene (G)</text><rect x=\"540\" y=\"230\" width=\"140\" height=\"44\" rx=\"6\" fill=\"#fff8e1\" stroke=\"#7b8794\"/><text x=\"610.0\" y=\"249.0\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2933\" text-anchor=\"middle\">入力ダイアログ</text><text x=\"610.0\" y=\"264.0\" font-size=\"9.5\" fill=\"#52606d\" text-anchor=\"middle\">InputDialog (E)</text><rect x=\"380\" y=\"330\" width=\"200\" height=\"44\" rx=\"6\" fill=\"#f4f6f8\" stroke=\"#7b8794\"/><text x=\"480.0\" y=\"349.0\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2933\" text-anchor=\"middle\">既定のブラウザー</text><text x=\"480.0\" y=\"364.0\" font-size=\"9.5\" fill=\"#52606d\" text-anchor=\"middle\">Learn のページ・レポート</text></svg>",
+       "cap": "画面遷移",
+       "desc": "タイトルからマップ→ステージ→クイズ→結果と進む。仕様書庫・運用手順・工房・更新センター・用語ずかんはタイトルとマップからキー 1 つで開き、Esc で元の画面へもどる。ステージ中の I は台詞の根拠を書庫で開き、もどるとそのコマへ帰る。"
+      }
+     ]
+    },
+    {
+     "title": "共通の操作",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "キー・操作",
+         "動作"
+        ],
+        "rows": [
+         [
+          "Enter / Space / Z / クリック",
+          "すすむ・決定"
+         ],
+         [
+          "← / Backspace / 右クリック",
+          "1 コマもどる (ステージ)・前の画面へ"
+         ],
+         [
+          "↑ ↓",
+          "選ぶ"
+         ],
+         [
+          "←→ / Tab",
+          "タブ (分野・時期・道具) の切り替え (書庫・運用手順・工房・更新センター)"
+         ],
+         [
+          "A",
+          "自動再生 ON/OFF (ステージ)"
+         ],
+         [
+          "Esc",
+          "マップ・タイトルへもどる (タイトルでは終了)"
+         ],
+         [
+          "S / O / L / U / G",
+          "仕様書庫 / 運用手順 / 工房 / Learn 更新センター / 用語ずかん (タイトル・マップから)"
+         ],
+         [
+          "I",
+          "ステージ中、台詞の根拠の事実を仕様書庫で開く"
+         ],
+         [
+          "M",
+          "音 ON/OFF"
+         ],
+         [
+          "+ / -",
+          "文字の速さ (10〜120 文字/秒)"
+         ],
+         [
+          "F11",
+          "全画面"
+         ],
+         [
+          "F12",
+          "今の画面を「ピクチャ\\SpQuest」へ保存"
+         ],
+         [
+          "F1",
+          "操作説明"
+         ]
+        ],
+        "widths": [
+         "50mm",
+         "130mm"
+        ]
+       }
+      },
+      {
+       "img": "img/w01_help.png",
+       "cap": "操作説明 (F1)",
+       "desc": "どの画面でも F1 で操作説明を重ねて表示する。F1・Esc・Enter・クリックで閉じる。",
+       "width": "70%"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "タイトル画面",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "概要",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/00_title.png",
+       "cap": "タイトル画面",
+       "desc": "中央のメニュー 7 項目から各機能へ進む。下に控えの件数と、Learn の確認の状態・総得点が出る。",
+       "width": "78%"
+      },
+      {
+       "img": "img/98_title_after.png",
+       "cap": "Learn の確認後のタイトル",
+       "desc": "確認後は最後の確認日時と要確認の件数を橙色で表示する (画面は通信しない見本の Learn で確認した結果)。",
+       "width": "78%"
+      },
+      {
+       "items": [
+        [
+         "ぼうけんを はじめる",
+         "マップへ"
+        ],
+        [
+         "仕様書庫",
+         "S"
+        ],
+        [
+         "運用手順",
+         "O"
+        ],
+        [
+         "工房 (シミュレーター)",
+         "L"
+        ],
+        [
+         "Learn 更新センター",
+         "U"
+        ],
+        [
+         "用語ずかん",
+         "G"
+        ],
+        [
+         "おわる",
+         "終了 (Esc)"
+        ],
+        [
+         "下の 2 行",
+         "事実・運用作業・見張るページの数と調査日 / 最後の確認・要確認件数 (未確認なら「更新の確認: まだ」)・F1・総得点"
+        ]
+       ],
+       "head": "表示・メニュー"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "マップ",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "概要",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/01_map.png",
+       "cap": "マップ",
+       "desc": "10 のステージが 8 つの地方 (地図・サイト・リスト・共有・容量・統制・運用・更新) に並ぶ。下の窓に選んだステージの題・目標・最高点が出る。",
+       "width": "78%"
+      },
+      {
+       "p": "←→ (↑↓) で選び Enter で出発。ステージ 1 は最初から、それ以外は前のステージをクリアすると選べる。S・O・U・G・L で各画面へ、Esc でタイトルへ。クリア済みは黄色で ★ (0〜3) が付く。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ステージ画面",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "画面の見かた",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/s05_01_sh_levels.png",
+       "cap": "ステージ画面 (例: STAGE 5)",
+       "desc": "上にアニメーション、下の会話窓に話し手と台詞が 1 文字ずつ出る。絵の右下に台詞の根拠の事実 ID (最大 3 つ) と「(I)」が出る。",
+       "width": "78%"
+      },
+      {
+       "items": [
+        [
+         "上の帯",
+         "STAGE 番号と題・進み具合・場面番号 (自動再生中は AUTO)"
+        ],
+        [
+         "根拠の札",
+         "通常は「根拠 ID… (I)」。根拠の事実が要確認になると橙色の「Learn 更新あり (I で確認)」"
+        ],
+        [
+         "会話窓",
+         "話し手 (ピコ・SharePoint・管理センター・PowerShell・Learn) と台詞"
+        ]
+       ],
+       "head": "表示"
+      },
+      {
+       "table": {
+        "head": [
+         "操作",
+         "動作"
+        ],
+        "rows": [
+         [
+          "Enter / Space / Z / → / クリック",
+          "台詞を出しきる → 次の場面。最後の次はクイズ"
+         ],
+         [
+          "← / Backspace / 右クリック",
+          "1 場面もどる"
+         ],
+         [
+          "A",
+          "自動再生"
+         ],
+         [
+          "I",
+          "根拠の 1 つ目の事実を仕様書庫で開く (もどるとこの場面へ)"
+         ],
+         [
+          "Esc",
+          "マップへ"
+         ]
+        ],
+        "widths": [
+         "60mm",
+         "120mm"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ステージの全場面",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "ステージ一覧",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "STAGE",
+         "題",
+         "地方",
+         "目標",
+         "場面",
+         "問"
+        ],
+        "rows": [
+         [
+          "1",
+          "管理者の地図",
+          "地図",
+          "SharePoint 管理者のロールでできること・できないことを知る",
+          "6",
+          "3"
+         ],
+         [
+          "2",
+          "サイトの種類と作成",
+          "サイト",
+          "チーム・コミュニケーション・ハブの違いと、作成の制御を知る",
+          "6",
+          "3"
+         ],
+         [
+          "3",
+          "サイトの一生",
+          "サイト",
+          "削除・復元・アドレス変更・ロック・ハブの決まりを知る",
+          "6",
+          "3"
+         ],
+         [
+          "4",
+          "リストとライブラリ",
+          "リスト",
+          "リスト・ファイル・同期・メタデータ・検索の上限を知る",
+          "6",
+          "3"
+         ],
+         [
+          "5",
+          "共有の 4 段階",
+          "共有",
+          "外部共有の段階・リンクの種類・ゲストの期限を知る",
+          "6",
+          "3"
+         ],
+         [
+          "6",
+          "権限と継承",
+          "共有",
+          "権限レベル・既定のグループ・継承と固有の権限を知る",
+          "6",
+          "3"
+         ],
+         [
+          "7",
+          "容量とバージョン",
+          "容量",
+          "テナントの容量・ごみ箱・バージョン履歴の決まりを知る",
+          "6",
+          "3"
+         ],
+         [
+          "8",
+          "アクセスの統制",
+          "統制",
+          "端末・場所・時間でアクセスを絞り、共有しすぎを防ぐ",
+          "6",
+          "3"
+         ],
+         [
+          "9",
+          "日々の運用",
+          "運用",
+          "正常性・予告・レポート・監査・OneDrive の後始末を回す",
+          "6",
+          "3"
+         ],
+         [
+          "10",
+          "変化に追いつく",
+          "更新",
+          "仕様の変化を Learn の更新から見つけて、確かめ直す",
+          "6",
+          "3"
+         ]
+        ],
+        "widths": [
+         "13mm",
+         "36mm",
+         "16mm",
+         "95mm",
+         "10mm",
+         "10mm"
+        ]
+       }
+      },
+      {
+       "p": "計 60 場面・30 問・50 語。以下、ステージごとに全場面の画面と台詞を載せる。"
+      }
+     ]
+    },
+    {
+     "title": "STAGE 1  管理者の地図",
+     "break": true,
+     "blocks": [
+      {
+       "p": "地方: 地図　マップ上の名前: 管理者の詰所　目標: SharePoint 管理者のロールでできること・できないことを知る"
+      },
+      {
+       "p": "6 場面とクイズ 3 問、用語 5 語。台詞ごとに根拠の事実 ID が右下に出て、I キーで仕様書庫のその事実を開ける。"
+      },
+      {
+       "img": "img/s01_01_map_intro.png",
+       "cap": "STAGE 1 場面 1/6 「map_intro」",
+       "desc": "ピコ: ようこそ。君は今日から SharePoint 管理者だ。仕事はサイト・リスト・共有・容量・統制・運用。仕様はぜんぶ Microsoft Learn で確かめてある。 (根拠: SITE-001)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s01_02_map_role.png",
+       "cap": "STAGE 1 場面 2/6 「map_role」",
+       "desc": "管理センター: SharePoint Administrator はサイトの作成と管理、サイト管理者の指定、共有の設定、Microsoft 365 グループの管理ができる。ロールの変更が効くまで約 1 時間。 (根拠: SITE-001, SITE-002)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s01_03_map_noaccess.png",
+       "cap": "STAGE 1 場面 3/6 「map_noaccess」",
+       "desc": "ピコ: ただし管理者でも、全サイトや各人の OneDrive に自動では入れない。必要なら自分に権限を付ける。逆にサイト管理者は管理ロールなしで、管理センターには入れない。 (根拠: SITE-003, SITE-004)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s01_04_map_center.png",
+       "cap": "STAGE 1 場面 4/6 「map_center」",
+       "desc": "管理センター: 私が SharePoint 管理センター。URL は https://<テナント>-admin.sharepoint.com の形。Active sites に全サイトが並ぶ。 (根拠: OPS-005, SITE-098)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s01_05_map_shell.png",
+       "cap": "STAGE 1 場面 5/6 「map_shell」",
+       "desc": "PowerShell: 私は SharePoint Online 管理シェル。モジュールは Microsoft.Online.SharePoint.PowerShell。PowerShell 7 では -UseWindowsPowerShell を付けて読み込む。 (根拠: OPS-001, OPS-004)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s01_06_map_connect.png",
+       "cap": "STAGE 1 場面 6/6 「map_connect」",
+       "desc": "PowerShell: Connect-SPOService で管理センターにつなぐ。接続はセッションごとに 1 つ。MFA のアカウントは -Credential を付けずに、出てくる画面でサインインする。 (根拠: OPS-010, OPS-006)",
+       "width": "64%"
+      }
+     ]
+    },
+    {
+     "title": "STAGE 2  サイトの種類と作成",
+     "break": true,
+     "blocks": [
+      {
+       "p": "地方: サイト　マップ上の名前: サイトの村　目標: チーム・コミュニケーション・ハブの違いと、作成の制御を知る"
+      },
+      {
+       "p": "6 場面とクイズ 3 問、用語 5 語。台詞ごとに根拠の事実 ID が右下に出て、I キーで仕様書庫のその事実を開ける。"
+      },
+      {
+       "img": "img/s02_01_st_types.png",
+       "cap": "STAGE 2 場面 1/6 「st_types」",
+       "desc": "SharePoint: サイトの基本は 3 つ。共同作業のチームサイト、発信のコミュニケーションサイト、つなぐハブサイト。Microsoft 365 グループが付くのはチームサイトだけ。 (根拠: SITE-012, SITE-013)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s02_02_st_flat.png",
+       "cap": "STAGE 2 場面 2/6 「st_flat」",
+       "desc": "SharePoint: 今の SharePoint ではサブサイトは勧めない。話題や仕事ごとに 1 サイトを作って、ハブでまとめる平らな形にする。サブサイトは 1 サイトに 2,000 まで。 (根拠: SITE-014, LIM-024)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s02_03_st_create.png",
+       "cap": "STAGE 2 場面 3/6 「st_create」",
+       "desc": "管理センター: 既定では利用者がコミュニケーションサイトとグループ付きチームサイトを作れる。Settings > Site creation の設定は、グループの作成には効かない。 (根拠: SITE-017, SITE-018)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s02_04_st_restrict.png",
+       "cap": "STAGE 2 場面 4/6 「st_restrict」",
+       "desc": "管理センター: セキュリティグループで作れる人を絞るには SAM Plan 1 が要る。拒否と許可の 2 つの形があり、サイトの種類ごとにグループは 10 個まで。 (根拠: SITE-021, SITE-022, SITE-023)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s02_05_st_template.png",
+       "cap": "STAGE 2 場面 5/6 「st_template」",
+       "desc": "PowerShell: テンプレートの番号は 64 がチームサイト、68 がコミュニケーションサイト、69 がチャネルサイト。サイトテンプレートとサイトスクリプトはそれぞれ 100 個まで。 (根拠: SITE-011, SITE-027)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s02_06_st_channel.png",
+       "cap": "STAGE 2 場面 6/6 「st_channel」",
+       "desc": "SharePoint: Teams でプライベートや共有のチャネルを作ると専用のチャネルサイトができる。権限はチャネルから受け継ぎ、SharePoint では見るだけで管理できない。 (根拠: SITE-092, SITE-093)",
+       "width": "64%"
+      }
+     ]
+    },
+    {
+     "title": "STAGE 3  サイトの一生",
+     "break": true,
+     "blocks": [
+      {
+       "p": "地方: サイト　マップ上の名前: サイトの港　目標: 削除・復元・アドレス変更・ロック・ハブの決まりを知る"
+      },
+      {
+       "p": "6 場面とクイズ 3 問、用語 5 語。台詞ごとに根拠の事実 ID が右下に出て、I キーで仕様書庫のその事実を開ける。"
+      },
+      {
+       "img": "img/s03_01_lf_delete.png",
+       "cap": "STAGE 3 場面 1/6 「lf_delete」",
+       "desc": "管理センター: 消したサイトは 93 日残る。グループ付きなら、グループのほうは 30 日だけ。Remove-SPOSite はごみ箱へ移すだけで、完全に消すのは Remove-SPODeletedSite。 (根拠: SITE-030, SITE-031, SITE-039)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s03_02_lf_restore.png",
+       "cap": "STAGE 3 場面 2/6 「lf_restore」",
+       "desc": "PowerShell: 戻すときは Restore-SPODeletedSite。ごみ箱に同じ URL のサイトがあると New-SPOSite は失敗する。完全に消した URL がまた使えるまで最大 24 時間。 (根拠: OPS-032, SITE-038, SITE-034)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s03_03_lf_rename.png",
+       "cap": "STAGE 3 場面 3/6 「lf_rename」",
+       "desc": "管理センター: サイトのアドレスは変えられる。かかるのは約 10 分で、その間は読み取り専用。一度に 100 サイトまで。/sites から /teams へは動かせない。 (根拠: SITE-045, SITE-046, SITE-044)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s03_04_lf_redirect.png",
+       "cap": "STAGE 3 場面 4/6 「lf_redirect」",
+       "desc": "SharePoint: アドレスを変えると、古いアドレスに転送用のサイト (REDIRECTSITE#0) ができる。古い URL をまた使うには、これを消す。 (根拠: SITE-047)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s03_05_lf_lock.png",
+       "cap": "STAGE 3 場面 5/6 「lf_lock」",
+       "desc": "PowerShell: ロックは Set-SPOSite -LockState で Unlock・ReadOnly・NoAccess の 3 つ。NoAccess は転送先が無ければ 403 になる。ルートサイトはロックできない。 (根拠: SITE-052, SITE-053, SITE-054)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s03_06_lf_hub.png",
+       "cap": "STAGE 3 場面 6/6 「lf_hub」",
+       "desc": "SharePoint: ハブは組織に 2,000 個まで。ハブにつないでも権限は変わらない。ハブどうしは 3 階層までつないで検索・表示できる。 (根拠: SITE-080, SITE-083, SITE-086)",
+       "width": "64%"
+      }
+     ]
+    },
+    {
+     "title": "STAGE 4  リストとライブラリ",
+     "break": true,
+     "blocks": [
+      {
+       "p": "地方: リスト　マップ上の名前: リストの倉庫　目標: リスト・ファイル・同期・メタデータ・検索の上限を知る"
+      },
+      {
+       "p": "6 場面とクイズ 3 問、用語 5 語。台詞ごとに根拠の事実 ID が右下に出て、I キーで仕様書庫のその事実を開ける。"
+      },
+      {
+       "img": "img/s04_01_ls_limits.png",
+       "cap": "STAGE 4 場面 1/6 「ls_limits」",
+       "desc": "SharePoint: リストには 3,000 万件、ライブラリには 3,000 万のファイルとフォルダーが入る。リストとライブラリは 1 サイトに合わせて 2,000 個まで。 (根拠: LIM-021, LIM-023)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s04_02_ls_files.png",
+       "cap": "STAGE 4 場面 2/6 「ls_files」",
+       "desc": "SharePoint: 1 ファイルのアップロードは 250 GB まで。リストの添付は 250 MB まで。フォルダーとファイル名を合わせたパスは 400 文字まで。 (根拠: LIM-037, LIM-038, LIM-040)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s04_03_ls_sync.png",
+       "cap": "STAGE 4 場面 3/6 「ls_sync」",
+       "desc": "ピコ: 同期は 1 つのライブラリで 30 万ファイル以下が目安。サイト間の移動やコピーは 1 回で 100 GB・3 万ファイル以下だ。 (根拠: LIM-041, LIM-042)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s04_04_ls_meta.png",
+       "cap": "STAGE 4 場面 4/6 「ls_meta」",
+       "desc": "管理センター: 用語ストアは Content services > Term store。用語を作れる役割は用語ストア管理者・グループマネージャー・投稿者の 3 つ。 (根拠: CNT-045, CNT-046)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s04_05_ls_ctype.png",
+       "cap": "STAGE 4 場面 5/6 「ls_ctype」",
+       "desc": "管理センター: 管理センターで作ったコンテンツタイプは /sites/ContentTypeHub に置かれる。発行を取り消すと、使っていたサイトのコピーはそのサイトのものに変わる。 (根拠: CNT-051, CNT-052)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s04_06_ls_search.png",
+       "cap": "STAGE 4 場面 6/6 「ls_search」",
+       "desc": "SharePoint: 検索にも上限がある。1 つのアイテムに入れる人とグループが 10,000 を超えると、そのアイテムは誰の検索にも出ない。 (根拠: LIM-072)",
+       "width": "64%"
+      }
+     ]
+    },
+    {
+     "title": "STAGE 5  共有の 4 段階",
+     "break": true,
+     "blocks": [
+      {
+       "p": "地方: 共有　マップ上の名前: 共有の関所　目標: 外部共有の段階・リンクの種類・ゲストの期限を知る"
+      },
+      {
+       "p": "6 場面とクイズ 3 問、用語 5 語。台詞ごとに根拠の事実 ID が右下に出て、I キーで仕様書庫のその事実を開ける。"
+      },
+      {
+       "img": "img/s05_01_sh_levels.png",
+       "cap": "STAGE 5 場面 1/6 「sh_levels」",
+       "desc": "管理センター: 外部共有は 4 段階。Anyone・New and existing guests・Existing guests・Only people in your organization。全体の外部共有は既定でオンだ。 (根拠: SHR-001, SHR-002)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s05_02_sh_clamp.png",
+       "cap": "STAGE 5 場面 2/6 「sh_clamp」",
+       "desc": "ピコ: サイトの設定は組織と同じか、それより狭くしかできない。食い違えば一番狭いものが効く。OneDrive も SharePoint より広くはできない。 (根拠: SHR-003, SHR-004)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s05_03_sh_links.png",
+       "cap": "STAGE 5 場面 3/6 「sh_links」",
+       "desc": "SharePoint: リンクは主に 3 種類。Anyone、組織の人、特定の人。Anyone は認証がいらず、転送でき、誰が使ったかを監査できない。 (根拠: SHR-014, SHR-016)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s05_04_sh_expire.png",
+       "cap": "STAGE 5 場面 4/6 「sh_expire」",
+       "desc": "PowerShell: Anyone リンクの期限は RequireAnonymousLinksExpireInDays で 0〜730 日 (0 は期限なし)。権限はファイルが閲覧・編集、フォルダーはアップロードも。 (根拠: SHR-024, SHR-026)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s05_05_sh_guest.png",
+       "cap": "STAGE 5 場面 5/6 「sh_guest」",
+       "desc": "PowerShell: ゲストのアクセスの期限は 30〜730 日 (ExternalUserExpireInDays)。確認コードで入る人の再認証は 1〜365 日 (EmailAttestationReAuthDays)。 (根拠: SHR-035, SHR-038)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s05_06_sh_b2b.png",
+       "cap": "STAGE 5 場面 6/6 「sh_b2b」",
+       "desc": "Learn: 2026 年 5〜7 月に商用テナントで新しい外部共有の Entra B2B 統合がオンになり、切れない。10 月には SharePoint のワンタイムパスコードが廃止される。 (根拠: SHR-053, SHR-054)",
+       "width": "64%"
+      }
+     ]
+    },
+    {
+     "title": "STAGE 6  権限と継承",
+     "break": true,
+     "blocks": [
+      {
+       "p": "地方: 共有　マップ上の名前: 権限の塔　目標: 権限レベル・既定のグループ・継承と固有の権限を知る"
+      },
+      {
+       "p": "6 場面とクイズ 3 問、用語 5 語。台詞ごとに根拠の事実 ID が右下に出て、I キーで仕様書庫のその事実を開ける。"
+      },
+      {
+       "img": "img/s06_01_pm_levels.png",
+       "cap": "STAGE 6 場面 1/6 「pm_levels」",
+       "desc": "SharePoint: 既定の権限レベルは Full Control・Design・Edit・Contribute・Read・Limited Access など。Full Control と Limited Access は変えることも消すこともできない。 (根拠: SHR-062, SHR-063)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s06_02_pm_groups.png",
+       "cap": "STAGE 6 場面 2/6 「pm_groups」",
+       "desc": "SharePoint: チームサイトには Owners (Full Control)・Members (Edit)・Visitors (Read) ができる。グループ付きのサイトでは、この 3 つの権限は変えられない。 (根拠: SHR-070, SHR-071)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s06_03_pm_inherit.png",
+       "cap": "STAGE 6 場面 3/6 「pm_inherit」",
+       "desc": "ピコ: 下の場所は親の権限を受け継ぐ。継承を切ると親のコピーから始まる。アクセス権の無い人へ共有すると、その文書の継承は自動で切れる。 (根拠: SHR-077, SHR-078)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s06_04_pm_limited.png",
+       "cap": "STAGE 6 場面 4/6 「pm_limited」",
+       "desc": "SharePoint: 1 つのアイテムに権限を付けると、親の場所に制限付きアクセスが自動で付く。画面を正しく出すためのもので、ほかの中身は見えない。 (根拠: SHR-065)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s06_05_pm_scope.png",
+       "cap": "STAGE 6 場面 5/6 「pm_scope」",
+       "desc": "ピコ: ライブラリの固有の権限は最大 50,000、性能のため 5,000 未満がおすすめ。10 万件を超えたフォルダーは継承を切れない。 (根拠: SHR-080, SHR-081)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s06_06_pm_report.png",
+       "cap": "STAGE 6 場面 6/6 「pm_report」",
+       "desc": "管理センター: 共有レポートでサイトの全ファイルの権限とリンクを CSV にできる。ゲストを消しても各サイトの利用者一覧には残るので、Remove-SPOUser で消す。 (根拠: SHR-083, SHR-042)",
+       "width": "64%"
+      }
+     ]
+    },
+    {
+     "title": "STAGE 7  容量とバージョン",
+     "break": true,
+     "blocks": [
+      {
+       "p": "地方: 容量　マップ上の名前: 容量の谷　目標: テナントの容量・ごみ箱・バージョン履歴の決まりを知る"
+      },
+      {
+       "p": "6 場面とクイズ 3 問、用語 5 語。台詞ごとに根拠の事実 ID が右下に出て、I キーで仕様書庫のその事実を開ける。"
+      },
+      {
+       "img": "img/s07_01_sg_formula.png",
+       "cap": "STAGE 7 場面 1/6 「sg_formula」",
+       "desc": "ピコ: テナントの容量は 1 TB とライセンス 1 つにつき 10 GB。計算は 2 進で 1 GB は 2 の 30 乗バイト。利用者 100 人なら 2 TB だ。 (根拠: LIM-001, LIM-002, LIM-003)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s07_02_sg_over.png",
+       "cap": "STAGE 7 場面 2/6 「sg_over」",
+       "desc": "管理センター: 容量を超えたまま使い続けると読み取り専用になるおそれがある。購入後に確認すると最長 14 日だけ解除でき、これは 365 日に 1 回。 (根拠: LIM-007, LIM-008)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s07_03_sg_recycle.png",
+       "cap": "STAGE 7 場面 3/6 「sg_recycle」",
+       "desc": "SharePoint: 消したものは 93 日ごみ箱に残る。第 1 段階は使用量に数え、第 2 段階は数えない。第 2 段階の大きさはサイトの容量の 200%。 (根拠: LIM-053, LIM-054, LIM-055)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s07_04_vr_default.png",
+       "cap": "STAGE 7 場面 4/6 「vr_default」",
+       "desc": "管理センター: 版の組織の既定は「手動・メジャー 500 版・期限なし」。変えても効くのは、その後にできた新しいライブラリと OneDrive だけだ。 (根拠: CNT-002, CNT-003)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s07_05_vr_auto.png",
+       "cap": "STAGE 7 場面 5/6 「vr_auto」",
+       "desc": "SharePoint: 自動にすると 30 日までの版は全部残し、30〜60 日は 1 時間に 1 つ、60〜180 日は 1 日に 1 つ、それより古いと週に 1 つ。合計 500 版まで。 (根拠: CNT-010, CNT-011)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s07_06_vr_trim.png",
+       "cap": "STAGE 7 場面 6/6 「vr_trim」",
+       "desc": "PowerShell: 既にある版は削減ジョブで減らす。消えた版はごみ箱を通らず戻せないので、先に What-If で数を確かめる。 (根拠: CNT-033, CNT-015)",
+       "width": "64%"
+      }
+     ]
+    },
+    {
+     "title": "STAGE 8  アクセスの統制",
+     "break": true,
+     "blocks": [
+      {
+       "p": "地方: 統制　マップ上の名前: 統制の砦　目標: 端末・場所・時間でアクセスを絞り、共有しすぎを防ぐ"
+      },
+      {
+       "p": "6 場面とクイズ 3 問、用語 5 語。台詞ごとに根拠の事実 ID が右下に出て、I キーで仕様書庫のその事実を開ける。"
+      },
+      {
+       "img": "img/s08_01_ac_device.png",
+       "cap": "STAGE 8 場面 1/6 「ac_device」",
+       "desc": "管理センター: 管理されていない端末からのアクセスはブロックか、ブラウザーだけの制限付きにできる。制限付きでは保存・印刷・同期ができない。効くまで最大 24 時間。 (根拠: SEC-011, SEC-013, SEC-014)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s08_02_ac_ip.png",
+       "cap": "STAGE 8 場面 2/6 「ac_ip」",
+       "desc": "ピコ: IP アドレスの範囲で絞ると、管理センターと PowerShell も同じく止まる。自分の IP を入れ忘れると締め出されて、サポートに頼むしかない。 (根拠: SEC-026)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s08_03_ac_idle.png",
+       "cap": "STAGE 8 場面 3/6 「ac_idle」",
+       "desc": "PowerShell: 操作の無いブラウザーをサインアウトさせられる。組織全体だけで、サイトごとには決められない。例は 45 分で警告、60 分でサインアウト。 (根拠: SEC-030, SEC-033)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s08_04_ac_sam.png",
+       "cap": "STAGE 8 場面 4/6 「ac_sam」",
+       "desc": "Learn: 高度な統制は SharePoint Advanced Management (SAM)。組織の誰か 1 人に Copilot のライセンスがあれば、管理者は SAM の機能を使える。 (根拠: SEC-002, SEC-006)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s08_05_ac_rac.png",
+       "cap": "STAGE 8 場面 5/6 「ac_rac」",
+       "desc": "SharePoint: 制限付きサイトアクセス (RAC) は、決めたグループの人以外を、権限やリンクがあってもサイトに入れない。1 サイトにグループは 10 個まで。 (根拠: SEC-041, SEC-042)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s08_06_ac_rcd.png",
+       "cap": "STAGE 8 場面 6/6 「ac_rcd」",
+       "desc": "SharePoint: RCD はサイトの中身を組織全体の検索と Copilot に出さない。権限は変えない。OneDrive には使えない。 (根拠: SEC-051, SEC-052)",
+       "width": "64%"
+      }
+     ]
+    },
+    {
+     "title": "STAGE 9  日々の運用",
+     "break": true,
+     "blocks": [
+      {
+       "p": "地方: 運用　マップ上の名前: 運用の町　目標: 正常性・予告・レポート・監査・OneDrive の後始末を回す"
+      },
+      {
+       "p": "6 場面とクイズ 3 問、用語 5 語。台詞ごとに根拠の事実 ID が右下に出て、I キーで仕様書庫のその事実を開ける。"
+      },
+      {
+       "img": "img/s09_01_op_health.png",
+       "cap": "STAGE 9 場面 1/6 「op_health」",
+       "desc": "管理センター: 毎日まず Microsoft 365 管理センターの Health > Service health。計画メンテナンスはここには出ず、メッセージセンターに載る。 (根拠: OPS-051, OPS-054)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s09_02_op_message.png",
+       "cap": "STAGE 9 場面 2/6 「op_message」",
+       "desc": "管理センター: メッセージセンターは Health > Message center。対応が要る Major update は 30 日以上前に知らされる。 (根拠: OPS-055)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s09_03_op_reports.png",
+       "cap": "STAGE 9 場面 3/6 「op_reports」",
+       "desc": "ピコ: 使用状況レポートは 7・30・90・180 日の期間で見る。既定ではユーザー名・グループ・サイトが隠されている。 (根拠: OPS-042, OPS-044)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s09_04_op_audit.png",
+       "cap": "STAGE 9 場面 4/6 「op_audit」",
+       "desc": "ピコ: 監査ログの Audit (Standard) は既定で 180 日残る。FileAccessed は同じ人・同じファイルなら 5 分間は記録しない。 (根拠: OPS-058, OPS-063)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s09_05_op_dag.png",
+       "cap": "STAGE 9 場面 5/6 「op_dag」",
+       "desc": "管理センター: データアクセスガバナンスのレポートは、スナップショットを四半期ごと、アクティビティを毎月実行するのがおすすめと書かれている。 (根拠: SEC-063)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s09_06_op_onedrive.png",
+       "cap": "STAGE 9 場面 6/6 「op_onedrive」",
+       "desc": "PowerShell: 退職者の OneDrive は既定で 30 日残す (30〜3650 日)。消す処理は Entra ID から利用者を消したときだけ始まり、ライセンスを外しただけでは始まらない。 (根拠: OPS-036, OPS-083)",
+       "width": "64%"
+      }
+     ]
+    },
+    {
+     "title": "STAGE 10  変化に追いつく",
+     "break": true,
+     "blocks": [
+      {
+       "p": "地方: 更新　マップ上の名前: Learn の灯台　目標: 仕様の変化を Learn の更新から見つけて、確かめ直す"
+      },
+      {
+       "p": "6 場面とクイズ 3 問、用語 5 語。台詞ごとに根拠の事実 ID が右下に出て、I キーで仕様書庫のその事実を開ける。"
+      },
+      {
+       "img": "img/s10_01_up_retire.png",
+       "cap": "STAGE 10 場面 1/6 「up_retire」",
+       "desc": "Learn: SharePoint アドインと Azure ACS は全テナントで 2026 年 4 月 2 日に動かなくなる、と Learn にある。SharePoint 2013 ワークフローの完全な廃止も同じ日。 (根拠: CNT-086, CNT-089, CNT-091)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s10_02_up_coming.png",
+       "cap": "STAGE 10 場面 2/6 「up_coming」",
+       "desc": "Learn: この先も変わる。2027 年 3 月 1 日にクラシック発行サイトが作れなくなり、2028 年 10 月 1 日にクラシックのページが読み取り専用になる。 (根拠: SITE-101, SITE-102)",
+       "width": "64%"
+      },
+      {
+       "img": "img/s10_03_up_msdate.png",
+       "cap": "STAGE 10 場面 3/6 「up_msdate」",
+       "desc": "ピコ: 仕様は都度変わる。Learn のページには ms.date (内容の日付) があって、控えの日付より新しければページが更新されたとわかる。 (根拠: )",
+       "width": "64%"
+      },
+      {
+       "img": "img/s10_04_up_tokens.png",
+       "cap": "STAGE 10 場面 4/6 「up_tokens」",
+       "desc": "ピコ: 事実ごとに「照合語」を持っている。取り直した本文にその語が無ければ、値が変わったかもしれない合図だ。 (根拠: )",
+       "width": "64%"
+      },
+      {
+       "img": "img/s10_05_up_toc.png",
+       "cap": "STAGE 10 場面 5/6 「up_toc」",
+       "desc": "ピコ: SharePoint の目次 (toc.json) も取り直す。増えたページ・消えたページが出るので、見張りに足せる。コマンドレットの一覧も同じ。 (根拠: )",
+       "width": "64%"
+      },
+      {
+       "img": "img/s10_06_up_review.png",
+       "cap": "STAGE 10 場面 6/6 「up_review」",
+       "desc": "ピコ: 値は自動では書き換えない。抜粋とページを読んで「確認済み」にするか、値を書き換える。控えはそのまま残り、いつでも戻せる。 (根拠: )",
+       "width": "64%"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "クイズと結果",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "クイズ画面",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/90_quiz.png",
+       "cap": "クイズ画面 (STAGE 5)",
+       "desc": "問題と 3 つの選択肢。選択肢の並びは問題ごとに入れ替わる。",
+       "width": "78%"
+      },
+      {
+       "img": "img/91_quiz_correct.png",
+       "cap": "正解したところ",
+       "desc": "正解は緑の枠、会話窓に解説。まちがえた選択肢は赤の取り消し線になり選び直せる。",
+       "width": "78%"
+      },
+      {
+       "p": "↑↓ と Enter、数字キー 1〜3、クリックで答える。正解後 Enter で次へ。Esc でマップへ (記録しない)。"
+      }
+     ]
+    },
+    {
+     "title": "結果画面",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/92_result.png",
+       "cap": "結果画面 (STAGE 5)",
+       "desc": "得点・★・図鑑に追加された用語。Enter・Esc でマップへ。",
+       "width": "78%"
+      },
+      {
+       "p": "得点は 1 回目の正解 150 点 (100 + 一発正解 50)・2 回目 50 点・3 回目 0 点。★ = 一発正解数 × 3 ÷ 問題数。最高点は高い方を残す。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "用語ずかん",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "概要",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/93_glossary.png",
+       "cap": "用語ずかん",
+       "desc": "左に用語の一覧、右に説明。クリアしていないステージの用語は伏せる。",
+       "width": "78%"
+      },
+      {
+       "p": "↑↓・PageUp/PageDown で選び、Esc・Backspace・G でもどる。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "仕様書庫",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "画面の見かた",
+     "break": false,
+     "blocks": [
+      {
+       "p": "上に 8 つのタブ (6 分野・コマンド・引数) が並び、右上に絞り込み (全部・要確認だけ・書き換え済み) が出る。左の一覧で事実を選ぶと、右に見出し・状態・小分類・値・照合語・ms.date・出典 URL、下に補足が出る。右上の帯に全件数 (607 件) と要確認件数が出る。"
+      },
+      {
+       "table": {
+        "head": [
+         "キー",
+         "動作"
+        ],
+        "rows": [
+         [
+          "←→ / Tab",
+          "タブ"
+         ],
+         [
+          "↑↓ / PageUp / PageDown / Home / End",
+          "選ぶ (1 / 10 件 / 先頭 / 末尾)"
+         ],
+         [
+          "F",
+          "絞り込みの切り替え"
+         ],
+         [
+          "Enter",
+          "出典の Learn ページ (コマンド・引数ではリファレンス) をブラウザーで開く"
+         ],
+         [
+          "R",
+          "確認済みにする (ページの今の ms.date を基準にする)"
+         ],
+         [
+          "E",
+          "値を書き換える (入力ダイアログで値と理由を入れる。控えは残る)"
+         ],
+         [
+          "X",
+          "書き換えを取り消して控えの値に戻す"
+         ],
+         [
+          "Esc / Backspace / 右クリック",
+          "もどる"
+         ]
+        ],
+        "widths": [
+         "60mm",
+         "120mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "制限 (制限とストレージ 96 件)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/94_library_0.png",
+       "cap": "仕様書庫: 制限とストレージ",
+       "desc": "制限とストレージの事実 96 件の一覧と、選んだ事実の値・照合語・ms.date・出典。状態は色で表し、未確認は灰色の札。",
+       "width": "70%"
+      }
+     ]
+    },
+    {
+     "title": "サイト (サイトと管理センター 107 件)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/94_library_1.png",
+       "cap": "仕様書庫: サイトと管理センター",
+       "desc": "サイトと管理センターの事実 107 件の一覧と、選んだ事実の値・照合語・ms.date・出典。状態は色で表し、未確認は灰色の札。",
+       "width": "70%"
+      }
+     ]
+    },
+    {
+     "title": "共有 (共有と権限 90 件)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/94_library_2.png",
+       "cap": "仕様書庫: 共有と権限",
+       "desc": "共有と権限の事実 90 件の一覧と、選んだ事実の値・照合語・ms.date・出典。状態は色で表し、未確認は灰色の札。",
+       "width": "70%"
+      }
+     ]
+    },
+    {
+     "title": "統制 (セキュリティと統制 111 件)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/94_library_3.png",
+       "cap": "仕様書庫: セキュリティと統制",
+       "desc": "セキュリティと統制の事実 111 件の一覧と、選んだ事実の値・照合語・ms.date・出典。状態は色で表し、未確認は灰色の札。",
+       "width": "70%"
+      }
+     ]
+    },
+    {
+     "title": "リスト (リスト・版・アプリ 109 件)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/94_library_4.png",
+       "cap": "仕様書庫: リスト・版・アプリ",
+       "desc": "リスト・版・アプリの事実 109 件の一覧と、選んだ事実の値・照合語・ms.date・出典。状態は色で表し、未確認は灰色の札。",
+       "width": "70%"
+      }
+     ]
+    },
+    {
+     "title": "運用 (運用とツール 94 件)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/94_library_5.png",
+       "cap": "仕様書庫: 運用とツール",
+       "desc": "運用とツールの事実 94 件の一覧と、選んだ事実の値・照合語・ms.date・出典。状態は色で表し、未確認は灰色の札。",
+       "width": "70%"
+      }
+     ]
+    },
+    {
+     "title": "コマンド・引数",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/94_library_6.png",
+       "cap": "仕様書庫: コマンド",
+       "desc": "管理シェルの全コマンドレット 310 個と名詞の分類。緑はこのアプリの運用作業で使う 67 個。",
+       "width": "70%"
+      },
+      {
+       "img": "img/94_library_7.png",
+       "cap": "仕様書庫: 引数",
+       "desc": "Set-SPOTenant 246 個・Set-SPOSite 97 個の全パラメーター。緑はアプリの事実・運用作業で扱うもので、右に関係する事実 ID が出る。",
+       "width": "70%"
+      }
+     ]
+    },
+    {
+     "title": "要確認だけの表示と書き換え",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/98_library_attention.png",
+       "cap": "要確認だけに絞った書庫",
+       "desc": "Learn の確認で要確認になった事実だけを表示した例 (通信しない見本の Learn の結果)。ms.date が「基準 → 今」で表示される。",
+       "width": "70%"
+      },
+      {
+       "img": "img/w02_input_dialog.png",
+       "cap": "入力ダイアログ (E)",
+       "desc": "事実の値を書き換えるときの入力欄。OK で次に理由を聞かれ、保存される。キャンセルでは何も変わらない (撮影ではキャンセルで閉じた)。",
+       "width": "70%"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "運用手順",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "画面の見かた",
+     "break": false,
+     "blocks": [
+      {
+       "p": "上に時期のタブ 8 つ (全部・初期設定25・日次1・週次3・月次9・四半期3・随時36・障害時10)。左で作業を選ぶと、右に作業名・時期・ID・分野・管理センターの場所・手順、下に PowerShell の例と注意が出る。上の帯に作業 87・PowerShell あり 59。"
+      },
+      {
+       "table": {
+        "head": [
+         "キー",
+         "動作"
+        ],
+        "rows": [
+         [
+          "←→ / Tab",
+          "時期"
+         ],
+         [
+          "↑↓ / PageUp / PageDown",
+          "選ぶ"
+         ],
+         [
+          "C",
+          "PowerShell をクリップボードへ写す (例が無ければその旨)"
+         ],
+         [
+          "Enter",
+          "出典の Learn ページを開く"
+         ],
+         [
+          "Esc",
+          "もどる"
+         ]
+        ],
+        "widths": [
+         "50mm",
+         "130mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "全部 (87 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/95_ops_0_全部.png",
+       "cap": "運用手順: 全部",
+       "desc": "全部の作業 87 個の一覧と、選んだ作業の場所・手順・PowerShell・注意。",
+       "width": "66%"
+      }
+     ]
+    },
+    {
+     "title": "初期設定 (25 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/95_ops_1_初期設定.png",
+       "cap": "運用手順: 初期設定",
+       "desc": "初期設定の作業 25 個の一覧と、選んだ作業の場所・手順・PowerShell・注意。",
+       "width": "66%"
+      }
+     ]
+    },
+    {
+     "title": "日次 (1 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/95_ops_2_日次.png",
+       "cap": "運用手順: 日次",
+       "desc": "日次の作業 1 個の一覧と、選んだ作業の場所・手順・PowerShell・注意。",
+       "width": "66%"
+      }
+     ]
+    },
+    {
+     "title": "週次 (3 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/95_ops_3_週次.png",
+       "cap": "運用手順: 週次",
+       "desc": "週次の作業 3 個の一覧と、選んだ作業の場所・手順・PowerShell・注意。",
+       "width": "66%"
+      }
+     ]
+    },
+    {
+     "title": "月次 (9 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/95_ops_4_月次.png",
+       "cap": "運用手順: 月次",
+       "desc": "月次の作業 9 個の一覧と、選んだ作業の場所・手順・PowerShell・注意。",
+       "width": "66%"
+      }
+     ]
+    },
+    {
+     "title": "四半期 (3 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/95_ops_5_四半期.png",
+       "cap": "運用手順: 四半期",
+       "desc": "四半期の作業 3 個の一覧と、選んだ作業の場所・手順・PowerShell・注意。",
+       "width": "66%"
+      }
+     ]
+    },
+    {
+     "title": "随時 (36 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/95_ops_6_随時.png",
+       "cap": "運用手順: 随時",
+       "desc": "随時の作業 36 個の一覧と、選んだ作業の場所・手順・PowerShell・注意。",
+       "width": "66%"
+      }
+     ]
+    },
+    {
+     "title": "障害時 (10 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/95_ops_7_障害時.png",
+       "cap": "運用手順: 障害時",
+       "desc": "障害時の作業 10 個の一覧と、選んだ作業の場所・手順・PowerShell・注意。",
+       "width": "66%"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "工房",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "画面の見かた",
+     "break": false,
+     "blocks": [
+      {
+       "p": "上に 6 つの道具のタブ。左で項目を選び Z / Enter で値を進め、X で戻す。右に結果、下に説明と根拠の事実 ID・PowerShell の例が出る。←→ / Tab でタブ、Esc でもどる。"
+      }
+     ]
+    },
+    {
+     "title": "共有",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/96_lab_0_共有.png",
+       "cap": "工房: 共有",
+       "desc": "組織・サイト・OneDrive の共有設定と相手・ドメイン許可・グループ限定から、サイトに効く設定 (狭い方が効く) と相手ごとの可否、OSE のエラー番号、作れるリンク、PowerShell を出す。",
+       "width": "78%"
+      },
+      {
+       "items": [
+        [
+         "組織 / このサイト / OneDrive",
+         "4 段階 (組織の中だけ・既存のゲストだけ・新規と既存のゲスト・誰でも)"
+        ],
+        [
+         "共有する相手",
+         "組織のメンバー・ディレクトリにいるゲスト・初めての外部の人・リンクを知る誰でも"
+        ],
+        [
+         "ドメイン許可",
+         "相手のドメインが許可リストに無いとする"
+        ],
+        [
+         "グループ限定 / 共有する人",
+         "外部共有を特定のグループに限定し、共有する人がそこにいるか"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    },
+    {
+     "title": "権限",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/96_lab_1_権限.png",
+       "cap": "工房: 権限 (手順 3/5)",
+       "desc": "サイト→ライブラリ→フォルダー→ファイルの継承と、5 人の実効権限の表。Z / Enter で 5 つの手順を順に進める (最後の次は最初から)。",
+       "width": "78%"
+      },
+      {
+       "table": {
+        "head": [
+         "手順",
+         "内容"
+        ],
+        "rows": [
+         [
+          "1",
+          "はじめ: すべて継承"
+         ],
+         [
+          "2",
+          "2026年度 の継承を切り Visitors を外す"
+         ],
+         [
+          "3",
+          "見積.xlsx をゲストD に共有 (継承が自動で切れ、親に制限付きアクセス)"
+         ],
+         [
+          "4",
+          "新人E を Members グループに追加"
+         ],
+         [
+          "5",
+          "2026年度 を継承に戻す"
+         ]
+        ],
+        "widths": [
+         "16mm",
+         "164mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "容量",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/96_lab_2_容量.png",
+       "cap": "工房: 容量",
+       "desc": "ライセンス数・追加購入・サイト・版・ごみ箱 2 段階・削除済みサイト・アーカイブから、容量 (1 TB + 10 GB × ライセンス) と使用量・判定を計算する。",
+       "width": "78%"
+      }
+     ]
+    },
+    {
+     "title": "版",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/96_lab_3_版.png",
+       "cap": "工房: 版",
+       "desc": "方式 (手動 (件数)・手動 (件数+期限)・自動)・1 日の編集回数・経った日数・件数の上限・期限から、残る版の数と内訳を数える。",
+       "width": "78%"
+      },
+      {
+       "p": "選べる値: 1 日の編集 1/2/5/10/24 回、経った日数 30/90/180/365/730/1095 日、件数の上限 100/300/500/1000、期限 0/30/90/180/365 日。"
+      }
+     ]
+    },
+    {
+     "title": "上限",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/96_lab_4_上限.png",
+       "cap": "工房: 上限",
+       "desc": "16 項目の設計値を Learn の上限・推奨と比べ、範囲内・推奨超え・上限超えを表示する。Z / X で設計値を項目ごとの刻みで変える。",
+       "width": "78%"
+      }
+     ]
+    },
+    {
+     "title": "キット",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/96_lab_5_キット.png",
+       "cap": "工房: キット",
+       "desc": "運用キット 6 ファイルの一覧。Enter で「マイ ドキュメント\\管理者クエスト\\運用キット」へ書き出し、運用手順書を開く。",
+       "width": "78%"
+      },
+      {
+       "img": "img/r03_kit_runbook.png",
+       "cap": "運用キット: 01_運用手順書.html",
+       "desc": "時期ごとの作業・画面・手順・PowerShell・注意・出典をまとめた HTML (docs\\運用キット にある同じもの)。",
+       "width": "88%"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Learn 更新センター",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "画面の見かた",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/97_update_0_before.png",
+       "cap": "Learn 更新センター (確認前)",
+       "desc": "控えの件数 (事実・運用作業・見張るページ・コマンドレット、出典ページ数と全部の数) と、事実の状態別の件数が出る。未確認では全件が「未確認」。",
+       "width": "78%"
+      },
+      {
+       "table": {
+        "head": [
+         "キー",
+         "動作"
+        ],
+        "rows": [
+         [
+          "1",
+          "出典だけ確認 (事実と運用作業の出典のページ)"
+         ],
+         [
+          "2",
+          "全部確認 (目次の全ページ + 使っているコマンドレット、計 450 ページ)"
+         ],
+         [
+          "Esc (確認中)",
+          "中止 (それまでの結果は保存しない)"
+         ],
+         [
+          "←→ / Tab",
+          "タブ"
+         ],
+         [
+          "↑↓ / PageUp / PageDown",
+          "選ぶ"
+         ],
+         [
+          "F",
+          "要確認だけ / 全部 (ページ・事実タブ)"
+         ],
+         [
+          "Enter",
+          "選んだページを開く"
+         ],
+         [
+          "A",
+          "ページタブ: この版を基準にする / 目次の差分: 見張りに追加"
+         ],
+         [
+          "D",
+          "目次の差分: 見張りから外す"
+         ],
+         [
+          "R",
+          "事実タブ: 確認済み"
+         ],
+         [
+          "E",
+          "事実タブ: 値を書き換え (入力ダイアログ)"
+         ],
+         [
+          "W",
+          "レポート (HTML・CSV) を「マイ ドキュメント\\管理者クエスト\\更新レポート」へ書き出して開く"
+         ],
+         [
+          "Esc",
+          "もどる"
+         ]
+        ],
+        "widths": [
+         "44mm",
+         "136mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "確認結果のタブ",
+     "break": false,
+     "blocks": [
+      {
+       "note": "以下の 5 枚は自動撮影のもので、通信しない見本の Learn (FakeLearn) で変化を仕込んで確認した結果である。実際の Learn の結果ではない。"
+      },
+      {
+       "img": "img/97_update_1_概要.png",
+       "cap": "概要タブ",
+       "desc": "状態別の件数 (一致・ページ更新あり・語が見当たらない・ページに問題・確認済み・未確認) のバーと、目次・コマンドレットの今の件数と増減。",
+       "width": "78%"
+      },
+      {
+       "img": "img/97_update_2_ページ.png",
+       "cap": "ページタブ",
+       "desc": "変化のあったページ (更新あり・移動・無くなった・取得失敗) と、基準と今の ms.date・エラー・そのページの事実の数。",
+       "width": "78%"
+      },
+      {
+       "img": "img/97_update_3_事実.png",
+       "cap": "事実タブ",
+       "desc": "要確認の事実と状態・無い照合語・ms.date の新旧・今の本文の抜粋。R で確認済み、E で書き換え。",
+       "width": "78%"
+      },
+      {
+       "img": "img/97_update_4_目次の差分.png",
+       "cap": "目次の差分タブ",
+       "desc": "toc.json の今の件数と、増えた・消えたページ。増えたページは A で見張りに足せる。",
+       "width": "78%"
+      },
+      {
+       "img": "img/97_update_5_コマンドの差分.png",
+       "cap": "コマンドの差分タブ",
+       "desc": "管理シェルのモジュールのページの今のコマンドレット数と増減。Enter でリファレンスを開く (増えたものは書庫には載っていない)。",
+       "width": "78%"
+      }
+     ]
+    },
+    {
+     "title": "更新レポート",
+     "break": false,
+     "blocks": [
+      {
+       "img": "img/r01_update_report.png",
+       "cap": "Learn 更新レポート (2026-10-25 に実際の Learn で全部を確認した結果)",
+       "desc": "まとめ (状態別の事実の件数) と要確認の事実 (ID・見出し・状態・今の値・無い照合語・ms.date の新旧・出典)。",
+       "width": "88%"
+      },
+      {
+       "img": "img/r02_update_report_2.png",
+       "cap": "更新レポートの続き",
+       "desc": "変化のあったページ・管理者が書き換えた値・目次とコマンドレットの差分が続く。リンクは新しいタブで開く。",
+       "width": "88%"
+      },
+      {
+       "p": "上の 2 枚は、利用者の保存データを変えないよう保存先を持たない状態で 2026-10-25 に実行したもの (450 ページ・約 36 秒・更新 14・移動 0・無くなった 0・失敗 0・事実の一致 576・要確認 31・目次 +2・コマンドレット +12)。CSV (…_事実.csv) は ID・分野・小分類・見出し・状態・値・控えの値・照合語・無い照合語・基準の ms.date・今の ms.date・出典 URL の 12 列。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "コマンドライン機能と出力物",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "コマンドライン引数",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "引数",
+         "動作",
+         "終了コード"
+        ],
+        "rows": [
+         [
+          "(なし)",
+          "ゲームの窓を開く",
+          "0"
+         ],
+         [
+          "--refresh [sources|all] [フォルダ]",
+          "Learn を取り直して確認結果を保存し、レポート (HTML・CSV) と refresh.log の 1 行を書き出す。既定は sources・マイ ドキュメント\\管理者クエスト\\更新レポート",
+          "更新・移動・無くなった・要確認・目次やコマンドの増減が 1 件でもあれば 2、無ければ 0"
+         ],
+         [
+          "--shots <フォルダ>",
+          "窓を開かず通信もせずに全画面を PNG で書き出す (更新センターの結果は撮らない。テストの --shots では見本の Learn で撮る)",
+          "0"
+         ]
+        ],
+        "widths": [
+         "50mm",
+         "94mm",
+         "36mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "出力物",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "出力",
+         "場所",
+         "内容"
+        ],
+        "rows": [
+         [
+          "進み具合",
+          "%APPDATA%\\SpQuest\\progress.json",
+          "クリア・最高点・音・文字の速さ"
+         ],
+         [
+          "確認結果",
+          "%APPDATA%\\SpQuest\\refresh.json・pages\\",
+          "ページと事実の照合結果・本文の控え"
+         ],
+         [
+          "管理者の確認",
+          "%APPDATA%\\SpQuest\\review.json",
+          "確認済み・書き換え・基準にした ms.date・見張りの追加と除外"
+         ],
+         [
+          "更新レポート",
+          "マイ ドキュメント\\管理者クエスト\\更新レポート\\",
+          "Learn更新レポート_yyyyMMdd_HHmm.html / _事実.csv、refresh.log (--refresh)"
+         ],
+         [
+          "運用キット",
+          "マイ ドキュメント\\管理者クエスト\\運用キット\\",
+          "6 ファイル"
+         ],
+         [
+          "画面の保存",
+          "ピクチャ\\SpQuest\\",
+          "F12 の PNG"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         "70mm",
+         "80mm"
+        ]
+       }
+      },
+      {
+       "table": {
+        "head": [
+         "キットのファイル",
+         "内容"
+        ],
+        "rows": [
+         [
+          "01_運用手順書.html",
+          "時期ごとの作業・画面・手順・PowerShell・注意・出典"
+         ],
+         [
+          "02_仕様一覧.csv",
+          "事実 607 件 (今の値・照合の状態・照合語・ms.date・出典)"
+         ],
+         [
+          "03_点検用_読み取りのみ.ps1",
+          "Get- だけの点検。例の URL・置き換える所・未定義の変数を含む行は入れない"
+         ],
+         [
+          "04_設定変更の例_コメント.ps1",
+          "設定を変えるコマンドを全部コメントにしたもの"
+         ],
+         [
+          "05_コマンドレット一覧.csv",
+          "全コマンドレットと分類"
+         ],
+         [
+          "06_確かめきれなかったこと.txt",
+          "確かめきれなかったこと・ページ同士の食い違い (52 件)"
+         ]
+        ],
+        "widths": [
+         "60mm",
+         "120mm"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "メッセージと対処",
+   "appendix": false,
+   "sections": [
+    {
+     "title": "主なメッセージ",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "メッセージ",
+         "意味・対処"
+        ],
+        "rows": [
+         [
+          "出典ページを確認中… / 目次の全ページを確認中… (Esc で中止)",
+          "確認中。Esc で中止できる"
+         ],
+         [
+          "確認しました (n 秒): ページ n のうち更新 n・移動 n・無くなった n・失敗 n。要確認の事実 n 件",
+          "確認の完了。要確認は事実タブで読む"
+         ],
+         [
+          "中止しました (それまでの結果は保存していません)",
+          "Esc で中止した"
+         ],
+         [
+          "確認に失敗しました: (理由)",
+          "通信環境を確かめて取り直す"
+         ],
+         [
+          "(ID) を確認済みにしました (ページの今の ms.date を基準にします)",
+          "R を押した"
+         ],
+         [
+          "(ID) を書き換えました (控えは残っていて、仕様書庫の X で戻せます)",
+          "E で書き換えた"
+         ],
+         [
+          "(ID) を控えの値に戻しました",
+          "書庫で X を押した"
+         ],
+         [
+          "このページの今の ms.date を基準にしました",
+          "ページタブで A"
+         ],
+         [
+          "見張るページに追加しました (次の「全部確認」から取り直します)",
+          "目次の差分で A"
+         ],
+         [
+          "このページを見張りから外しました",
+          "目次の差分で D"
+         ],
+         [
+          "PowerShell をクリップボードに写しました (先に Connect-SPOService で接続)",
+          "運用手順で C"
+         ],
+         [
+          "この作業には PowerShell の例がありません",
+          "例の無い作業で C"
+         ],
+         [
+          "クリップボードに写せませんでした",
+          "クリップボードが使えなかった。もう一度押す"
+         ],
+         [
+          "書き出しました: (場所) / 書き出せませんでした: (理由)",
+          "キット・レポートの書き出しの結果"
+         ],
+         [
+          "この画面ではファイルを書きません (自動撮影・テスト中)",
+          "自動撮影・テスト中の表示"
+         ]
+        ],
+        "widths": [
+         "95mm",
+         "85mm"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "クイズ一覧",
+   "appendix": true,
+   "sections": [
+    {
+     "title": "STAGE 1  管理者の地図",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "問題",
+         "選択肢 (◎ が正解)",
+         "解説",
+         "根拠"
+        ],
+        "rows": [
+         [
+          "1",
+          "SharePoint 管理者は全サイトに自動でアクセスできる？",
+          "◎できない (必要なら自分に付与) / ・できる / ・OneDrive だけできる",
+          "自動では入れない。必要なときに自分へ権限を付ける。",
+          "SITE-003"
+         ],
+         [
+          "2",
+          "PowerShell 7 で管理シェルを使うときに付けるのは？",
+          "◎-UseWindowsPowerShell / ・-ModernOnly / ・-Force7",
+          "Import-Module に -UseWindowsPowerShell を付ける。",
+          "OPS-004"
+         ],
+         [
+          "3",
+          "Get-SPOSite の -Limit の既定は？",
+          "◎200 件 / ・全件 / ・50 件",
+          "全件は -Limit ALL。",
+          "OPS-018"
+         ]
+        ],
+        "widths": [
+         "9mm",
+         "44mm",
+         "52mm",
+         "55mm",
+         "20mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "STAGE 2  サイトの種類と作成",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "問題",
+         "選択肢 (◎ が正解)",
+         "解説",
+         "根拠"
+        ],
+        "rows": [
+         [
+          "1",
+          "Microsoft 365 グループが付くサイトは？",
+          "◎チームサイト / ・コミュニケーションサイト / ・どちらにも付く",
+          "グループはチームサイトだけで使える。",
+          "SITE-013"
+         ],
+         [
+          "2",
+          "テンプレート番号 68 はどのサイト？",
+          "◎コミュニケーションサイト / ・チームサイト / ・チャネルサイト",
+          "64 がチーム、69 がチャネル。",
+          "SITE-011"
+         ],
+         [
+          "3",
+          "グループで作れる人を絞る機能に要るのは？",
+          "◎SAM Plan 1 / ・Entra ID P2 / ・追加の容量",
+          "制限付きサイト作成は SharePoint Advanced Management Plan 1 が要る。",
+          "SITE-021"
+         ]
+        ],
+        "widths": [
+         "9mm",
+         "44mm",
+         "52mm",
+         "55mm",
+         "20mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "STAGE 3  サイトの一生",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "問題",
+         "選択肢 (◎ が正解)",
+         "解説",
+         "根拠"
+        ],
+        "rows": [
+         [
+          "1",
+          "削除したサイトが残る日数は？",
+          "◎93 日 / ・30 日 / ・14 日",
+          "グループのほうは 30 日だけ。",
+          "SITE-030"
+         ],
+         [
+          "2",
+          "NoAccess のサイトに転送先が無いと？",
+          "◎403 エラー / ・ホームサイトへ / ・読み取り専用で開く",
+          "NoAccessRedirectUrl があればそこへ転送。",
+          "SITE-053"
+         ],
+         [
+          "3",
+          "サイトをハブにつなぐと権限は？",
+          "◎変わらない / ・ハブの権限になる / ・読み取りが付く",
+          "表示はセキュリティトリミングされる。",
+          "SITE-083"
+         ]
+        ],
+        "widths": [
+         "9mm",
+         "44mm",
+         "52mm",
+         "55mm",
+         "20mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "STAGE 4  リストとライブラリ",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "問題",
+         "選択肢 (◎ が正解)",
+         "解説",
+         "根拠"
+        ],
+        "rows": [
+         [
+          "1",
+          "1 ファイルのアップロードの上限は？",
+          "◎250 GB / ・15 GB / ・2 GB",
+          "Teams のファイル・ライブラリ・OneDrive で同じ。",
+          "LIM-037"
+         ],
+         [
+          "2",
+          "フォルダーとファイル名を合わせたパスの上限は？",
+          "◎400 文字 / ・260 文字 / ・1,024 文字",
+          "デコードした後の長さで数える。",
+          "LIM-040"
+         ],
+         [
+          "3",
+          "用語を作れる役割に入らないのは？",
+          "◎サイトの閲覧者 / ・グループマネージャー / ・用語ストア管理者",
+          "作れるのは用語ストア管理者・グループマネージャー・投稿者。",
+          "CNT-046"
+         ]
+        ],
+        "widths": [
+         "9mm",
+         "44mm",
+         "52mm",
+         "55mm",
+         "20mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "STAGE 5  共有の 4 段階",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "問題",
+         "選択肢 (◎ が正解)",
+         "解説",
+         "根拠"
+        ],
+        "rows": [
+         [
+          "1",
+          "サイトの共有を組織より広くできる？",
+          "◎できない (狭い方が効く) / ・できる / ・所有者ならできる",
+          "サイトの設定は組織と同じか狭くだけ。",
+          "SHR-003"
+         ],
+         [
+          "2",
+          "Anyone リンクの期限に指定できる最大の日数は？",
+          "◎730 日 / ・365 日 / ・90 日",
+          "0 は期限の決まりを外す。",
+          "SHR-024"
+         ],
+         [
+          "3",
+          "SharePoint のワンタイムパスコード廃止の影響を受けないのは？",
+          "◎Anyone リンク / ・特定の人のリンク / ・既存のゲスト招待",
+          "Anyone リンクには影響しない。",
+          "SHR-056"
+         ]
+        ],
+        "widths": [
+         "9mm",
+         "44mm",
+         "52mm",
+         "55mm",
+         "20mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "STAGE 6  権限と継承",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "問題",
+         "選択肢 (◎ が正解)",
+         "解説",
+         "根拠"
+        ],
+        "rows": [
+         [
+          "1",
+          "直接は割り当てられない権限レベルは？",
+          "◎Limited Access / ・Read / ・Edit",
+          "子に権限を付けたときに親へ自動で付く。",
+          "SHR-065"
+         ],
+         [
+          "2",
+          "アクセス権の無い人へファイルを共有すると？",
+          "◎そのファイルの継承が切れる / ・サイト全体に権限が付く / ・共有できない",
+          "SharePoint が自動で継承を止める。",
+          "SHR-078"
+         ],
+         [
+          "3",
+          "固有の権限の推奨の上限は？",
+          "◎5,000 未満 / ・500 未満 / ・50 未満",
+          "サポートの上限は 50,000。",
+          "SHR-080"
+         ]
+        ],
+        "widths": [
+         "9mm",
+         "44mm",
+         "52mm",
+         "55mm",
+         "20mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "STAGE 7  容量とバージョン",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "問題",
+         "選択肢 (◎ が正解)",
+         "解説",
+         "根拠"
+        ],
+        "rows": [
+         [
+          "1",
+          "ライセンス 1,000 のテナントの容量は？",
+          "◎1 TB + 10,000 GB / ・1 TB だけ / ・1,000 TB",
+          "1 TB + 10 GB × ライセンスの数。",
+          "LIM-001"
+         ],
+         [
+          "2",
+          "版の組織の既定のメジャーの上限は？",
+          "◎500 版 / ・100 版 / ・50,000 版",
+          "既定は手動・500 版・期限なし。",
+          "CNT-002"
+         ],
+         [
+          "3",
+          "ごみ箱で使用量に数えるのは？",
+          "◎第 1 段階 / ・第 2 段階 / ・どちらも数えない",
+          "第 2 段階は数えない。",
+          "LIM-054"
+         ]
+        ],
+        "widths": [
+         "9mm",
+         "44mm",
+         "52mm",
+         "55mm",
+         "20mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "STAGE 8  アクセスの統制",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "問題",
+         "選択肢 (◎ が正解)",
+         "解説",
+         "根拠"
+        ],
+        "rows": [
+         [
+          "1",
+          "IP の範囲に自分の IP を入れ忘れると？",
+          "◎管理センターと PowerShell も止まる / ・管理者だけは入れる / ・15 分で自動で戻る",
+          "締め出されたらサポートに連絡する。",
+          "SEC-026"
+         ],
+         [
+          "2",
+          "RAC に指定できるグループは 1 サイトに何個まで？",
+          "◎10 個 / ・1 個 / ・100 個",
+          "グループに入れても権限は付かない。両方が要る。",
+          "SEC-042"
+         ],
+         [
+          "3",
+          "RCD を有効にすると権限は？",
+          "◎変わらない / ・閲覧だけになる / ・所有者だけになる",
+          "検索と Copilot に出さないだけ。",
+          "SEC-051"
+         ]
+        ],
+        "widths": [
+         "9mm",
+         "44mm",
+         "52mm",
+         "55mm",
+         "20mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "STAGE 9  日々の運用",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "問題",
+         "選択肢 (◎ が正解)",
+         "解説",
+         "根拠"
+        ],
+        "rows": [
+         [
+          "1",
+          "Audit (Standard) の監査ログの既定の保持は？",
+          "◎180 日 / ・30 日 / ・10 年",
+          "10 年はアドオンが要る。",
+          "OPS-058"
+         ],
+         [
+          "2",
+          "計画メンテナンスを確かめる場所は？",
+          "◎メッセージセンター / ・サービス正常性 / ・監査ログ",
+          "サービス正常性には出ない。",
+          "OPS-054"
+         ],
+         [
+          "3",
+          "OneDrive の削除の処理が始まるのは？",
+          "◎Entra ID から消したとき / ・ライセンスを外したとき / ・サインインを止めたとき",
+          "ライセンスを外すだけでは始まらない。",
+          "OPS-083"
+         ]
+        ],
+        "widths": [
+         "9mm",
+         "44mm",
+         "52mm",
+         "55mm",
+         "20mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "STAGE 10  変化に追いつく",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "問題",
+         "選択肢 (◎ が正解)",
+         "解説",
+         "根拠"
+        ],
+        "rows": [
+         [
+          "1",
+          "SharePoint アドインが全テナントで動かなくなる日は？",
+          "◎2026 年 4 月 2 日 / ・2024 年 11 月 1 日 / ・2027 年 3 月 1 日",
+          "2024 年 11 月 1 日は新しいテナントの日付。",
+          "CNT-086"
+         ],
+         [
+          "2",
+          "更新の確認で値は自動で書き換わる？",
+          "◎書き換えない (人が決める) / ・自動で書き換わる / ・控えが消える",
+          "抜粋を読んで確認済みか書き換えを選ぶ。",
+          ""
+         ],
+         [
+          "3",
+          "新しいページを見つける手がかりは？",
+          "◎目次 (toc.json) の増えたページ / ・検索の順位 / ・ページの色",
+          "コマンドレットの一覧の増減も見る。",
+          ""
+         ]
+        ],
+        "widths": [
+         "9mm",
+         "44mm",
+         "52mm",
+         "55mm",
+         "20mm"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "用語一覧",
+   "appendix": true,
+   "sections": [
+    {
+     "title": "用語一覧",
+     "break": false,
+     "blocks": [
+      {
+       "p": "全 50 語。"
+      },
+      {
+       "table": {
+        "head": [
+         "STAGE",
+         "用語",
+         "説明"
+        ],
+        "rows": [
+         [
+          "1",
+          "SharePoint 管理者",
+          "Microsoft 365 の管理ロール。サイト・共有・グループを管理できるが、各サイトの中身に自動で入れるわけではない。"
+         ],
+         [
+          "1",
+          "SharePoint 管理センター",
+          "https://<テナント>-admin.sharepoint.com。サイトの一覧・共有・アクセス制御・設定を扱う画面。"
+         ],
+         [
+          "1",
+          "サイト管理者",
+          "1 つのサイトの全体を管理する人。Microsoft 365 の管理ロールは要らず、管理センターには入れない。"
+         ],
+         [
+          "1",
+          "SharePoint Online 管理シェル",
+          "PowerShell のモジュール Microsoft.Online.SharePoint.PowerShell。テナントとサイトの設定をコマンドで扱う。"
+         ],
+         [
+          "1",
+          "Connect-SPOService",
+          "管理シェルを管理センターにつなぐコマンド。接続は 1 セッションに 1 つ。"
+         ],
+         [
+          "2",
+          "チームサイト",
+          "共同作業のサイト。既定で Microsoft 365 グループにつながり、Teams や Planner も使える。"
+         ],
+         [
+          "2",
+          "コミュニケーションサイト",
+          "多くの人に発信するサイト。ホームサイトやルートサイトに使う。"
+         ],
+         [
+          "2",
+          "ハブサイト",
+          "関連するサイトをナビゲーション・検索・見た目でつなぐサイト。組織に 2,000 個まで。"
+         ],
+         [
+          "2",
+          "チャネルサイト",
+          "Teams のプライベート・共有チャネルごとに作られるサイト。権限はチャネル側で管理する。"
+         ],
+         [
+          "2",
+          "制限付きサイト作成",
+          "セキュリティグループ単位でサイトを作れる人を絞る機能。SAM Plan 1 が要る。"
+         ],
+         [
+          "3",
+          "削除済みサイト",
+          "消したサイトが 93 日置かれる場所。ここにある間は組織の使用量に数えない。"
+         ],
+         [
+          "3",
+          "サイトのリダイレクト",
+          "アドレス変更で古い URL に作られる転送用のサイト (REDIRECTSITE#0)。"
+         ],
+         [
+          "3",
+          "ロック状態",
+          "Unlock・ReadOnly・NoAccess の 3 つ。Set-SPOSite -LockState で変える。"
+         ],
+         [
+          "3",
+          "ハブの関連付け",
+          "サイトをハブにつなぐこと。見た目とナビをそろえるが権限は変えない。"
+         ],
+         [
+          "3",
+          "ルートサイト",
+          "https://<テナント>.sharepoint.com のサイト。削除もロックもできず、置き換えはできる。"
+         ],
+         [
+          "4",
+          "リストの上限",
+          "リストは 3,000 万件まで。1 サイトのリストとライブラリは合わせて 2,000 個まで。"
+         ],
+         [
+          "4",
+          "用語ストア",
+          "管理されたメタデータ (用語) を置く所。管理センターの Content services > Term store。"
+         ],
+         [
+          "4",
+          "コンテンツタイプハブ",
+          "管理センターで作ったコンテンツタイプを置くサイト (/sites/ContentTypeHub)。"
+         ],
+         [
+          "4",
+          "パスの長さ",
+          "フォルダーのパスとファイル名を合わせて 400 文字まで。"
+         ],
+         [
+          "4",
+          "同期の目安",
+          "1 つのライブラリで同期するファイルは 30 万以下が推奨。"
+         ],
+         [
+          "5",
+          "外部共有の 4 段階",
+          "Anyone・新規と既存のゲスト・既存のゲスト・組織内だけ。サイトは組織より広くできない。"
+         ],
+         [
+          "5",
+          "Anyone リンク",
+          "認証のいらないリンク。転送でき、使った人を監査できない。期限や閲覧だけに絞れる。"
+         ],
+         [
+          "5",
+          "特定の人のリンク",
+          "指定した人だけが使えるリンク。受け取った人は本人として認証する。"
+         ],
+         [
+          "5",
+          "ゲストの有効期限",
+          "サイトや OneDrive へのゲストのアクセスを日数で切る設定。30〜730 日。"
+         ],
+         [
+          "5",
+          "Entra B2B 統合",
+          "外部の人をゲストアカウントとして扱う仕組み。2026 年に商用テナントで必須になる。"
+         ],
+         [
+          "6",
+          "権限レベル",
+          "できる操作のまとまり。Full Control・Edit・Read など。複数を付けると和になる。"
+         ],
+         [
+          "6",
+          "継承",
+          "下の場所が親の権限をそのまま使うこと。切ると親のコピーから始まる。"
+         ],
+         [
+          "6",
+          "制限付きアクセス",
+          "子に権限を付けたとき親に自動で付く権限。直接は付けられない。"
+         ],
+         [
+          "6",
+          "固有の権限",
+          "継承を切った場所の権限。ライブラリで 50,000 まで、5,000 未満を推奨。"
+         ],
+         [
+          "6",
+          "Everyone except external users",
+          "組織に加わった全員が自動で入るグループ。共有しすぎの原因になりやすい。"
+         ],
+         [
+          "7",
+          "テナントの容量",
+          "1 TB + ライセンス 1 つにつき 10 GB (+ 追加購入)。各人の OneDrive の容量は別。"
+         ],
+         [
+          "7",
+          "ごみ箱の 2 段階",
+          "消したものは 93 日残る。第 1 段階は使用量に数え、第 2 段階は数えない。"
+         ],
+         [
+          "7",
+          "バージョン履歴の上限",
+          "組織・サイト・ライブラリで決める版の数と期限。組織の既定は 500 版・期限なし。"
+         ],
+         [
+          "7",
+          "自動の版の上限",
+          "30 日まで全部、その後は毎時・毎日・毎週に間引き、500 版まで残す設定。"
+         ],
+         [
+          "7",
+          "削減ジョブ",
+          "既にある版をまとめて消すジョブ。消した版はごみ箱を通らず戻せない。"
+         ],
+         [
+          "8",
+          "アンマネージドデバイス",
+          "ハイブリッド AD 参加でも Intune 準拠でもない端末。ブロックか Web だけに絞れる。"
+         ],
+         [
+          "8",
+          "場所ベースのポリシー",
+          "許可した IP の範囲の外からのアクセスを止める。管理センターも対象。"
+         ],
+         [
+          "8",
+          "SAM",
+          "SharePoint Advanced Management。RAC・RCD・DAG・ライフサイクルなど高度な統制の機能群。"
+         ],
+         [
+          "8",
+          "RAC",
+          "制限付きサイトアクセス。指定グループ以外をサイトに入れない。1 サイト 10 グループまで。"
+         ],
+         [
+          "8",
+          "RCD",
+          "Restricted Content Discovery。サイトの中身を組織全体の検索と Copilot から外す。"
+         ],
+         [
+          "9",
+          "サービス正常性",
+          "Microsoft 365 管理センターの Health > Service health。障害 (インシデント) と注意 (アドバイザリ) が載る。"
+         ],
+         [
+          "9",
+          "メッセージセンター",
+          "変更の予告が載る所。Major update は 30 日以上前に知らされる。"
+         ],
+         [
+          "9",
+          "使用状況レポート",
+          "7・30・90・180 日の利用の傾向。既定で名前を隠している。"
+         ],
+         [
+          "9",
+          "監査ログ",
+          "操作の記録。Audit (Standard) は既定 180 日残る。"
+         ],
+         [
+          "9",
+          "DAG",
+          "データアクセスガバナンス。権限や共有リンクの多いサイトを見つけるレポート。"
+         ],
+         [
+          "10",
+          "ms.date",
+          "Learn のページの内容の日付。控えの日付より新しければ更新あり。"
+         ],
+         [
+          "10",
+          "照合語",
+          "事実ごとに持つ、本文にそのまま出てくる語。取り直した本文に無ければ要確認。"
+         ],
+         [
+          "10",
+          "目次 (toc.json)",
+          "Learn の SharePoint 管理の目次。全ページの一覧として増減を調べる。"
+         ],
+         [
+          "10",
+          "確認済み",
+          "更新を読んで値はそのままでよいと決めた印。新しい ms.date が基準になる。"
+         ],
+         [
+          "10",
+          "控え",
+          "事前に Learn で確かめた仕様。アプリに入っていて、書き換えても残る。"
+         ]
+        ],
+        "widths": [
+         "14mm",
+         "44mm",
+         "122mm"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "運用作業一覧",
+   "appendix": true,
+   "sections": [
+    {
+     "title": "初期設定 (25 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ID",
+         "作業",
+         "管理センターの場所",
+         "PS"
+        ],
+        "rows": [
+         [
+          "CNT-OPS-01",
+          "組織の既定バージョン上限を設定",
+          "Settings > Version history limits",
+          "あり"
+         ],
+         [
+          "CNT-OPS-14",
+          "個人リストの作成を無効化",
+          "-",
+          "あり"
+         ],
+         [
+          "CNT-OPS-15",
+          "Copilot in SharePoint の範囲設定",
+          "Copilot > Cost management",
+          "あり"
+         ],
+         [
+          "LIM-OPS-02",
+          "サイト容量の自動/手動切替",
+          "Settings > Site storage limits",
+          "-"
+         ],
+         [
+          "LIM-OPS-05",
+          "OneDrive 既定容量の設定",
+          "Settings > OneDrive Storage limit",
+          "あり"
+         ],
+         [
+          "OPS-OPS-10",
+          "同期制限の設定",
+          "SharePoint admin center: Settings > Sync",
+          "あり"
+         ],
+         [
+          "OPS-OPS-11",
+          "監査ログの検索準備",
+          "Microsoft Purview portal: Roles (Audit Reader / Audit Manager)",
+          "-"
+         ],
+         [
+          "OPS-OPS-13",
+          "SharePoint 管理シェルの準備",
+          "-",
+          "あり"
+         ],
+         [
+          "SEC-OPS-01",
+          "アンマネージドデバイスの制限",
+          "Policies > Access control > Unmanaged devices",
+          "あり"
+         ],
+         [
+          "SEC-OPS-02",
+          "場所 (IP) ベースのアクセス制限",
+          "Policies > Access control > Network location",
+          "あり"
+         ],
+         [
+          "SEC-OPS-03",
+          "アイドルセッションのサインアウト",
+          "Policies > Access control > Idle session sign-out",
+          "あり"
+         ],
+         [
+          "SEC-OPS-05",
+          "非アクティブサイトポリシー作成",
+          "Policies > Site lifecycle management > Inactive site policies",
+          "-"
+         ],
+         [
+          "SEC-OPS-06",
+          "サイト所有権ポリシー作成",
+          "Policies > Site lifecycle management > Site ownership policies",
+          "-"
+         ],
+         [
+          "SEC-OPS-13",
+          "OneDrive の利用者制限",
+          "Policies > Access control > Restrict OneDrive access",
+          "-"
+         ],
+         [
+          "SHR-OPS-01",
+          "組織の外部共有レベル変更",
+          "Policies > Sharing",
+          "あり"
+         ],
+         [
+          "SHR-OPS-03",
+          "既定の共有リンク設定",
+          "Active sites > Sharing > Default sharing link type",
+          "あり"
+         ],
+         [
+          "SHR-OPS-04",
+          "Anyone リンク期限と権限",
+          "Policies > Sharing > Advanced settings for \"Anyone\" links",
+          "あり"
+         ],
+         [
+          "SHR-OPS-05",
+          "ゲストアクセスの有効期限設定",
+          "Policies > Sharing > More external sharing settings",
+          "あり"
+         ],
+         [
+          "SHR-OPS-06",
+          "確認コード再認証日数設定",
+          "Policies > Sharing > More external sharing settings",
+          "あり"
+         ],
+         [
+          "SHR-OPS-07",
+          "ドメインで外部共有を制限",
+          "Policies > Sharing > More external sharing settings > Limit external sharing by domain",
+          "あり"
+         ],
+         [
+          "SHR-OPS-08",
+          "外部共有をグループで限定",
+          "Policies > Sharing > More external sharing settings",
+          "-"
+         ],
+         [
+          "SHR-OPS-14",
+          "新規ファイルを機密既定に",
+          "-",
+          "あり"
+         ],
+         [
+          "SITE-OPS-09",
+          "ハブサイトを登録する",
+          "Sites > Active sites > Hub > Register as hub site",
+          "あり"
+         ],
+         [
+          "SITE-OPS-12",
+          "ホームサイトを設定する",
+          "-",
+          "あり"
+         ],
+         [
+          "SITE-OPS-14",
+          "ユーザーのサイト作成を制限",
+          "Settings > Site creation",
+          "あり"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         "70mm",
+         "68mm",
+         "12mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "日次 (1 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ID",
+         "作業",
+         "管理センターの場所",
+         "PS"
+        ],
+        "rows": [
+         [
+          "OPS-OPS-01",
+          "サービス正常性の確認",
+          "Microsoft 365 admin center: Health > Service health",
+          "-"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         "70mm",
+         "68mm",
+         "12mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "週次 (3 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ID",
+         "作業",
+         "管理センターの場所",
+         "PS"
+        ],
+        "rows": [
+         [
+          "CNT-OPS-09",
+          "ユーザーのアプリ要求を処理",
+          "More features > Apps > Open > More features > Configure store settings",
+          "-"
+         ],
+         [
+          "LIM-OPS-01",
+          "テナント容量の監視",
+          "Active sites",
+          "あり"
+         ],
+         [
+          "OPS-OPS-02",
+          "メッセージセンターの確認",
+          "Microsoft 365 admin center: Health > Message center",
+          "-"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         "70mm",
+         "68mm",
+         "12mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "月次 (9 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ID",
+         "作業",
+         "管理センターの場所",
+         "PS"
+        ],
+        "rows": [
+         [
+          "LIM-OPS-09",
+          "ごみ箱を空にして容量回収",
+          "Recycle bin > Empty recycle bin",
+          "-"
+         ],
+         [
+          "LIM-OPS-11",
+          "未ライセンス OneDrive の確認",
+          "Reports > OneDrive accounts",
+          "-"
+         ],
+         [
+          "OPS-OPS-03",
+          "使用状況レポートの出力",
+          "Microsoft 365 admin center: Reports > Usage > SharePoint (Site usage / Activity)",
+          "-"
+         ],
+         [
+          "OPS-OPS-05",
+          "サイト一覧の出力",
+          "-",
+          "あり"
+         ],
+         [
+          "SEC-OPS-08",
+          "共有リンク・EEEU レポート実行",
+          "Reports > Data access governance > Activity reports",
+          "あり"
+         ],
+         [
+          "SEC-OPS-09",
+          "サイトアクセスレビュー依頼",
+          "Reports > Data access governance",
+          "-"
+         ],
+         [
+          "SEC-OPS-14",
+          "変更履歴レポート作成",
+          "Reports > Change history",
+          "-"
+         ],
+         [
+          "SEC-OPS-15",
+          "RAC の保護状況レポート",
+          "-",
+          "あり"
+         ],
+         [
+          "SHR-OPS-09",
+          "サイトの共有レポート確認",
+          "Site usage > Shared with external users > Run report",
+          "-"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         "70mm",
+         "68mm",
+         "12mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "四半期 (3 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ID",
+         "作業",
+         "管理センターの場所",
+         "PS"
+        ],
+        "rows": [
+         [
+          "CNT-OPS-04",
+          "バージョン使用量レポートを作成",
+          "-",
+          "あり"
+         ],
+         [
+          "OPS-OPS-04",
+          "ゲスト(外部ユーザー)の棚卸し",
+          "-",
+          "あり"
+         ],
+         [
+          "SEC-OPS-07",
+          "サイト権限 DAG レポート実行",
+          "Reports > Data access governance",
+          "あり"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         "70mm",
+         "68mm",
+         "12mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "随時 (36 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ID",
+         "作業",
+         "管理センターの場所",
+         "PS"
+        ],
+        "rows": [
+         [
+          "CNT-OPS-02",
+          "サイトのバージョン上限を設定",
+          "-",
+          "あり"
+         ],
+         [
+          "CNT-OPS-03",
+          "ライブラリのバージョン上限を設定",
+          "-",
+          "あり"
+         ],
+         [
+          "CNT-OPS-05",
+          "既存バージョンを削減",
+          "-",
+          "あり"
+         ],
+         [
+          "CNT-OPS-06",
+          "サイトコレクションアプリカタログ作成",
+          "-",
+          "あり"
+         ],
+         [
+          "CNT-OPS-07",
+          "Apps サイトにカスタムアプリを追加",
+          "More features > Apps > Open",
+          "-"
+         ],
+         [
+          "CNT-OPS-08",
+          "API アクセス要求を承認",
+          "API access",
+          "あり"
+         ],
+         [
+          "CNT-OPS-10",
+          "カスタムスクリプトを一時許可",
+          "Sites > Active sites > Settings > Custom scripts",
+          "あり"
+         ],
+         [
+          "CNT-OPS-11",
+          "コンテンツタイプを発行",
+          "Content type gallery",
+          "-"
+         ],
+         [
+          "LIM-OPS-03",
+          "サイト個別の容量上限設定",
+          "Active sites > General > Storage limit",
+          "あり"
+         ],
+         [
+          "LIM-OPS-06",
+          "特定ユーザーの OneDrive 容量変更",
+          "Users > Active users > OneDrive",
+          "あり"
+         ],
+         [
+          "LIM-OPS-10",
+          "削除済みサイトの完全削除",
+          "Deleted sites",
+          "あり"
+         ],
+         [
+          "LIM-OPS-12",
+          "アーカイブ済み OneDrive の再開",
+          "Reports > OneDrive accounts > View more details",
+          "あり"
+         ],
+         [
+          "LIM-OPS-13",
+          "サイトのアーカイブ/再開",
+          "Active sites",
+          "あり"
+         ],
+         [
+          "OPS-OPS-06",
+          "グループ接続サイトの抽出",
+          "-",
+          "あり"
+         ],
+         [
+          "OPS-OPS-07",
+          "退職者 OneDrive の対応",
+          "SharePoint admin center: More features > User profiles > Setup My Sites (My Site Cleanup)",
+          "-"
+         ],
+         [
+          "OPS-OPS-09",
+          "OneDrive の事前作成",
+          "-",
+          "あり"
+         ],
+         [
+          "OPS-OPS-12",
+          "移行計画の作成",
+          "SharePoint admin center: Migration Manager",
+          "-"
+         ],
+         [
+          "SEC-OPS-04",
+          "認証コンテキストのサイト適用",
+          "Microsoft Entra Conditional Access > Authentication context",
+          "あり"
+         ],
+         [
+          "SEC-OPS-10",
+          "制限付きサイトアクセス適用",
+          "Sites > Active sites > Settings > Restricted site access",
+          "あり"
+         ],
+         [
+          "SEC-OPS-11",
+          "Copilot からのサイト除外",
+          "Sites > Active sites > Settings > Restrict content from Microsoft Copilot",
+          "あり"
+         ],
+         [
+          "SEC-OPS-12",
+          "ダウンロード禁止ポリシー",
+          "-",
+          "あり"
+         ],
+         [
+          "SHR-OPS-02",
+          "サイトの外部共有変更",
+          "Active sites > Settings > More sharing settings",
+          "あり"
+         ],
+         [
+          "SHR-OPS-10",
+          "SharePoint OTP 廃止への対応",
+          "Site usage > Shared with external users > Run report",
+          "-"
+         ],
+         [
+          "SHR-OPS-11",
+          "ゲストの削除",
+          "Users > Guest users",
+          "あり"
+         ],
+         [
+          "SHR-OPS-12",
+          "権限レベルの作成",
+          "Site permissions > Advanced permissions settings > Permission Levels",
+          "-"
+         ],
+         [
+          "SHR-OPS-13",
+          "継承の中断と権限付与",
+          "Site permissions > Advanced Permissions Settings",
+          "-"
+         ],
+         [
+          "SITE-OPS-01",
+          "サイトを作成する",
+          "Sites > Active sites > Create",
+          "あり"
+         ],
+         [
+          "SITE-OPS-02",
+          "サイトを削除する",
+          "Sites > Active sites > Delete",
+          "あり"
+         ],
+         [
+          "SITE-OPS-04",
+          "削除サイトを完全削除する",
+          "Sites > Deleted sites > Delete",
+          "あり"
+         ],
+         [
+          "SITE-OPS-05",
+          "サイト管理者を追加する",
+          "Sites > Active sites > Membership",
+          "あり"
+         ],
+         [
+          "SITE-OPS-06",
+          "サイトアドレスを変更する",
+          "Sites > Active sites > General > Site address > Edit",
+          "あり"
+         ],
+         [
+          "SITE-OPS-07",
+          "旧アドレスのリダイレクト削除",
+          "-",
+          "あり"
+         ],
+         [
+          "SITE-OPS-10",
+          "サイトをハブに関連付ける",
+          "Sites > Active sites > Hub",
+          "あり"
+         ],
+         [
+          "SITE-OPS-11",
+          "ハブサイトの登録を解除する",
+          "Sites > Active sites > Hub > Unregister as hub site",
+          "あり"
+         ],
+         [
+          "SITE-OPS-13",
+          "ルートサイトを置き換える",
+          "Sites > Active sites > Replace site",
+          "あり"
+         ],
+         [
+          "SITE-OPS-15",
+          "SharePoint ドメインを変更",
+          "-",
+          "あり"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         "70mm",
+         "68mm",
+         "12mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "障害時 (10 作業)",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ID",
+         "作業",
+         "管理センターの場所",
+         "PS"
+        ],
+        "rows": [
+         [
+          "CNT-OPS-12",
+          "サイト・リストの再インデックス",
+          "Site settings > Search and offline availability",
+          "-"
+         ],
+         [
+          "CNT-OPS-13",
+          "検索結果から URL を一時削除",
+          "More features > Search > Open > Remove Search Results",
+          "-"
+         ],
+         [
+          "LIM-OPS-04",
+          "容量超過サイトへの対応",
+          "Site Settings > Storage Metrics",
+          "-"
+         ],
+         [
+          "LIM-OPS-07",
+          "ごみ箱からのアイテム復元",
+          "Recycle bin > Second-stage recycle bin",
+          "-"
+         ],
+         [
+          "LIM-OPS-08",
+          "削除済みサイトの復元",
+          "Deleted sites",
+          "あり"
+         ],
+         [
+          "LIM-OPS-14",
+          "スロットリング発生時の対応",
+          "-",
+          "-"
+         ],
+         [
+          "OPS-OPS-08",
+          "削除済み OneDrive の復元",
+          "-",
+          "あり"
+         ],
+         [
+          "SHR-OPS-15",
+          "共有エラーの解消",
+          "Policies > Sharing / Active sites > Sharing",
+          "-"
+         ],
+         [
+          "SITE-OPS-03",
+          "削除したサイトを復元する",
+          "Sites > Deleted sites > Restore",
+          "あり"
+         ],
+         [
+          "SITE-OPS-08",
+          "サイトをロックする",
+          "-",
+          "あり"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         "70mm",
+         "68mm",
+         "12mm"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

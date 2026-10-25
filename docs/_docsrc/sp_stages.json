@@ -1,0 +1,1250 @@
+[
+ {
+  "no": 1,
+  "title": "管理者の地図",
+  "map": "管理者の詰所",
+  "phase": "Basics",
+  "goal": "SharePoint 管理者のロールでできること・できないことを知る",
+  "beats": [
+   {
+    "scene": "map_intro",
+    "speaker": "ピコ",
+    "text": "ようこそ。君は今日から SharePoint 管理者だ。仕事はサイト・リスト・共有・容量・統制・運用。仕様はぜんぶ Microsoft Learn で確かめてある。",
+    "refs": [
+     "SITE-001"
+    ]
+   },
+   {
+    "scene": "map_role",
+    "speaker": "管理センター",
+    "text": "SharePoint Administrator はサイトの作成と管理、サイト管理者の指定、共有の設定、Microsoft 365 グループの管理ができる。ロールの変更が効くまで約 1 時間。",
+    "refs": [
+     "SITE-001",
+     "SITE-002"
+    ]
+   },
+   {
+    "scene": "map_noaccess",
+    "speaker": "ピコ",
+    "text": "ただし管理者でも、全サイトや各人の OneDrive に自動では入れない。必要なら自分に権限を付ける。逆にサイト管理者は管理ロールなしで、管理センターには入れない。",
+    "refs": [
+     "SITE-003",
+     "SITE-004"
+    ]
+   },
+   {
+    "scene": "map_center",
+    "speaker": "管理センター",
+    "text": "私が SharePoint 管理センター。URL は https://<テナント>-admin.sharepoint.com の形。Active sites に全サイトが並ぶ。",
+    "refs": [
+     "OPS-005",
+     "SITE-098"
+    ]
+   },
+   {
+    "scene": "map_shell",
+    "speaker": "PowerShell",
+    "text": "私は SharePoint Online 管理シェル。モジュールは Microsoft.Online.SharePoint.PowerShell。PowerShell 7 では -UseWindowsPowerShell を付けて読み込む。",
+    "refs": [
+     "OPS-001",
+     "OPS-004"
+    ]
+   },
+   {
+    "scene": "map_connect",
+    "speaker": "PowerShell",
+    "text": "Connect-SPOService で管理センターにつなぐ。接続はセッションごとに 1 つ。MFA のアカウントは -Credential を付けずに、出てくる画面でサインインする。",
+    "refs": [
+     "OPS-010",
+     "OPS-006"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "SharePoint 管理者は全サイトに自動でアクセスできる？",
+    "choices": [
+     "できない (必要なら自分に付与)",
+     "できる",
+     "OneDrive だけできる"
+    ],
+    "answer": 0,
+    "exp": "自動では入れない。必要なときに自分へ権限を付ける。",
+    "refs": [
+     "SITE-003"
+    ]
+   },
+   {
+    "q": "PowerShell 7 で管理シェルを使うときに付けるのは？",
+    "choices": [
+     "-UseWindowsPowerShell",
+     "-ModernOnly",
+     "-Force7"
+    ],
+    "answer": 0,
+    "exp": "Import-Module に -UseWindowsPowerShell を付ける。",
+    "refs": [
+     "OPS-004"
+    ]
+   },
+   {
+    "q": "Get-SPOSite の -Limit の既定は？",
+    "choices": [
+     "200 件",
+     "全件",
+     "50 件"
+    ],
+    "answer": 0,
+    "exp": "全件は -Limit ALL。",
+    "refs": [
+     "OPS-018"
+    ]
+   }
+  ],
+  "terms": [
+   {
+    "word": "SharePoint 管理者",
+    "desc": "Microsoft 365 の管理ロール。サイト・共有・グループを管理できるが、各サイトの中身に自動で入れるわけではない。"
+   },
+   {
+    "word": "SharePoint 管理センター",
+    "desc": "https://<テナント>-admin.sharepoint.com。サイトの一覧・共有・アクセス制御・設定を扱う画面。"
+   },
+   {
+    "word": "サイト管理者",
+    "desc": "1 つのサイトの全体を管理する人。Microsoft 365 の管理ロールは要らず、管理センターには入れない。"
+   },
+   {
+    "word": "SharePoint Online 管理シェル",
+    "desc": "PowerShell のモジュール Microsoft.Online.SharePoint.PowerShell。テナントとサイトの設定をコマンドで扱う。"
+   },
+   {
+    "word": "Connect-SPOService",
+    "desc": "管理シェルを管理センターにつなぐコマンド。接続は 1 セッションに 1 つ。"
+   }
+  ]
+ },
+ {
+  "no": 2,
+  "title": "サイトの種類と作成",
+  "map": "サイトの村",
+  "phase": "Sites",
+  "goal": "チーム・コミュニケーション・ハブの違いと、作成の制御を知る",
+  "beats": [
+   {
+    "scene": "st_types",
+    "speaker": "SharePoint",
+    "text": "サイトの基本は 3 つ。共同作業のチームサイト、発信のコミュニケーションサイト、つなぐハブサイト。Microsoft 365 グループが付くのはチームサイトだけ。",
+    "refs": [
+     "SITE-012",
+     "SITE-013"
+    ]
+   },
+   {
+    "scene": "st_flat",
+    "speaker": "SharePoint",
+    "text": "今の SharePoint ではサブサイトは勧めない。話題や仕事ごとに 1 サイトを作って、ハブでまとめる平らな形にする。サブサイトは 1 サイトに 2,000 まで。",
+    "refs": [
+     "SITE-014",
+     "LIM-024"
+    ]
+   },
+   {
+    "scene": "st_create",
+    "speaker": "管理センター",
+    "text": "既定では利用者がコミュニケーションサイトとグループ付きチームサイトを作れる。Settings > Site creation の設定は、グループの作成には効かない。",
+    "refs": [
+     "SITE-017",
+     "SITE-018"
+    ]
+   },
+   {
+    "scene": "st_restrict",
+    "speaker": "管理センター",
+    "text": "セキュリティグループで作れる人を絞るには SAM Plan 1 が要る。拒否と許可の 2 つの形があり、サイトの種類ごとにグループは 10 個まで。",
+    "refs": [
+     "SITE-021",
+     "SITE-022",
+     "SITE-023"
+    ]
+   },
+   {
+    "scene": "st_template",
+    "speaker": "PowerShell",
+    "text": "テンプレートの番号は 64 がチームサイト、68 がコミュニケーションサイト、69 がチャネルサイト。サイトテンプレートとサイトスクリプトはそれぞれ 100 個まで。",
+    "refs": [
+     "SITE-011",
+     "SITE-027"
+    ]
+   },
+   {
+    "scene": "st_channel",
+    "speaker": "SharePoint",
+    "text": "Teams でプライベートや共有のチャネルを作ると専用のチャネルサイトができる。権限はチャネルから受け継ぎ、SharePoint では見るだけで管理できない。",
+    "refs": [
+     "SITE-092",
+     "SITE-093"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Microsoft 365 グループが付くサイトは？",
+    "choices": [
+     "チームサイト",
+     "コミュニケーションサイト",
+     "どちらにも付く"
+    ],
+    "answer": 0,
+    "exp": "グループはチームサイトだけで使える。",
+    "refs": [
+     "SITE-013"
+    ]
+   },
+   {
+    "q": "テンプレート番号 68 はどのサイト？",
+    "choices": [
+     "コミュニケーションサイト",
+     "チームサイト",
+     "チャネルサイト"
+    ],
+    "answer": 0,
+    "exp": "64 がチーム、69 がチャネル。",
+    "refs": [
+     "SITE-011"
+    ]
+   },
+   {
+    "q": "グループで作れる人を絞る機能に要るのは？",
+    "choices": [
+     "SAM Plan 1",
+     "Entra ID P2",
+     "追加の容量"
+    ],
+    "answer": 0,
+    "exp": "制限付きサイト作成は SharePoint Advanced Management Plan 1 が要る。",
+    "refs": [
+     "SITE-021"
+    ]
+   }
+  ],
+  "terms": [
+   {
+    "word": "チームサイト",
+    "desc": "共同作業のサイト。既定で Microsoft 365 グループにつながり、Teams や Planner も使える。"
+   },
+   {
+    "word": "コミュニケーションサイト",
+    "desc": "多くの人に発信するサイト。ホームサイトやルートサイトに使う。"
+   },
+   {
+    "word": "ハブサイト",
+    "desc": "関連するサイトをナビゲーション・検索・見た目でつなぐサイト。組織に 2,000 個まで。"
+   },
+   {
+    "word": "チャネルサイト",
+    "desc": "Teams のプライベート・共有チャネルごとに作られるサイト。権限はチャネル側で管理する。"
+   },
+   {
+    "word": "制限付きサイト作成",
+    "desc": "セキュリティグループ単位でサイトを作れる人を絞る機能。SAM Plan 1 が要る。"
+   }
+  ]
+ },
+ {
+  "no": 3,
+  "title": "サイトの一生",
+  "map": "サイトの港",
+  "phase": "Sites",
+  "goal": "削除・復元・アドレス変更・ロック・ハブの決まりを知る",
+  "beats": [
+   {
+    "scene": "lf_delete",
+    "speaker": "管理センター",
+    "text": "消したサイトは 93 日残る。グループ付きなら、グループのほうは 30 日だけ。Remove-SPOSite はごみ箱へ移すだけで、完全に消すのは Remove-SPODeletedSite。",
+    "refs": [
+     "SITE-030",
+     "SITE-031",
+     "SITE-039"
+    ]
+   },
+   {
+    "scene": "lf_restore",
+    "speaker": "PowerShell",
+    "text": "戻すときは Restore-SPODeletedSite。ごみ箱に同じ URL のサイトがあると New-SPOSite は失敗する。完全に消した URL がまた使えるまで最大 24 時間。",
+    "refs": [
+     "OPS-032",
+     "SITE-038",
+     "SITE-034"
+    ]
+   },
+   {
+    "scene": "lf_rename",
+    "speaker": "管理センター",
+    "text": "サイトのアドレスは変えられる。かかるのは約 10 分で、その間は読み取り専用。一度に 100 サイトまで。/sites から /teams へは動かせない。",
+    "refs": [
+     "SITE-045",
+     "SITE-046",
+     "SITE-044"
+    ]
+   },
+   {
+    "scene": "lf_redirect",
+    "speaker": "SharePoint",
+    "text": "アドレスを変えると、古いアドレスに転送用のサイト (REDIRECTSITE#0) ができる。古い URL をまた使うには、これを消す。",
+    "refs": [
+     "SITE-047"
+    ]
+   },
+   {
+    "scene": "lf_lock",
+    "speaker": "PowerShell",
+    "text": "ロックは Set-SPOSite -LockState で Unlock・ReadOnly・NoAccess の 3 つ。NoAccess は転送先が無ければ 403 になる。ルートサイトはロックできない。",
+    "refs": [
+     "SITE-052",
+     "SITE-053",
+     "SITE-054"
+    ]
+   },
+   {
+    "scene": "lf_hub",
+    "speaker": "SharePoint",
+    "text": "ハブは組織に 2,000 個まで。ハブにつないでも権限は変わらない。ハブどうしは 3 階層までつないで検索・表示できる。",
+    "refs": [
+     "SITE-080",
+     "SITE-083",
+     "SITE-086"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "削除したサイトが残る日数は？",
+    "choices": [
+     "93 日",
+     "30 日",
+     "14 日"
+    ],
+    "answer": 0,
+    "exp": "グループのほうは 30 日だけ。",
+    "refs": [
+     "SITE-030"
+    ]
+   },
+   {
+    "q": "NoAccess のサイトに転送先が無いと？",
+    "choices": [
+     "403 エラー",
+     "ホームサイトへ",
+     "読み取り専用で開く"
+    ],
+    "answer": 0,
+    "exp": "NoAccessRedirectUrl があればそこへ転送。",
+    "refs": [
+     "SITE-053"
+    ]
+   },
+   {
+    "q": "サイトをハブにつなぐと権限は？",
+    "choices": [
+     "変わらない",
+     "ハブの権限になる",
+     "読み取りが付く"
+    ],
+    "answer": 0,
+    "exp": "表示はセキュリティトリミングされる。",
+    "refs": [
+     "SITE-083"
+    ]
+   }
+  ],
+  "terms": [
+   {
+    "word": "削除済みサイト",
+    "desc": "消したサイトが 93 日置かれる場所。ここにある間は組織の使用量に数えない。"
+   },
+   {
+    "word": "サイトのリダイレクト",
+    "desc": "アドレス変更で古い URL に作られる転送用のサイト (REDIRECTSITE#0)。"
+   },
+   {
+    "word": "ロック状態",
+    "desc": "Unlock・ReadOnly・NoAccess の 3 つ。Set-SPOSite -LockState で変える。"
+   },
+   {
+    "word": "ハブの関連付け",
+    "desc": "サイトをハブにつなぐこと。見た目とナビをそろえるが権限は変えない。"
+   },
+   {
+    "word": "ルートサイト",
+    "desc": "https://<テナント>.sharepoint.com のサイト。削除もロックもできず、置き換えはできる。"
+   }
+  ]
+ },
+ {
+  "no": 4,
+  "title": "リストとライブラリ",
+  "map": "リストの倉庫",
+  "phase": "Content",
+  "goal": "リスト・ファイル・同期・メタデータ・検索の上限を知る",
+  "beats": [
+   {
+    "scene": "ls_limits",
+    "speaker": "SharePoint",
+    "text": "リストには 3,000 万件、ライブラリには 3,000 万のファイルとフォルダーが入る。リストとライブラリは 1 サイトに合わせて 2,000 個まで。",
+    "refs": [
+     "LIM-021",
+     "LIM-023"
+    ]
+   },
+   {
+    "scene": "ls_files",
+    "speaker": "SharePoint",
+    "text": "1 ファイルのアップロードは 250 GB まで。リストの添付は 250 MB まで。フォルダーとファイル名を合わせたパスは 400 文字まで。",
+    "refs": [
+     "LIM-037",
+     "LIM-038",
+     "LIM-040"
+    ]
+   },
+   {
+    "scene": "ls_sync",
+    "speaker": "ピコ",
+    "text": "同期は 1 つのライブラリで 30 万ファイル以下が目安。サイト間の移動やコピーは 1 回で 100 GB・3 万ファイル以下だ。",
+    "refs": [
+     "LIM-041",
+     "LIM-042"
+    ]
+   },
+   {
+    "scene": "ls_meta",
+    "speaker": "管理センター",
+    "text": "用語ストアは Content services > Term store。用語を作れる役割は用語ストア管理者・グループマネージャー・投稿者の 3 つ。",
+    "refs": [
+     "CNT-045",
+     "CNT-046"
+    ]
+   },
+   {
+    "scene": "ls_ctype",
+    "speaker": "管理センター",
+    "text": "管理センターで作ったコンテンツタイプは /sites/ContentTypeHub に置かれる。発行を取り消すと、使っていたサイトのコピーはそのサイトのものに変わる。",
+    "refs": [
+     "CNT-051",
+     "CNT-052"
+    ]
+   },
+   {
+    "scene": "ls_search",
+    "speaker": "SharePoint",
+    "text": "検索にも上限がある。1 つのアイテムに入れる人とグループが 10,000 を超えると、そのアイテムは誰の検索にも出ない。",
+    "refs": [
+     "LIM-072"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "1 ファイルのアップロードの上限は？",
+    "choices": [
+     "250 GB",
+     "15 GB",
+     "2 GB"
+    ],
+    "answer": 0,
+    "exp": "Teams のファイル・ライブラリ・OneDrive で同じ。",
+    "refs": [
+     "LIM-037"
+    ]
+   },
+   {
+    "q": "フォルダーとファイル名を合わせたパスの上限は？",
+    "choices": [
+     "400 文字",
+     "260 文字",
+     "1,024 文字"
+    ],
+    "answer": 0,
+    "exp": "デコードした後の長さで数える。",
+    "refs": [
+     "LIM-040"
+    ]
+   },
+   {
+    "q": "用語を作れる役割に入らないのは？",
+    "choices": [
+     "サイトの閲覧者",
+     "グループマネージャー",
+     "用語ストア管理者"
+    ],
+    "answer": 0,
+    "exp": "作れるのは用語ストア管理者・グループマネージャー・投稿者。",
+    "refs": [
+     "CNT-046"
+    ]
+   }
+  ],
+  "terms": [
+   {
+    "word": "リストの上限",
+    "desc": "リストは 3,000 万件まで。1 サイトのリストとライブラリは合わせて 2,000 個まで。"
+   },
+   {
+    "word": "用語ストア",
+    "desc": "管理されたメタデータ (用語) を置く所。管理センターの Content services > Term store。"
+   },
+   {
+    "word": "コンテンツタイプハブ",
+    "desc": "管理センターで作ったコンテンツタイプを置くサイト (/sites/ContentTypeHub)。"
+   },
+   {
+    "word": "パスの長さ",
+    "desc": "フォルダーのパスとファイル名を合わせて 400 文字まで。"
+   },
+   {
+    "word": "同期の目安",
+    "desc": "1 つのライブラリで同期するファイルは 30 万以下が推奨。"
+   }
+  ]
+ },
+ {
+  "no": 5,
+  "title": "共有の 4 段階",
+  "map": "共有の関所",
+  "phase": "Sharing",
+  "goal": "外部共有の段階・リンクの種類・ゲストの期限を知る",
+  "beats": [
+   {
+    "scene": "sh_levels",
+    "speaker": "管理センター",
+    "text": "外部共有は 4 段階。Anyone・New and existing guests・Existing guests・Only people in your organization。全体の外部共有は既定でオンだ。",
+    "refs": [
+     "SHR-001",
+     "SHR-002"
+    ]
+   },
+   {
+    "scene": "sh_clamp",
+    "speaker": "ピコ",
+    "text": "サイトの設定は組織と同じか、それより狭くしかできない。食い違えば一番狭いものが効く。OneDrive も SharePoint より広くはできない。",
+    "refs": [
+     "SHR-003",
+     "SHR-004"
+    ]
+   },
+   {
+    "scene": "sh_links",
+    "speaker": "SharePoint",
+    "text": "リンクは主に 3 種類。Anyone、組織の人、特定の人。Anyone は認証がいらず、転送でき、誰が使ったかを監査できない。",
+    "refs": [
+     "SHR-014",
+     "SHR-016"
+    ]
+   },
+   {
+    "scene": "sh_expire",
+    "speaker": "PowerShell",
+    "text": "Anyone リンクの期限は RequireAnonymousLinksExpireInDays で 0〜730 日 (0 は期限なし)。権限はファイルが閲覧・編集、フォルダーはアップロードも。",
+    "refs": [
+     "SHR-024",
+     "SHR-026"
+    ]
+   },
+   {
+    "scene": "sh_guest",
+    "speaker": "PowerShell",
+    "text": "ゲストのアクセスの期限は 30〜730 日 (ExternalUserExpireInDays)。確認コードで入る人の再認証は 1〜365 日 (EmailAttestationReAuthDays)。",
+    "refs": [
+     "SHR-035",
+     "SHR-038"
+    ]
+   },
+   {
+    "scene": "sh_b2b",
+    "speaker": "Learn",
+    "text": "2026 年 5〜7 月に商用テナントで新しい外部共有の Entra B2B 統合がオンになり、切れない。10 月には SharePoint のワンタイムパスコードが廃止される。",
+    "refs": [
+     "SHR-053",
+     "SHR-054"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "サイトの共有を組織より広くできる？",
+    "choices": [
+     "できない (狭い方が効く)",
+     "できる",
+     "所有者ならできる"
+    ],
+    "answer": 0,
+    "exp": "サイトの設定は組織と同じか狭くだけ。",
+    "refs": [
+     "SHR-003"
+    ]
+   },
+   {
+    "q": "Anyone リンクの期限に指定できる最大の日数は？",
+    "choices": [
+     "730 日",
+     "365 日",
+     "90 日"
+    ],
+    "answer": 0,
+    "exp": "0 は期限の決まりを外す。",
+    "refs": [
+     "SHR-024"
+    ]
+   },
+   {
+    "q": "SharePoint のワンタイムパスコード廃止の影響を受けないのは？",
+    "choices": [
+     "Anyone リンク",
+     "特定の人のリンク",
+     "既存のゲスト招待"
+    ],
+    "answer": 0,
+    "exp": "Anyone リンクには影響しない。",
+    "refs": [
+     "SHR-056"
+    ]
+   }
+  ],
+  "terms": [
+   {
+    "word": "外部共有の 4 段階",
+    "desc": "Anyone・新規と既存のゲスト・既存のゲスト・組織内だけ。サイトは組織より広くできない。"
+   },
+   {
+    "word": "Anyone リンク",
+    "desc": "認証のいらないリンク。転送でき、使った人を監査できない。期限や閲覧だけに絞れる。"
+   },
+   {
+    "word": "特定の人のリンク",
+    "desc": "指定した人だけが使えるリンク。受け取った人は本人として認証する。"
+   },
+   {
+    "word": "ゲストの有効期限",
+    "desc": "サイトや OneDrive へのゲストのアクセスを日数で切る設定。30〜730 日。"
+   },
+   {
+    "word": "Entra B2B 統合",
+    "desc": "外部の人をゲストアカウントとして扱う仕組み。2026 年に商用テナントで必須になる。"
+   }
+  ]
+ },
+ {
+  "no": 6,
+  "title": "権限と継承",
+  "map": "権限の塔",
+  "phase": "Sharing",
+  "goal": "権限レベル・既定のグループ・継承と固有の権限を知る",
+  "beats": [
+   {
+    "scene": "pm_levels",
+    "speaker": "SharePoint",
+    "text": "既定の権限レベルは Full Control・Design・Edit・Contribute・Read・Limited Access など。Full Control と Limited Access は変えることも消すこともできない。",
+    "refs": [
+     "SHR-062",
+     "SHR-063"
+    ]
+   },
+   {
+    "scene": "pm_groups",
+    "speaker": "SharePoint",
+    "text": "チームサイトには Owners (Full Control)・Members (Edit)・Visitors (Read) ができる。グループ付きのサイトでは、この 3 つの権限は変えられない。",
+    "refs": [
+     "SHR-070",
+     "SHR-071"
+    ]
+   },
+   {
+    "scene": "pm_inherit",
+    "speaker": "ピコ",
+    "text": "下の場所は親の権限を受け継ぐ。継承を切ると親のコピーから始まる。アクセス権の無い人へ共有すると、その文書の継承は自動で切れる。",
+    "refs": [
+     "SHR-077",
+     "SHR-078"
+    ]
+   },
+   {
+    "scene": "pm_limited",
+    "speaker": "SharePoint",
+    "text": "1 つのアイテムに権限を付けると、親の場所に制限付きアクセスが自動で付く。画面を正しく出すためのもので、ほかの中身は見えない。",
+    "refs": [
+     "SHR-065"
+    ]
+   },
+   {
+    "scene": "pm_scope",
+    "speaker": "ピコ",
+    "text": "ライブラリの固有の権限は最大 50,000、性能のため 5,000 未満がおすすめ。10 万件を超えたフォルダーは継承を切れない。",
+    "refs": [
+     "SHR-080",
+     "SHR-081"
+    ]
+   },
+   {
+    "scene": "pm_report",
+    "speaker": "管理センター",
+    "text": "共有レポートでサイトの全ファイルの権限とリンクを CSV にできる。ゲストを消しても各サイトの利用者一覧には残るので、Remove-SPOUser で消す。",
+    "refs": [
+     "SHR-083",
+     "SHR-042"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "直接は割り当てられない権限レベルは？",
+    "choices": [
+     "Limited Access",
+     "Read",
+     "Edit"
+    ],
+    "answer": 0,
+    "exp": "子に権限を付けたときに親へ自動で付く。",
+    "refs": [
+     "SHR-065"
+    ]
+   },
+   {
+    "q": "アクセス権の無い人へファイルを共有すると？",
+    "choices": [
+     "そのファイルの継承が切れる",
+     "サイト全体に権限が付く",
+     "共有できない"
+    ],
+    "answer": 0,
+    "exp": "SharePoint が自動で継承を止める。",
+    "refs": [
+     "SHR-078"
+    ]
+   },
+   {
+    "q": "固有の権限の推奨の上限は？",
+    "choices": [
+     "5,000 未満",
+     "500 未満",
+     "50 未満"
+    ],
+    "answer": 0,
+    "exp": "サポートの上限は 50,000。",
+    "refs": [
+     "SHR-080"
+    ]
+   }
+  ],
+  "terms": [
+   {
+    "word": "権限レベル",
+    "desc": "できる操作のまとまり。Full Control・Edit・Read など。複数を付けると和になる。"
+   },
+   {
+    "word": "継承",
+    "desc": "下の場所が親の権限をそのまま使うこと。切ると親のコピーから始まる。"
+   },
+   {
+    "word": "制限付きアクセス",
+    "desc": "子に権限を付けたとき親に自動で付く権限。直接は付けられない。"
+   },
+   {
+    "word": "固有の権限",
+    "desc": "継承を切った場所の権限。ライブラリで 50,000 まで、5,000 未満を推奨。"
+   },
+   {
+    "word": "Everyone except external users",
+    "desc": "組織に加わった全員が自動で入るグループ。共有しすぎの原因になりやすい。"
+   }
+  ]
+ },
+ {
+  "no": 7,
+  "title": "容量とバージョン",
+  "map": "容量の谷",
+  "phase": "Storage",
+  "goal": "テナントの容量・ごみ箱・バージョン履歴の決まりを知る",
+  "beats": [
+   {
+    "scene": "sg_formula",
+    "speaker": "ピコ",
+    "text": "テナントの容量は 1 TB とライセンス 1 つにつき 10 GB。計算は 2 進で 1 GB は 2 の 30 乗バイト。利用者 100 人なら 2 TB だ。",
+    "refs": [
+     "LIM-001",
+     "LIM-002",
+     "LIM-003"
+    ]
+   },
+   {
+    "scene": "sg_over",
+    "speaker": "管理センター",
+    "text": "容量を超えたまま使い続けると読み取り専用になるおそれがある。購入後に確認すると最長 14 日だけ解除でき、これは 365 日に 1 回。",
+    "refs": [
+     "LIM-007",
+     "LIM-008"
+    ]
+   },
+   {
+    "scene": "sg_recycle",
+    "speaker": "SharePoint",
+    "text": "消したものは 93 日ごみ箱に残る。第 1 段階は使用量に数え、第 2 段階は数えない。第 2 段階の大きさはサイトの容量の 200%。",
+    "refs": [
+     "LIM-053",
+     "LIM-054",
+     "LIM-055"
+    ]
+   },
+   {
+    "scene": "vr_default",
+    "speaker": "管理センター",
+    "text": "版の組織の既定は「手動・メジャー 500 版・期限なし」。変えても効くのは、その後にできた新しいライブラリと OneDrive だけだ。",
+    "refs": [
+     "CNT-002",
+     "CNT-003"
+    ]
+   },
+   {
+    "scene": "vr_auto",
+    "speaker": "SharePoint",
+    "text": "自動にすると 30 日までの版は全部残し、30〜60 日は 1 時間に 1 つ、60〜180 日は 1 日に 1 つ、それより古いと週に 1 つ。合計 500 版まで。",
+    "refs": [
+     "CNT-010",
+     "CNT-011"
+    ]
+   },
+   {
+    "scene": "vr_trim",
+    "speaker": "PowerShell",
+    "text": "既にある版は削減ジョブで減らす。消えた版はごみ箱を通らず戻せないので、先に What-If で数を確かめる。",
+    "refs": [
+     "CNT-033",
+     "CNT-015"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "ライセンス 1,000 のテナントの容量は？",
+    "choices": [
+     "1 TB + 10,000 GB",
+     "1 TB だけ",
+     "1,000 TB"
+    ],
+    "answer": 0,
+    "exp": "1 TB + 10 GB × ライセンスの数。",
+    "refs": [
+     "LIM-001"
+    ]
+   },
+   {
+    "q": "版の組織の既定のメジャーの上限は？",
+    "choices": [
+     "500 版",
+     "100 版",
+     "50,000 版"
+    ],
+    "answer": 0,
+    "exp": "既定は手動・500 版・期限なし。",
+    "refs": [
+     "CNT-002"
+    ]
+   },
+   {
+    "q": "ごみ箱で使用量に数えるのは？",
+    "choices": [
+     "第 1 段階",
+     "第 2 段階",
+     "どちらも数えない"
+    ],
+    "answer": 0,
+    "exp": "第 2 段階は数えない。",
+    "refs": [
+     "LIM-054"
+    ]
+   }
+  ],
+  "terms": [
+   {
+    "word": "テナントの容量",
+    "desc": "1 TB + ライセンス 1 つにつき 10 GB (+ 追加購入)。各人の OneDrive の容量は別。"
+   },
+   {
+    "word": "ごみ箱の 2 段階",
+    "desc": "消したものは 93 日残る。第 1 段階は使用量に数え、第 2 段階は数えない。"
+   },
+   {
+    "word": "バージョン履歴の上限",
+    "desc": "組織・サイト・ライブラリで決める版の数と期限。組織の既定は 500 版・期限なし。"
+   },
+   {
+    "word": "自動の版の上限",
+    "desc": "30 日まで全部、その後は毎時・毎日・毎週に間引き、500 版まで残す設定。"
+   },
+   {
+    "word": "削減ジョブ",
+    "desc": "既にある版をまとめて消すジョブ。消した版はごみ箱を通らず戻せない。"
+   }
+  ]
+ },
+ {
+  "no": 8,
+  "title": "アクセスの統制",
+  "map": "統制の砦",
+  "phase": "Security",
+  "goal": "端末・場所・時間でアクセスを絞り、共有しすぎを防ぐ",
+  "beats": [
+   {
+    "scene": "ac_device",
+    "speaker": "管理センター",
+    "text": "管理されていない端末からのアクセスはブロックか、ブラウザーだけの制限付きにできる。制限付きでは保存・印刷・同期ができない。効くまで最大 24 時間。",
+    "refs": [
+     "SEC-011",
+     "SEC-013",
+     "SEC-014"
+    ]
+   },
+   {
+    "scene": "ac_ip",
+    "speaker": "ピコ",
+    "text": "IP アドレスの範囲で絞ると、管理センターと PowerShell も同じく止まる。自分の IP を入れ忘れると締め出されて、サポートに頼むしかない。",
+    "refs": [
+     "SEC-026"
+    ]
+   },
+   {
+    "scene": "ac_idle",
+    "speaker": "PowerShell",
+    "text": "操作の無いブラウザーをサインアウトさせられる。組織全体だけで、サイトごとには決められない。例は 45 分で警告、60 分でサインアウト。",
+    "refs": [
+     "SEC-030",
+     "SEC-033"
+    ]
+   },
+   {
+    "scene": "ac_sam",
+    "speaker": "Learn",
+    "text": "高度な統制は SharePoint Advanced Management (SAM)。組織の誰か 1 人に Copilot のライセンスがあれば、管理者は SAM の機能を使える。",
+    "refs": [
+     "SEC-002",
+     "SEC-006"
+    ]
+   },
+   {
+    "scene": "ac_rac",
+    "speaker": "SharePoint",
+    "text": "制限付きサイトアクセス (RAC) は、決めたグループの人以外を、権限やリンクがあってもサイトに入れない。1 サイトにグループは 10 個まで。",
+    "refs": [
+     "SEC-041",
+     "SEC-042"
+    ]
+   },
+   {
+    "scene": "ac_rcd",
+    "speaker": "SharePoint",
+    "text": "RCD はサイトの中身を組織全体の検索と Copilot に出さない。権限は変えない。OneDrive には使えない。",
+    "refs": [
+     "SEC-051",
+     "SEC-052"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "IP の範囲に自分の IP を入れ忘れると？",
+    "choices": [
+     "管理センターと PowerShell も止まる",
+     "管理者だけは入れる",
+     "15 分で自動で戻る"
+    ],
+    "answer": 0,
+    "exp": "締め出されたらサポートに連絡する。",
+    "refs": [
+     "SEC-026"
+    ]
+   },
+   {
+    "q": "RAC に指定できるグループは 1 サイトに何個まで？",
+    "choices": [
+     "10 個",
+     "1 個",
+     "100 個"
+    ],
+    "answer": 0,
+    "exp": "グループに入れても権限は付かない。両方が要る。",
+    "refs": [
+     "SEC-042"
+    ]
+   },
+   {
+    "q": "RCD を有効にすると権限は？",
+    "choices": [
+     "変わらない",
+     "閲覧だけになる",
+     "所有者だけになる"
+    ],
+    "answer": 0,
+    "exp": "検索と Copilot に出さないだけ。",
+    "refs": [
+     "SEC-051"
+    ]
+   }
+  ],
+  "terms": [
+   {
+    "word": "アンマネージドデバイス",
+    "desc": "ハイブリッド AD 参加でも Intune 準拠でもない端末。ブロックか Web だけに絞れる。"
+   },
+   {
+    "word": "場所ベースのポリシー",
+    "desc": "許可した IP の範囲の外からのアクセスを止める。管理センターも対象。"
+   },
+   {
+    "word": "SAM",
+    "desc": "SharePoint Advanced Management。RAC・RCD・DAG・ライフサイクルなど高度な統制の機能群。"
+   },
+   {
+    "word": "RAC",
+    "desc": "制限付きサイトアクセス。指定グループ以外をサイトに入れない。1 サイト 10 グループまで。"
+   },
+   {
+    "word": "RCD",
+    "desc": "Restricted Content Discovery。サイトの中身を組織全体の検索と Copilot から外す。"
+   }
+  ]
+ },
+ {
+  "no": 9,
+  "title": "日々の運用",
+  "map": "運用の町",
+  "phase": "Ops",
+  "goal": "正常性・予告・レポート・監査・OneDrive の後始末を回す",
+  "beats": [
+   {
+    "scene": "op_health",
+    "speaker": "管理センター",
+    "text": "毎日まず Microsoft 365 管理センターの Health > Service health。計画メンテナンスはここには出ず、メッセージセンターに載る。",
+    "refs": [
+     "OPS-051",
+     "OPS-054"
+    ]
+   },
+   {
+    "scene": "op_message",
+    "speaker": "管理センター",
+    "text": "メッセージセンターは Health > Message center。対応が要る Major update は 30 日以上前に知らされる。",
+    "refs": [
+     "OPS-055"
+    ]
+   },
+   {
+    "scene": "op_reports",
+    "speaker": "ピコ",
+    "text": "使用状況レポートは 7・30・90・180 日の期間で見る。既定ではユーザー名・グループ・サイトが隠されている。",
+    "refs": [
+     "OPS-042",
+     "OPS-044"
+    ]
+   },
+   {
+    "scene": "op_audit",
+    "speaker": "ピコ",
+    "text": "監査ログの Audit (Standard) は既定で 180 日残る。FileAccessed は同じ人・同じファイルなら 5 分間は記録しない。",
+    "refs": [
+     "OPS-058",
+     "OPS-063"
+    ]
+   },
+   {
+    "scene": "op_dag",
+    "speaker": "管理センター",
+    "text": "データアクセスガバナンスのレポートは、スナップショットを四半期ごと、アクティビティを毎月実行するのがおすすめと書かれている。",
+    "refs": [
+     "SEC-063"
+    ]
+   },
+   {
+    "scene": "op_onedrive",
+    "speaker": "PowerShell",
+    "text": "退職者の OneDrive は既定で 30 日残す (30〜3650 日)。消す処理は Entra ID から利用者を消したときだけ始まり、ライセンスを外しただけでは始まらない。",
+    "refs": [
+     "OPS-036",
+     "OPS-083"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Audit (Standard) の監査ログの既定の保持は？",
+    "choices": [
+     "180 日",
+     "30 日",
+     "10 年"
+    ],
+    "answer": 0,
+    "exp": "10 年はアドオンが要る。",
+    "refs": [
+     "OPS-058"
+    ]
+   },
+   {
+    "q": "計画メンテナンスを確かめる場所は？",
+    "choices": [
+     "メッセージセンター",
+     "サービス正常性",
+     "監査ログ"
+    ],
+    "answer": 0,
+    "exp": "サービス正常性には出ない。",
+    "refs": [
+     "OPS-054"
+    ]
+   },
+   {
+    "q": "OneDrive の削除の処理が始まるのは？",
+    "choices": [
+     "Entra ID から消したとき",
+     "ライセンスを外したとき",
+     "サインインを止めたとき"
+    ],
+    "answer": 0,
+    "exp": "ライセンスを外すだけでは始まらない。",
+    "refs": [
+     "OPS-083"
+    ]
+   }
+  ],
+  "terms": [
+   {
+    "word": "サービス正常性",
+    "desc": "Microsoft 365 管理センターの Health > Service health。障害 (インシデント) と注意 (アドバイザリ) が載る。"
+   },
+   {
+    "word": "メッセージセンター",
+    "desc": "変更の予告が載る所。Major update は 30 日以上前に知らされる。"
+   },
+   {
+    "word": "使用状況レポート",
+    "desc": "7・30・90・180 日の利用の傾向。既定で名前を隠している。"
+   },
+   {
+    "word": "監査ログ",
+    "desc": "操作の記録。Audit (Standard) は既定 180 日残る。"
+   },
+   {
+    "word": "DAG",
+    "desc": "データアクセスガバナンス。権限や共有リンクの多いサイトを見つけるレポート。"
+   }
+  ]
+ },
+ {
+  "no": 10,
+  "title": "変化に追いつく",
+  "map": "Learn の灯台",
+  "phase": "Update",
+  "goal": "仕様の変化を Learn の更新から見つけて、確かめ直す",
+  "beats": [
+   {
+    "scene": "up_retire",
+    "speaker": "Learn",
+    "text": "SharePoint アドインと Azure ACS は全テナントで 2026 年 4 月 2 日に動かなくなる、と Learn にある。SharePoint 2013 ワークフローの完全な廃止も同じ日。",
+    "refs": [
+     "CNT-086",
+     "CNT-089",
+     "CNT-091"
+    ]
+   },
+   {
+    "scene": "up_coming",
+    "speaker": "Learn",
+    "text": "この先も変わる。2027 年 3 月 1 日にクラシック発行サイトが作れなくなり、2028 年 10 月 1 日にクラシックのページが読み取り専用になる。",
+    "refs": [
+     "SITE-101",
+     "SITE-102"
+    ]
+   },
+   {
+    "scene": "up_msdate",
+    "speaker": "ピコ",
+    "text": "仕様は都度変わる。Learn のページには ms.date (内容の日付) があって、控えの日付より新しければページが更新されたとわかる。",
+    "refs": []
+   },
+   {
+    "scene": "up_tokens",
+    "speaker": "ピコ",
+    "text": "事実ごとに「照合語」を持っている。取り直した本文にその語が無ければ、値が変わったかもしれない合図だ。",
+    "refs": []
+   },
+   {
+    "scene": "up_toc",
+    "speaker": "ピコ",
+    "text": "SharePoint の目次 (toc.json) も取り直す。増えたページ・消えたページが出るので、見張りに足せる。コマンドレットの一覧も同じ。",
+    "refs": []
+   },
+   {
+    "scene": "up_review",
+    "speaker": "ピコ",
+    "text": "値は自動では書き換えない。抜粋とページを読んで「確認済み」にするか、値を書き換える。控えはそのまま残り、いつでも戻せる。",
+    "refs": []
+   }
+  ],
+  "quiz": [
+   {
+    "q": "SharePoint アドインが全テナントで動かなくなる日は？",
+    "choices": [
+     "2026 年 4 月 2 日",
+     "2024 年 11 月 1 日",
+     "2027 年 3 月 1 日"
+    ],
+    "answer": 0,
+    "exp": "2024 年 11 月 1 日は新しいテナントの日付。",
+    "refs": [
+     "CNT-086"
+    ]
+   },
+   {
+    "q": "更新の確認で値は自動で書き換わる？",
+    "choices": [
+     "書き換えない (人が決める)",
+     "自動で書き換わる",
+     "控えが消える"
+    ],
+    "answer": 0,
+    "exp": "抜粋を読んで確認済みか書き換えを選ぶ。",
+    "refs": []
+   },
+   {
+    "q": "新しいページを見つける手がかりは？",
+    "choices": [
+     "目次 (toc.json) の増えたページ",
+     "検索の順位",
+     "ページの色"
+    ],
+    "answer": 0,
+    "exp": "コマンドレットの一覧の増減も見る。",
+    "refs": []
+   }
+  ],
+  "terms": [
+   {
+    "word": "ms.date",
+    "desc": "Learn のページの内容の日付。控えの日付より新しければ更新あり。"
+   },
+   {
+    "word": "照合語",
+    "desc": "事実ごとに持つ、本文にそのまま出てくる語。取り直した本文に無ければ要確認。"
+   },
+   {
+    "word": "目次 (toc.json)",
+    "desc": "Learn の SharePoint 管理の目次。全ページの一覧として増減を調べる。"
+   },
+   {
+    "word": "確認済み",
+    "desc": "更新を読んで値はそのままでよいと決めた印。新しい ms.date が基準になる。"
+   },
+   {
+    "word": "控え",
+    "desc": "事前に Learn で確かめた仕様。アプリに入っていて、書き換えても残る。"
+   }
+  ]
+ }
+]
